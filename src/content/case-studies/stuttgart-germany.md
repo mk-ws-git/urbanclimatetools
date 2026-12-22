@@ -14,6 +14,10 @@ impact: "Stuttgart has had an urban climate specialist on staff since 1938, and 
 statValue: "1938"
 statLabel: "year the city hired a meteorologist for planning"
 featured: false
+image: "/images/cities/stuttgart.jpg"
+imageAlt: "Blick vom Stuttgarter Fernsehturm auf Stuttgart"
+imageCredit: "Photo: Jedesto, CC BY-SA 4.0, via Wikimedia Commons"
+imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Stuttgart_vom_Fernsehturm.jpg"
 published: "2027-01-19"
 ---
 
