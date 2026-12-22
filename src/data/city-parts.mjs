@@ -64,7 +64,7 @@ export const CITY_PARTS = [
     tools: [
       'climate-adapt', 'thinkhazard', 'copernicus-c3s', 'qgis', 'climate-just', 'climate-central',
       'climate-resilience-toolkit', 'curb-tool', 'fema-national-risk-index', 'heat-gov',
-      'eea-urban-heat-island', 'un-habitat-crpt', 'unep-urban-resilience',
+      'eea-urban-heat-island', 'un-habitat-crpt', 'unep-urban-resilience', 'nws-heatrisk',
     ],
   },
 ];
