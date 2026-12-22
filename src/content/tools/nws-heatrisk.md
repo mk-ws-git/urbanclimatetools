@@ -28,7 +28,8 @@ Its key idea is that "dangerous" depends on place and time of year. A level is b
 
 ## Limitations
 
-- It is still labelled **experimental**. NWS extended the public comment period through 30 September 2026, and the product is not supported around the clock.
+- It has been an **experimental** product. NWS extended its experimental comment period through 30 September 2026, and we could not confirm whether it has since become operational.
+- It supplements, and does not replace, official NWS heat watches, warnings and advisories.
 - It covers the contiguous US only. Alaska, Hawaii and the territories are not included.
 - It is a forecast, not a record. For past heat-related emergency visits, use state health department data. CDC's Heat & Health Tracker, which once combined both, has carried a "no longer being maintained" notice since mid-2025.
 
