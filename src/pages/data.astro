@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import DataExplorer from '../components/DataExplorer.astro';
+import CatalogByPart from '../components/CatalogByPart.astro';
 import { getCatalogStats } from '../lib/catalog';
 
 const stats = await getCatalogStats();
@@ -26,6 +27,8 @@ const sources = [
     </header>
 
     <DataExplorer />
+
+    <CatalogByPart />
 
     <div class="group-head">
       <h2>The catalogue in numbers</h2>

@@ -1,0 +1,85 @@
+---
+// The Data page's look at coverage: the city drawing, and for each part of the
+// city how many tools and case studies the catalogue has. Picking a part on the
+// drawing brings its row forward.
+import { getCollection } from 'astro:content';
+import CityFilter from './CityFilter.astro';
+import { PARTS, toolPart, studyPart } from '../lib/parts.mjs';
+
+const tools = await getCollection('tools');
+const studies = await getCollection('case-studies');
+const rows = PARTS.map((p) => ({
+  ...p,
+  tools: tools.filter((t) => toolPart(t).id === p.id).length,
+  studies: studies.filter((s) => studyPart(s).id === p.id).length,
+}));
+const max = Math.max(...rows.flatMap((r) => [r.tools, r.studies]));
+const counts = Object.fromEntries(rows.map((r) => [r.id, r.tools + r.studies]));
+const least = Math.min(...rows.map((r) => r.tools + r.studies));
+const thinnest = rows.filter((r) => r.tools + r.studies === least).map((r) => r.name.toLowerCase());
+const thinNames = thinnest.length > 1 ? `${thinnest.slice(0, -1).join(', ')} and ${thinnest.at(-1)}` : thinnest[0];
+---
+
+<section class="by-part" aria-label="The catalogue by part of the city">
+  <div class="group-head">
+    <h2>The catalogue by part of the city</h2>
+    <span class="meta">Tools and case studies</span>
+  </div>
+  <div class="layout" data-by-part data-active="all">
+    <CityFilter counts={counts} total={tools.length + studies.length} />
+    <div>
+      <p class="key">
+        <span><i class="sw sw-t"></i> Tools</span>
+        <span><i class="sw sw-s"></i> Case studies</span>
+      </p>
+      {rows.map((r) => (
+        <div class="part-row" data-row={r.id}>
+          <p class="part-name"><span class="chip-num">{r.num}</span> {r.name}</p>
+          <a href={`/tools?part=${r.id}`} class="bar" aria-label={`${r.tools} tools for ${r.name.toLowerCase()}`}>
+            <span class="fill sw-t" style={`width: ${(r.tools / max) * 100}%`}></span>
+            <span class="n">{r.tools}</span>
+          </a>
+          <a href={`/case-studies?part=${r.id}`} class="bar" aria-label={`${r.studies} case studies for ${r.name.toLowerCase()}`}>
+            <span class="fill sw-s" style={`width: ${(r.studies / max) * 100}%`}></span>
+            <span class="n">{r.studies}</span>
+          </a>
+          <p class="part-lede">{r.lede}</p>
+        </div>
+      ))}
+      <p class="note">Thinnest so far: <strong>{thinNames}</strong>, with {least} entries {thinnest.length > 1 ? 'each' : ''}. Tap a bar to see them.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-by-part]').forEach((root) => {
+    root.addEventListener('partchange', (e) => {
+      root.dataset.active = (e as CustomEvent<string>).detail;
+      root.querySelectorAll<HTMLElement>('[data-row]').forEach((r) => {
+        r.classList.toggle('is-on', r.dataset.row === root.dataset.active);
+      });
+    });
+  });
+</script>
+
+<style>
+  .by-part { margin-bottom: 1rem; }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3rem; align-items: start; }
+  @media (min-width: 900px) { .layout { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); } }
+  .key { display: flex; gap: 1.25rem; font-size: 0.875rem; color: var(--ink-2); margin-bottom: 0.5rem; }
+  .key span { display: inline-flex; align-items: center; gap: 0.375rem; }
+  .sw { display: inline-block; width: 0.875rem; height: 0.625rem; }
+  .sw-t { background: var(--accent-solid); }
+  .sw-s { background: var(--green); }
+  .part-row { padding: 0.875rem 0; border-bottom: 1px solid var(--rule); transition: opacity 0.2s; }
+  [data-active]:not([data-active='all']) .part-row:not(.is-on) { opacity: 0.35; }
+  .part-name { font-size: 1.0625rem; font-weight: 500; margin-bottom: 0.375rem; }
+  .chip-num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
+  .bar { display: flex; align-items: center; gap: 0.5rem; min-height: 22px; }
+  .bar:hover .n { color: var(--accent); }
+  .fill { display: block; height: 0.625rem; min-width: 2px; }
+  .n { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--ink-2); }
+  .part-lede { display: none; margin-top: 0.5rem; font-size: 0.9375rem; color: var(--ink-2); }
+  .part-row.is-on .part-lede { display: block; }
+  .note { margin-top: 1rem; font-size: 0.9375rem; color: var(--ink-2); }
+</style>
