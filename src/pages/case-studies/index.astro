@@ -2,7 +2,9 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyMap from '../../components/CaseStudyMap.astro';
+import CityFilter from '../../components/CityFilter.astro';
 import { categoryLabel } from '../../lib/labels.mjs';
+import { PARTS, studyPart } from '../../lib/parts.mjs';
 
 const allStudies = (await getCollection('case-studies')).sort((a, b) => a.data.city.localeCompare(b.data.city));
 
@@ -11,37 +13,35 @@ const continents = ['Africa', 'Asia', 'Europe', 'North America', 'South America'
 const themes = ['heat', 'flood', 'coastal', 'green', 'data', 'planning'];
 const countryCount = new Set(allStudies.map((s) => s.data.country)).size;
 const slug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
+const counts = Object.fromEntries(PARTS.map((p) => [p.id, allStudies.filter((s) => studyPart(s).id === p.id).length]));
 ---
 
 <BaseLayout title="Case Studies" description={`Explore ${allStudies.length} case studies showing how cities around the world have adapted to heat, flooding and sea-level rise.`}>
   <div class="page">
 
-    <header class="page-head">
-      <p class="section-label">The evidence</p>
-      <h1>What cities have actually done.</h1>
-      <p class="lede">
-        {allStudies.length} cities in {countryCount} countries. Each entry leads with one sourced figure,
-        then the project, the lessons and the tools that apply.
-      </p>
-    </header>
-
-    <CaseStudyMap studies={allStudies} />
+    <div class="intro">
+      <header class="page-head">
+        <p class="section-label">The evidence</p>
+        <h1>What cities have actually done.</h1>
+        <p class="lede">
+          {allStudies.length} cities in {countryCount} countries. Tap a part of the drawing to see
+          what cities have done to their buildings, streets, parks and rivers.
+        </p>
+      </header>
+      <CityFilter counts={counts} total={allStudies.length} />
+    </div>
 
     <div class="controls">
-      <div class="tabs" role="group" aria-label="Filter by continent">
-        <button type="button" class="tab" data-filter-continent="all" aria-pressed="true">Everywhere</button>
-        {continents.map((c) => (
-          <button type="button" class="tab" data-filter-continent={slug(c)} aria-pressed="false">{c}</button>
-        ))}
-      </div>
-      <div class="fields">
-        <input id="cs-search" type="search" placeholder="Search cities" class="input" aria-label="Search case studies by city, country or title" />
-        <select id="filter-theme" class="input" aria-label="Filter by theme">
-          <option value="all">Any challenge</option>
-          {themes.map((t) => <option value={t}>{categoryLabel(t)}</option>)}
-        </select>
-        <p class="meta" id="cs-count" aria-live="polite">{allStudies.length} case studies</p>
-      </div>
+      <input id="cs-search" type="search" placeholder="Search cities" class="input" aria-label="Search case studies by city, country or title" />
+      <select id="filter-theme" class="input" aria-label="Filter by challenge">
+        <option value="all">Any challenge</option>
+        {themes.map((t) => <option value={t}>{categoryLabel(t)}</option>)}
+      </select>
+      <select id="filter-continent" class="input" aria-label="Filter by region">
+        <option value="all">Everywhere</option>
+        {continents.map((c) => <option value={slug(c)}>{c}</option>)}
+      </select>
+      <p class="meta" id="cs-count" aria-live="polite">{allStudies.length} case studies</p>
     </div>
 
     <div class="entry-grid" id="cs-grid">
@@ -49,6 +49,7 @@ const slug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
         <a
           href={`/case-studies/${s.id}`}
           class="entry cs-item"
+          data-part={studyPart(s).id}
           data-continent={slug(s.data.continent)}
           data-themes={s.data.themes.join(' ')}
           data-text={`${s.data.city} ${s.data.country} ${s.data.title}`.toLowerCase()}
@@ -57,7 +58,7 @@ const slug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
           {s.data.statValue && <span class="figure-stat">{s.data.statValue}</span>}
           {s.data.statLabel && <span class="entry-label">{s.data.statLabel}</span>}
           <span class="entry-title">{s.data.title}</span>
-          <span class="meta themes">{s.data.themes.map((t) => categoryLabel(t)).join(' · ')}</span>
+          <span class="part-tag"><span class="chip-num">{studyPart(s).num}</span> {studyPart(s).short}</span>
         </a>
       ))}
     </div>
@@ -67,41 +68,74 @@ const slug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
       <button type="button" class="text-link" id="cs-reset">Clear filters</button>
     </p>
 
+    <section class="on-map" aria-label="Map of case studies">
+      <div class="group-head">
+        <h2>On the map</h2>
+        <span class="meta">{allStudies.length} cities</span>
+      </div>
+      <CaseStudyMap studies={allStudies} />
+    </section>
+
   </div>
 </BaseLayout>
 
 <style>
   .page { padding-bottom: 6rem; }
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0 3rem;
+    align-items: center;
+    padding-bottom: 2rem;
+  }
+  .intro .page-head { padding-bottom: 1.5rem; }
+  @media (min-width: 900px) {
+    .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: end; }
+    .intro .page-head { padding-bottom: 0.5rem; align-self: center; }
+    .intro > :global(.city-filter) { padding-top: 2.5rem; }
+  }
   .controls {
-    margin: 2.5rem 0 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 2.5rem;
+    padding: 0.75rem 0;
     border-top: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
-    padding: 0.25rem 0 0.75rem;
   }
-  .fields { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 0.5rem; }
-  .fields .input { width: auto; flex: 0 1 14rem; min-height: 2.75rem; }
-  .fields .meta { margin-left: auto; }
+  .controls .input { width: auto; flex: 1 1 10rem; max-width: 16rem; min-height: 2.75rem; font-size: 1rem; }
+  .controls .meta { margin-left: auto; }
+  @media (max-width: 640px) {
+    .controls .input { max-width: none; flex-basis: 40%; }
+    .controls #cs-search { flex-basis: 100%; }
+  }
   .cs-item[hidden] { display: none; }
-  .themes { margin-top: 0.25rem; }
+  .part-tag { margin-top: 0.5rem; font-size: 0.875rem; color: var(--ink-2); }
+  .chip-num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
   .no-results { padding: 4rem 0; color: var(--ink-2); }
+  .on-map { margin-top: 4rem; }
+  .on-map .group-head { margin-bottom: 1.5rem; }
 </style>
 
 <script>
   const themeEl = document.getElementById('filter-theme') as HTMLSelectElement;
+  const contEl = document.getElementById('filter-continent') as HTMLSelectElement;
   const searchEl = document.getElementById('cs-search') as HTMLInputElement;
   const countEl = document.getElementById('cs-count')!;
   const noResultsEl = document.getElementById('cs-no-results')!;
   const items = Array.from(document.querySelectorAll<HTMLElement>('.cs-item'));
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter-continent]'));
-  let activeContinent = 'all';
+  let activePart = 'all';
 
   function applyFilters() {
     const theme = themeEl.value;
+    const cont = contEl.value;
     const q = searchEl.value.trim().toLowerCase();
     let visible = 0;
     items.forEach((el) => {
       const show =
-        (activeContinent === 'all' || el.dataset.continent === activeContinent) &&
+        (activePart === 'all' || el.dataset.part === activePart) &&
+        (cont === 'all' || el.dataset.continent === cont) &&
         (theme === 'all' || el.dataset.themes!.split(' ').includes(theme)) &&
         (!q || el.dataset.text!.includes(q));
       el.hidden = !show;
@@ -111,18 +145,23 @@ const slug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
     noResultsEl.hidden = visible > 0;
   }
 
-  function setContinent(c: string) {
-    activeContinent = c;
-    tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.filterContinent === c)));
-    applyFilters();
-  }
+  const pickPart = (id: string) =>
+    document.querySelector<HTMLButtonElement>(`.chip[data-part="${id}"]`)?.click();
 
-  tabs.forEach((t) => t.addEventListener('click', () => setContinent(t.dataset.filterContinent!)));
+  document.addEventListener('partchange', (e) => {
+    activePart = (e as CustomEvent<string>).detail;
+    applyFilters();
+  });
   themeEl.addEventListener('change', applyFilters);
+  contEl.addEventListener('change', applyFilters);
   searchEl.addEventListener('input', applyFilters);
   document.getElementById('cs-reset')?.addEventListener('click', () => {
     themeEl.value = 'all';
+    contEl.value = 'all';
     searchEl.value = '';
-    setContinent('all');
+    pickPart('all');
   });
+
+  const part = new URLSearchParams(window.location.search).get('part');
+  if (part && document.querySelector(`.chip[data-part="${part}"]`)) pickPart(part);
 </script>
