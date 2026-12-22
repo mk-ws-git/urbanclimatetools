@@ -10,9 +10,9 @@ themes: [green, heat, data]
 toolsUsed: ["qgis", "tree-equity-score"]
 population: "643,000 (municipality, 2021 census)"
 year: 2026
-impact: "Urban ReLeaf released a 1 m tree canopy map and a building-level 3-30-300 assessment for Athens as open data under CC BY 4.0 in December 2026; the canopy maps scored 92 to 100% overall accuracy across the six pilot cities in independent validation."
-statValue: "1 m"
-statLabel: "open tree canopy map, CC BY 4.0"
+impact: "Of 86,419 buildings in Urban ReLeaf's open 3-30-300 assessment of Athens (CC BY 4.0, December 2026), only 1.9% have 30% tree canopy within 500 m and 1.1% meet all three parts of the rule (Urban Climate Tools count of the published data)."
+statValue: "1.9%"
+statLabel: "of Athens buildings have 30% canopy within 500 m"
 ---
 
 ## Background
@@ -41,7 +41,18 @@ Separately, a resident-led project in Kypseli, one of Athens' densest districts,
 
 ## Results
 
-- The canopy maps were checked against stratified random samples. Overall accuracy ranged from **92% (Dundee, Utrecht) to 100% (Mannheim)** across the six cities.
+We counted the published Athens 3-30-300 file, which scores **86,419 buildings**:
+
+| Part of the rule | Buildings that pass | Share |
+|---|---|---|
+| 3 trees within 25 m | 54,209 | 62.7% |
+| 30% canopy within 500 m | 1,657 | 1.9% |
+| Green-space entrance within 300 m on foot | 31,606 | 36.6% |
+| All three | 961 | 1.1% |
+| None of the three | 20,999 | 24.3% |
+
+- **The 30% canopy target is the hardest gap.** Most buildings have a few trees nearby, but almost none sit in a neighbourhood with 30% canopy. Averaged across buildings, canopy within 500 m is about 10%.
+- The Athens canopy map scored **98% overall accuracy** against 50 independently interpreted samples (92 to 100% across the six cities).
 - Any planner, researcher or resident can now download the Athens files (a 2.0 MB GeoTIFF canopy map and a 29.3 MB GeoPackage of building scores) and open them in QGIS to see which blocks fail which part of the rule.
 - Across the project, more than 3,800 residents took part, and citizen data fed into tree planting in Cascais, Riga's greening plan and Dundee's open space strategy. The published sources do not yet report a planning decision in Athens that used the 3-30-300 layer.
 
@@ -49,11 +60,12 @@ Separately, a resident-led project in Kypseli, one of Athens' densest districts,
 
 - **Open data turns a slogan into a checklist.** The 3-30-300 rule is easy to say and hard to measure. A building-level layer lets a city find exactly where the gaps are.
 - **Satellites and citizens do different jobs.** Imagery gives full, consistent coverage; residents and outdoor workers add what satellites miss, such as tree condition and heat felt on the street.
-- **Know the limits.** The tree crown layer has not yet been validated and should be treated as exploratory. The 3-30-300 layer uses tree counts as a stand-in for "trees you can see", and its data-quality note says it has not had dedicated validation.
+- **Know the limits.** The tree crown layer has not yet been validated and should be treated as exploratory. The 3-30-300 layer counts trees within 25 m as a stand-in for "trees you can see", scores all OpenStreetMap buildings (not only homes), depends on how complete OpenStreetMap paths and park entrances are, and has not had dedicated validation. Its authors call the results indicative, not a precise picture of each resident's experience. The counts above are our own tally of the published file, not figures reported by the project.
 
 ## Sources
 
 - Lhernould, A. et al. (2026). [Urban ReLeaf Tree Canopy Cover Maps: Athens, Cascais, Dundee, Mannheim, Riga and Utrecht](https://zenodo.org/records/25041749). Zenodo, CC BY 4.0.
+- Building counts: Urban Climate Tools tally of `Urban_Releaf_Athens_3_30_300.gpkg` (fields `component_3`, `component_30`, `component_300`, `nb_comp_val`), 22 December 2026.
 - Lhernould, A. et al. (2026). [3-30-300 Rule Assessment: Athens, Cascais, Dundee, Mannheim, Riga and Utrecht](https://zenodo.org/records/25042006). Zenodo, CC BY 4.0.
 - Lhernould, A. et al. (2026). [Urban ReLeaf Individual Tree Crown Maps](https://zenodo.org/records/25041885). Zenodo, CC BY 4.0.
 - Tsakanika, D. and Christantoni, I. (2025). [Athens Pilot Report (D4.4)](https://zenodo.org/records/18015409). Urban ReLeaf, Zenodo.
