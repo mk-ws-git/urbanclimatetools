@@ -48,7 +48,7 @@ const CITIES = [
   { file: 'stuttgart', md: 'stuttgart-germany.md', name: 'Stuttgart Germany',
     alt: 'Stuttgart in its basin, ringed by wooded and vineyard-covered hillsides',
     exclude: /winter|snow|schnee|night|nacht|christmas|weihnacht/i,
-    queries: ['Stuttgart', 'Stuttgart Sommer', 'Stuttgart Germany', 'Stuttgart Stadtansicht', 'Stuttgart Weinberg', 'Stuttgart Karlshöhe', 'Stuttgart Birkenkopf', 'Stuttgart Killesberg', 'Stuttgart Fernsehturm Blick'] },
+    queries: ['File:Stuttgart vom Fernsehturm.jpg', 'Stuttgart', 'Stuttgart Sommer', 'Stuttgart Germany', 'Stuttgart Stadtansicht', 'Stuttgart Weinberg', 'Stuttgart Karlshöhe', 'Stuttgart Birkenkopf', 'Stuttgart Killesberg', 'Stuttgart Fernsehturm Blick'] },
 ];
 
 async function api(params) {

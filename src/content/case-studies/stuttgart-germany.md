@@ -14,10 +14,6 @@ impact: "Stuttgart has had an urban climate specialist on staff since 1938, and 
 statValue: "1938"
 statLabel: "year the city hired a meteorologist for planning"
 featured: false
-image: "/images/cities/stuttgart.jpg"
-imageAlt: "Snow-covered houses in Stuttgart-Rohracker below an open hillside of orchards and garden plots"
-imageCredit: "Photo: Frank Nowotny, CC BY-SA 4.0, via Wikimedia Commons"
-imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Stuttgart-Rohracker.jpg"
 published: "2027-01-19"
 ---
 
