@@ -18,6 +18,7 @@ image: "/images/cities/milan.jpg"
 imageAlt: "Milan skyline from the Duomo, with the UniCredit Tower and a Bosco Verticale tower covered in trees on the right."
 imageCredit: "Photo: Daniel Case, CC BY-SA 3.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Milan_skyline_with_Unicredit_Tower_and_Bosco_Verticale.jpg"
+published: "2026-11-02"
 ---
 
 ## Background

@@ -8,6 +8,12 @@ on:
     paths:
       - "src/content/tools/*.md"
       - "src/content/case-studies/*.md"
+  # Called by scheduled-publish.yml, whose merges do not trigger push workflows.
+  workflow_dispatch:
+    inputs:
+      before:
+        description: "Commit on main before the new entries were merged"
+        required: true
 
 permissions:
   contents: read
@@ -28,7 +34,7 @@ jobs:
       - name: Create an issue per new entry
         env:
           GH_TOKEN: ${{ github.token }}
-          BEFORE: ${{ github.event.before }}
+          BEFORE: ${{ github.event.before || inputs.before }}
         run: |
           files=$(git diff --diff-filter=A --name-only "$BEFORE" "$GITHUB_SHA" -- src/content/tools src/content/case-studies || true)
           for f in $files; do

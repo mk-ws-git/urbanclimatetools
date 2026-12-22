@@ -18,6 +18,7 @@ image: "/images/cities/seoul.jpg"
 imageAlt: "Cheonggyecheon stream with flowers and bridge, at sunrise, near Cheonggye Plaza in Seoul, "
 imageCredit: "Photo: Basile Morin, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Cheonggyecheon_stream_with_flowers_and_bridge_at_sunrise_near_Cheonggye_Plaza_in_Seoul.jpg"
+published: "2026-10-29"
 ---
 
 ## Background

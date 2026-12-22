@@ -40,9 +40,10 @@ jobs:
       - if: steps.gate.outputs.ready == 'true'
         run: npm ci
 
-      # Uses the share images committed in public/og (generated locally with `npm run og`).
+      # Regenerates the share images before building: with weekly scheduled merges, a PR
+      # opened before the previous one merged would otherwise ship a stale home image name.
       - if: steps.gate.outputs.ready == 'true'
-        run: npm run build
+        run: npm run build:full
 
       - name: Deploy
         if: steps.gate.outputs.ready == 'true'

@@ -18,6 +18,7 @@ image: "/images/cities/doha.jpg"
 imageAlt: "Skyline, Doha, Qatar"
 imageCredit: "Photo: Zairon, CC BY 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Doha_Skyline_03.jpg"
+published: "2026-10-29"
 ---
 
 ## Background
