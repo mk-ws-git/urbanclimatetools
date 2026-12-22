@@ -18,6 +18,7 @@ image: "/images/cities/paris.jpg"
 imageAlt: "View of Paris from the Montparnasse Tower."
 imageCredit: "Photo: Shepard4711, CC BY-SA 2.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Paris_at_night%2C_4_July_2013.jpg"
+published: "2026-10-29"
 ---
 
 ## Background

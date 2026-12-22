@@ -1,6 +1,6 @@
 # Content automation
 
-Goal: two case studies and two tools a month with minimal manual work, without giving up review. Nothing is published or posted without you.
+Goal: one entry every Tuesday with minimal manual work, without giving up review. Nothing is published or posted without you.
 
 ## The loop
 
@@ -9,9 +9,9 @@ Goal: two case studies and two tools a month with minimal manual work, without g
 | 1. Plan | `content/calendar.json` | One entry per Tuesday (see `docs/CONTENT-CALENDAR.md`) |
 | 2. Remind | GitHub Action, daily | Keeps one tracking issue current and posts nudge comments at 7, 3 and 1 days before each due date (`content-reminders.yml`) |
 | 3. Draft | You run `/draft-next-entry` in Claude Code | Researches, writes the entry, finds a Commons photo, builds, opens a pull request |
-| 4. Review | You | Check each figure against its source in the PR; merge |
+| 4. Review | You | Check each figure against its source in the PR, then label it `publish:YYYY-MM-DD` (or merge by hand) |
 | 5. Check | CI on the PR and on `main` | Build plus internal link check (`ci.yml`) |
-| 6. Deploy | Merge | Deploys to Cloudflare Pages (see below) |
+| 6. Release | `scheduled-publish.yml`, daily 07:00 UTC | Merges each labelled PR whose date has come (checks green, no `hold` label), then runs the deploy and social drafts (see below) |
 | 7. Promote | GitHub Action on merge | Opens a "Social drafts" issue with LinkedIn, Bluesky, newsletter and outreach text (`social-drafts.yml`) |
 | 8. Maintain | GitHub Action, monthly | External link check; opens an issue if links break (`links.yml`) |
 

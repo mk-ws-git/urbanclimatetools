@@ -18,6 +18,7 @@ image: "/images/cities/kigali.jpg"
 imageAlt: "Kigali, Rwanda, as viewed by Hodoyoshi-1 satellite."
 imageCredit: "Photo: Axelspace Corporation, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Kigali%2C_Rwanda_%28satellite_view%29.jpg"
+published: "2026-10-29"
 ---
 
 ## Background

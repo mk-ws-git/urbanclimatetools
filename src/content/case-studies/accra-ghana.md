@@ -18,6 +18,7 @@ image: "/images/cities/accra.jpg"
 imageAlt: "Cityscape of Accra, Ghana"
 imageCredit: "Photo: Alexandre Ultré, CC BY-SA 3.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Accra_11_%28117437945%29.jpeg"
+published: "2026-10-29"
 ---
 
 ## Background
