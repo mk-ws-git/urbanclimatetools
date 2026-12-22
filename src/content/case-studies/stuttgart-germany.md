@@ -10,12 +10,12 @@ themes: [heat, planning]
 toolsUsed: ["climate-adapt", "eea-urban-heat-island", "envi-met"]
 population: "609,000 (city, 31 Dec 2025)"
 year: 2008
-impact: "Stuttgart has had an urban climate specialist on staff since 1938, and its 2008 regional Climate Atlas maps cold-air flows for 179 municipalities to show planners where building should be kept out of valleys and slopes."
+impact: "Stuttgart's council decided in 1938 to employ a meteorologist for city planning, and the 2008 regional Climate Atlas maps air exchange and cold-air flow for 179 towns and municipalities so that valleys and slopes that ventilate the city stay unbuilt."
 statValue: "1938"
-statLabel: "year the city hired a meteorologist for planning"
+statLabel: "year the council chose to hire a city meteorologist"
 featured: false
 image: "/images/cities/stuttgart.jpg"
-imageAlt: "Blick vom Stuttgarter Fernsehturm auf Stuttgart"
+imageAlt: "Stuttgart seen from the TV tower on a clear day, the city spreading across its basin below wooded slopes"
 imageCredit: "Photo: Jedesto, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Stuttgart_vom_Fernsehturm.jpg"
 published: "2027-01-19"
@@ -38,7 +38,7 @@ Stuttgart's approach is mostly about **where not to build**. Its planning princi
 
 The evidence base is mapped. The **Climate Atlas** for the Stuttgart region, published in **2008**, covers **179 towns and municipalities** and sorts land into eight categories by air exchange and cool-air flow. In July 2025 the Verband Region Stuttgart and the University of Stuttgart released a free digital successor, the "VRS Klimatool". It maps heat and heavy-rain hazards, cold-air flows, vulnerable groups and sensitive infrastructure.
 
-The maps become binding through ordinary German land-use planning. The legally binding development plan (*Bebauungsplan*) is derived from the land-use plan (*Flächennutzungsplan*). Informal framework plans, such as the *Rahmenplan Halbhöhenlagen* for the hillsides and the *Rahmenplan Talgrund West* for the valley floor, protect cold-air corridors when infill building is proposed. Since a 2011 amendment, the German Building Code also requires development to support climate adaptation.
+The maps become binding through ordinary German land-use planning. The legally binding development plan (*Bebauungsplan*) is derived from the land-use plan (*Flächennutzungsplan*). Informal framework plans add detail. The *Rahmenplan Halbhöhenlagen* protects cold-air corridors on the hillsides when infill building is proposed, and the *Rahmenplan Talgrund West* plans the western valley floor to make use of cold air flowing down from the slopes. Since a 2011 amendment, the German Building Code also requires development to support climate adaptation.
 
 Greening sits alongside the corridors. Trees in the urban core with a trunk circumference over 80 cm are protected, green-roof subsidies have run since 1986, and about €2 million a year has gone to a greening programme since 2016.
 
