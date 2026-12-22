@@ -7,12 +7,13 @@ lng: 23.7275
 title: "Three Trees, 30% Canopy, 300 Metres: Testing Every Athens Building Against the 3-30-300 Rule"
 tagline: "Satellite canopy maps, citizen tree data and an open building-by-building greening check"
 themes: [green, heat, data]
-toolsUsed: ["qgis", "tree-equity-score"]
+toolsUsed: ["urban-releaf-toolkit", "qgis", "tree-equity-score"]
 population: "643,000 (municipality, 2021 census)"
 year: 2026
 impact: "Of 86,419 buildings in Urban ReLeaf's open 3-30-300 assessment of Athens (CC BY 4.0, December 2026), only 1.9% have 30% tree canopy within 500 m and 1.1% meet all three parts of the rule (Urban Climate Tools count of the published data)."
 statValue: "1.9%"
 statLabel: "of Athens buildings have 30% canopy within 500 m"
+published: "2027-01-12"
 ---
 
 ## Background

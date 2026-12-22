@@ -24,7 +24,7 @@ export const CITY_PARTS = [
     pos: [50.19, 58.53],
     studies: [
       'vienna-austria', 'barcelona-spain', 'medellin-colombia', 'melbourne-australia', 'milan-italy',
-      'bogota-colombia', 'freetown-sierra-leone', 'philadelphia-usa', 'doha-qatar',
+      'bogota-colombia', 'freetown-sierra-leone', 'philadelphia-usa', 'doha-qatar', 'athens-greece-urban-releaf',
     ],
     tools: ['i-tree', 'tree-equity-score', 'envi-met', 'epa-swmm', 'osmnx'],
   },
