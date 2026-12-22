@@ -74,6 +74,11 @@
   --ax-water-line: #2C6E9E;
   --ax-yard: #F7F9F8;
   --ax-pit: #D5DED9;
+  --ax-solar: #5B7C99;
+  --ax-cool: #FFFDF7;
+  --ax-cool-line: #E8DCC4;
+  --ax-glass: #E9F2F8;
+  --ax-ghost: #B9C5BE;
 }
 
 /* Dark theme. Unlayered, so it overrides @theme.
@@ -120,6 +125,11 @@
   --ax-water-line: #7DB6E0;
   --ax-yard: #2C3F37;
   --ax-pit: #1B2A24;
+  --ax-solar: #3E5A73;
+  --ax-cool: #2A3530;
+  --ax-cool-line: #4A4636;
+  --ax-glass: #1E3446;
+  --ax-ghost: #33443C;
 }
 
 /* Skip link: visible only when focused */
@@ -180,6 +190,26 @@ h2:not(.text-xs, .text-sm, .text-base, .text-lg) { font-size: clamp(1.5rem, 2.1v
 .ax .ax-yard { fill: var(--ax-yard); }
 .ax .ax-court { fill: none; stroke: var(--ax-line); stroke-width: 0.9; }
 .ax .ax-outline { fill: none; stroke-width: 1.2; }
+.ax .ax-edge { stroke-width: 1.2; }
+.ax .ax-solar { fill: var(--ax-solar); stroke-width: 0.8; }
+.ax .ax-cool { fill: var(--ax-cool); }
+.ax .ax-cool-line { stroke: var(--ax-cool-line); stroke-width: 0.8; }
+.ax .ax-glass { fill: var(--ax-glass); stroke-width: 0.7; }
+.ax .ax-barrel { fill: var(--ax-water); stroke: var(--ax-line); }
+.ax .ax-vine { fill: none; stroke: var(--ax-veg-line); stroke-width: 1.3; }
+.ax .ax-leaf { fill: var(--ax-veg); stroke: var(--ax-veg-line); stroke-width: 0.6; }
+.ax .ax-post { stroke-width: 1; }
+.ax .ax-bench { stroke-width: 1.6; }
+.ax .ax-ghost { fill: var(--surface); stroke: var(--ax-ghost); stroke-width: 1; stroke-dasharray: 3 3; }
+.ax .ax-ghost-line { stroke: var(--ax-ghost); stroke-dasharray: 6 5; }
+.ax .ax-person { fill: none; stroke-width: 1.3; stroke-linecap: round; }
+.ax .ax-head { fill: var(--ax-top); stroke-width: 1; }
+.ax .ax-shirt-a { fill: var(--accent-solid); stroke: var(--ax-line); stroke-width: 0.9; }
+.ax .ax-shirt-b { fill: var(--ax-water-line); stroke: var(--ax-line); stroke-width: 0.9; }
+.ax .ax-shirt-c { fill: var(--ax-veg-line); stroke: var(--ax-line); stroke-width: 0.9; }
+.ax .ax-rider { stroke: var(--ax-water-line); stroke-width: 3; }
+.ax .ax-grid line { stroke: var(--accent); stroke-width: 0.8; stroke-dasharray: 2 5; }
+.ax .ax-grid-edge { fill: none; stroke: var(--accent); stroke-width: 2.5; }
 
 @layer base {
   :root {
