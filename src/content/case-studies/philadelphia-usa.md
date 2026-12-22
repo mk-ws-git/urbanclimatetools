@@ -18,6 +18,7 @@ image: "/images/cities/philadelphia.jpg"
 imageAlt: "Philadelphia Skyline from ​Schuylkill River"
 imageCredit: "Photo: 颐园居, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Philadelphia_skyline_20240528_%28cropped%29.jpg"
+published: "2026-10-29"
 ---
 
 ## Background

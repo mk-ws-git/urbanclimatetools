@@ -18,6 +18,7 @@ const slugify = (s) =>
 // An entry counts as published if a content file starts with its slug.
 function published(e) {
   const dir = path.join(ROOT, 'src/content', e.type === 'tool' ? 'tools' : 'case-studies');
+  if (e.slug) return fs.existsSync(path.join(dir, `${e.slug}.md`));
   const base = slugify(e.title.split(' or ')[0].replace(/\(.*\)/, ''));
   return fs.readdirSync(dir).some((f) => f.replace(/\.md$/, '').startsWith(base));
 }

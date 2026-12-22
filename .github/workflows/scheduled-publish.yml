@@ -1,0 +1,69 @@
+name: Scheduled publish
+
+# Weekly releases. Every morning at 07:00 UTC (08:00 Berlin in winter) this merges
+# each open pull request labelled "publish:YYYY-MM-DD" whose date has arrived,
+# as long as its checks pass and it has no "hold" label. Then it triggers the
+# deploy and the social drafts, because merges made with the default token do not start other workflows.
+#
+# The label is the approval: add "publish:2027-01-05" to a reviewed entry PR to
+# release it that Tuesday. Remove the label or add "hold" to stop it.
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: scheduled-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Merge due pull requests
+        id: merge
+        run: |
+          set -uo pipefail
+          today=$(date -u +%F)
+          before=$(gh api "repos/$REPO/commits/main" --jq .sha)
+          echo "before=$before" >> "$GITHUB_OUTPUT"
+          merged=0
+          # number<TAB>labels (comma-separated), for every open PR with a publish: label
+          gh pr list --repo "$REPO" --state open --limit 100 --json number,labels \
+            --jq '.[] | select([.labels[].name | startswith("publish:")] | any) | "\(.number)\t\([.labels[].name] | join(","))"' \
+            > due.tsv
+          while IFS=$'\t' read -r pr labels; do
+            [ -z "$pr" ] && continue
+            date=$(tr ',' '\n' <<<"$labels" | sed -n 's/^publish://p' | sort | head -1)
+            if ! [[ "$date" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+              echo "::warning::PR #$pr has a malformed publish label ($labels); skipping."; continue
+            fi
+            if [[ "$date" > "$today" ]]; then echo "PR #$pr is due $date; not yet."; continue; fi
+            if tr ',' '\n' <<<"$labels" | grep -qx hold; then echo "PR #$pr is on hold."; continue; fi
+            if ! gh pr checks "$pr" --repo "$REPO" >/dev/null; then
+              echo "::warning::PR #$pr is due $date but its checks are not all passing; not merging."
+              gh pr comment "$pr" --repo "$REPO" --body "Scheduled publish ($date) skipped: checks are not all passing. It will retry tomorrow." || true
+              continue
+            fi
+            if gh pr merge "$pr" --repo "$REPO" --merge --delete-branch; then
+              echo "Merged PR #$pr (due $date)."; merged=$((merged + 1))
+            else
+              echo "::warning::Could not merge PR #$pr (conflict or branch protection)."
+              gh pr comment "$pr" --repo "$REPO" --body "Scheduled publish ($date) could not merge this PR. It probably needs updating from main." || true
+            fi
+          done < due.tsv
+          echo "merged=$merged" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy
+        if: steps.merge.outputs.merged != '0'
+        run: |
+          gh workflow run deploy.yml --repo "$REPO" --ref main
+          gh workflow run social-drafts.yml --repo "$REPO" --ref main -f before="${{ steps.merge.outputs.before }}"

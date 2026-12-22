@@ -18,6 +18,7 @@ image: "/images/cities/santiago.jpg"
 imageAlt: "Santiago, Chile, with the Andes rising behind the city"
 imageCredit: "Photo: Álvaro Orozco, CC BY 3.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Atardecer_En_Santiago_%28258224103%29.jpeg"
+published: "2026-10-29"
 ---
 
 ## Background
