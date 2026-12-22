@@ -9,7 +9,7 @@ tagline: "Satellite canopy maps, citizen tree data and an open building-by-build
 themes: [green, heat, data]
 toolsUsed: ["urban-releaf-toolkit", "qgis", "tree-equity-score"]
 population: "643,000 (municipality, 2021 census)"
-year: 2026
+year: 2023
 impact: "Of 86,419 buildings in Urban ReLeaf's open 3-30-300 assessment of Athens (CC BY 4.0, December 2026), only 1.9% have 30% tree canopy within 500 m and 1.1% meet all three parts of the rule (Urban Climate Tools count of the published data)."
 statValue: "1.9%"
 statLabel: "of Athens buildings have 30% canopy within 500 m"
@@ -42,7 +42,7 @@ On top of this, the project's Earth-observation partner CLS mapped the city's tr
 
 In December 2026 all three layers were published on Zenodo under a CC BY 4.0 licence, together with the same layers for Cascais, Dundee, Mannheim, Riga and Utrecht.
 
-Separately, a resident-led project in Kypseli, one of Athens' densest districts, ran mapping walks in 2024 to record trees and empty plots against the same 3-30-300 rule, with funding from the EU IMPETUS citizen science programme.
+Separately, a resident-led project in Kypseli, one of Athens' densest districts, ran mapping walks to record trees and empty plots against the same 3-30-300 rule, with a grant from the EU-funded IMPETUS citizen science programme (documented in 2024).
 
 ## Results
 
