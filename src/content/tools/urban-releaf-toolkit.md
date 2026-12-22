@@ -23,7 +23,8 @@ The toolkit draws the lessons from those pilots into "ideas, methods and inspira
 
 - Lessons from six European pilot cities, including how citizen data fed into tree planting in Cascais, Riga's greening plan and Dundee's open space strategy
 - Practical guidance for municipal staff on designing campaigns and using citizen-collected data in decisions
-- A companion repository of tools, from mobile apps to participatory methods
+- A repository of tools, ten of them described step by step in the toolkit: workshop methods (personas, co-created engagement strategies, process mapping), the free Urban ReLeaf Tree Registry and Cities apps for iOS and Android, wearable temperature and humidity (TRH) sensors, the EcoPulse heat app and web platform, a campaign planning tool, a Pop-Up Lab canvas and an Insight Tool
+- Worked examples with numbers: in Athens, 92 municipal cleaning workers wearing sensors collected more than 208,000 temperature and humidity readings in summer 2025; in Athens and Mannheim, almost 240 residents recorded more than 380 trees in the Tree Registry app
 - Open companion datasets for the six pilot cities, released in December 2026 under CC BY 4.0: 1 m tree canopy cover maps (overall accuracy 92 to 100% in independent validation), individual tree crown maps (exploratory, not yet validated) and a building-level 3-30-300 assessment
 
 ## Who it's for
@@ -38,10 +39,11 @@ Download the toolkit PDF from [Zenodo](https://doi.org/10.5281/zenodo.23797684).
 
 - The toolkit is guidance, not software. Cities still need partners, volunteers and staff time to run a campaign.
 - The open maps cover six cities only. The tree crown layer has not had quantitative validation, and the 3-30-300 layer's data-quality note says no dedicated validation was done for that indicator.
-- The project's funding period has ended, so check the Zenodo records for the latest versions.
+- The project ran from January 2023 to December 2026, so check the Zenodo records for the latest versions. The Tree Registry app is listed for Athens and Mannheim only. For the Cities App, the toolkit explains how to launch it in a new city by contacting IIASA.
 
 ## Sources
 
 - Veeckman, C., Temmerman, L., Harwell, T., Moorthy, I., Hager, G. et al. (2026). *The Urban ReLeaf Toolkit: Citizen-powered data ecosystems for inclusive and green urban transitions*, v2. Zenodo. [doi.org/10.5281/zenodo.23797684](https://doi.org/10.5281/zenodo.23797684)
+- CORDIS. [Urban ReLeaf project record](https://cordis.europa.eu/project/id/101086638) (coordinator IIASA, 1 January 2023 to 31 December 2026).
 - CORDIS (22 October 2026). [Citizen science shapes policies supporting greener, fairer European cities](https://cordis.europa.eu/article/id/467926-citizen-science-shapes-policies-supporting-greener-fairer-european-cities)
 - Lhernould, A. et al. (2026). [Urban ReLeaf Tree Canopy Cover Maps](https://zenodo.org/records/25041749), [Individual Tree Crown Maps](https://zenodo.org/records/25041885) and [3-30-300 Rule Assessment](https://zenodo.org/records/25042006). Zenodo, CC BY 4.0.
