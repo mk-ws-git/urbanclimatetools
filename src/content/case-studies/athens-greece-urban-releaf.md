@@ -14,27 +14,31 @@ impact: "Of 86,419 buildings in Urban ReLeaf's open 3-30-300 assessment of Athen
 statValue: "1.9%"
 statLabel: "of Athens buildings have 30% canopy within 500 m"
 published: "2027-01-12"
+image: "/images/cities/athens-urban-releaf.jpg"
+imageAlt: "A tall cypress beside a small Byzantine church, with a modern apartment block behind, in central Athens"
+imageCredit: "Photo: Liza Zhukovska on Unsplash (Unsplash License)"
+imageCreditUrl: "https://unsplash.com/photos/a-large-tree-in-front-of-a-building-sG5oax27aCo"
 ---
 
 ## Background
 
-Athens is one of Europe's hottest and most densely built capitals, and many neighbourhoods have little tree cover. The city already treats heat as a named, ranked hazard (see our [Chief Heat Officer case study](/case-studies/athens-greece)). What it lacked was a fine-grained, open picture of where trees are and which homes are far from them.
+Athens is one of Europe's hottest capitals and a dense Mediterranean metropolis. The city already treats heat as a named, ranked hazard (see our [Chief Heat Officer case study](/case-studies/athens-greece)). What it lacked was a fine-grained, open picture of where trees are and which homes are far from them.
 
 The **3-30-300 rule**, proposed by urban forester Cecil Konijnendijk, gives a simple test: every resident should see **3** trees from their home, school or workplace, live in a neighbourhood with at least **30%** tree canopy, and be no more than **300 m** from a public green space.
 
 ## The intervention
 
-Athens was one of six pilot cities in **Urban ReLeaf**, an EU Horizon Europe project (grant 101086638) coordinated by IIASA. The Athens pilot was run by the City of Athens' IT company DAEM with the National Observatory of Athens and other partners, through three campaigns:
+Athens was one of six pilot cities in **Urban ReLeaf**, an EU Horizon Europe project (grant 101086638) coordinated by IIASA. The Athens pilot was run by DAEM, the City of Athens' IT company, with the National Observatory of Athens, the research institute ICCS and the company CIBOS, through three campaigns:
 
-- **Heat discomfort:** municipal street cleaners wore heat sensors during their summer shifts, recording what outdoor workers actually experience
+- **Heat at street level:** 92 municipal cleaning workers carried wearable temperature and humidity sensors on their daily routes across all districts from June to September 2025, collecting more than 208,000 measurements of the heat outdoor workers actually face
 - **Air quality monitoring** across the city
-- **An updated city tree registry**, built with citizen input
+- **An updated city tree registry**, with residents recording trees in the free Urban ReLeaf Tree Registry app (in Greek and English). Across Athens and Mannheim, the two cities that piloted the app, almost 240 residents recorded more than 380 trees
 
-On top of this, the space company CLS mapped the city's trees from very high resolution Pléiades and Pléiades Neo satellite imagery (acquired 2020 to 2023):
+On top of this, the project's Earth-observation partner CLS mapped the city's trees from very high resolution Pléiades and Pléiades Neo satellite imagery (acquired 2020 to 2023):
 
 - a **tree canopy cover map at 1 m resolution**
 - an **individual tree crown map**, one polygon per tree
-- a **3-30-300 assessment** that gives every OpenStreetMap building in Athens a pass or fail on each part of the rule: at least three trees within 25 m, more than 30% canopy within 500 m, and a green-space entrance within 300 m on foot
+- a **3-30-300 assessment** that gives every OpenStreetMap building within the city boundary a pass or fail on each part of the rule: at least three trees within 25 m, more than 30% canopy within 500 m, and a green-space entrance within 300 m on foot
 
 In December 2026 all three layers were published on Zenodo under a CC BY 4.0 licence, together with the same layers for Cascais, Dundee, Mannheim, Riga and Utrecht.
 
@@ -55,7 +59,7 @@ We counted the published Athens 3-30-300 file, which scores **86,419 buildings**
 - **The 30% canopy target is the hardest gap.** Most buildings have a few trees nearby, but almost none sit in a neighbourhood with 30% canopy. Averaged across buildings, canopy within 500 m is about 10%.
 - The Athens canopy map scored **98% overall accuracy** against 50 independently interpreted samples (92 to 100% across the six cities).
 - Any planner, researcher or resident can now download the Athens files (a 2.0 MB GeoTIFF canopy map and a 29.3 MB GeoPackage of building scores) and open them in QGIS to see which blocks fail which part of the rule.
-- Across the project, more than 3,800 residents took part, and citizen data fed into tree planting in Cascais, Riga's greening plan and Dundee's open space strategy. The published sources do not yet report a planning decision in Athens that used the 3-30-300 layer.
+- Across the project, more than 3,800 residents took part, and citizen data fed into tree planting in Cascais, Riga's greening plan and Dundee's open space strategy. The project says the workers' heat data is helping Athens find where more shade, cooling or worker protection is needed. The published sources do not yet report a planning decision in Athens that used the 3-30-300 layer.
 
 ## Lessons
 
@@ -69,7 +73,9 @@ We counted the published Athens 3-30-300 file, which scores **86,419 buildings**
 - Building counts: Urban Climate Tools tally of `Urban_Releaf_Athens_3_30_300.gpkg` (fields `component_3`, `component_30`, `component_300`, `nb_comp_val`), 22 December 2026.
 - Lhernould, A. et al. (2026). [3-30-300 Rule Assessment: Athens, Cascais, Dundee, Mannheim, Riga and Utrecht](https://zenodo.org/records/25042006). Zenodo, CC BY 4.0.
 - Lhernould, A. et al. (2026). [Urban ReLeaf Individual Tree Crown Maps](https://zenodo.org/records/25041885). Zenodo, CC BY 4.0.
+- Veeckman, C. et al. (2026). [The Urban ReLeaf Toolkit](https://doi.org/10.5281/zenodo.23797684), section 5.2 "Athens: learning from the people who work in the heat" and the Tree Registry and TRH sensor tool pages. Zenodo, CC BY-SA 4.0.
 - Tsakanika, D. and Christantoni, I. (2025). [Athens Pilot Report (D4.4)](https://zenodo.org/records/18015409). Urban ReLeaf, Zenodo.
 - CORDIS (22 October 2026). [Citizen science shapes policies supporting greener, fairer European cities](https://cordis.europa.eu/article/id/467926-citizen-science-shapes-policies-supporting-greener-fairer-european-cities)
 - IMPETUS (2024). [3-30-300 Athens](https://impetus4cs.eu/3-30-300-athens/)
-- Population: Hellenic Statistical Authority, 2021 census (Municipality of Athens).
+- CORDIS. [Urban ReLeaf project record](https://cordis.europa.eu/project/id/101086638) (coordinator IIASA, 2023 to 2026).
+- Population: Hellenic Statistical Authority, 2021 census (Municipality of Athens), via [Wikipedia](https://en.wikipedia.org/wiki/Athens).
