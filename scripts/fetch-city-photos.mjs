@@ -48,7 +48,7 @@ const CITIES = [
   { file: 'stuttgart', md: 'stuttgart-germany.md', name: 'Stuttgart Germany',
     alt: 'Stuttgart in its basin, ringed by wooded and vineyard-covered hillsides',
     exclude: /winter|snow|schnee|night|nacht|christmas|weihnacht/i,
-    queries: ['Stuttgart Panorama Sommer', 'Stuttgart Talkessel', 'Blick auf Stuttgart', 'Stuttgart Weinberge', 'Stuttgart Panorama', 'View of Stuttgart'] },
+    queries: ['Stuttgart', 'Stuttgart Sommer', 'Stuttgart Germany', 'Stuttgart Stadtansicht', 'Stuttgart Weinberg', 'Stuttgart Karlshöhe', 'Stuttgart Birkenkopf', 'Stuttgart Killesberg', 'Stuttgart Fernsehturm Blick'] },
 ];
 
 async function api(params) {
@@ -97,7 +97,7 @@ if (process.env.PHOTO_LIST) {
   const city = CITIES.find((c) => c.file === process.env.PHOTO_LIST);
   for (const q of city?.queries || []) {
     const rows = await candidates(q, city.photoOnly ? PHOTO_ALLOWED : ALLOWED, city.exclude);
-    console.log(`\n## ${q}`);
+    console.log(`\n## ${q} (${rows.length} usable)`);
     for (const i of rows.slice(0, 8)) console.log(`${i.title} | ${i.licence} | ${i.artist} | ${i.desc} | ${i.thumb}`);
   }
   process.exit(0);
