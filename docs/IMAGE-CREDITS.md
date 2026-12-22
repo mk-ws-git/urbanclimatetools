@@ -37,3 +37,4 @@ City photographs on case-study pages are from Wikimedia Commons under CC BY or C
 | Doha Qatar | doha.jpg | Zairon | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Doha_Skyline_03.jpg |
 | Paris France | paris.jpg | Shepard4711 | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Paris_at_night%2C_4_July_2013.jpg |
 | milan | milan.jpg | Daniel Case | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Milan_skyline_with_Unicredit_Tower_and_Bosco_Verticale.jpg |
+| Stuttgart Germany | stuttgart.jpg | Frank Nowotny | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Stuttgart-Rohracker.jpg |
