@@ -62,7 +62,7 @@ const markers = studies.map((s) => ({
       { attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, OpenStreetMap contributors', maxZoom: 16 },
     );
 
-    const map = L.map('case-study-map', { zoomControl: true, scrollWheelZoom: false })
+    const map = L.map('case-study-map', { zoomControl: true, scrollWheelZoom: false, zoomSnap: 0.25 })
       .setView([15, 15], 2);
 
     // Follow the site theme (the toggle), and swap tiles when it changes.
@@ -103,6 +103,17 @@ const markers = studies.map((s) => ({
       return { m, marker };
     });
 
+    // Open on the whole set of pins, with room around the edges.
+    const all = markers.map((m) => [m.lat, m.lng]);
+    // On a phone the pins span nearly the whole map width, so step back a little
+    // further to keep the outermost pins clear of the edges.
+    const fitTo = (pts, opts = {}) => {
+      const narrow = map.getSize().x < 600;
+      const z = map.getBoundsZoom(pts, false, L.point(narrow ? 40 : 96, 96));
+      map.setView(L.latLngBounds(pts).getCenter(), Math.min(5, Math.max(0, z - (narrow ? 0.5 : 0))), opts);
+    };
+    fitTo(all, { animate: false });
+
     // The part-of-the-city buttons filter the map as well as the list.
     const applyPart = (part, animate) => {
       placed.forEach(({ m, marker }) => {
@@ -112,8 +123,7 @@ const markers = studies.map((s) => ({
       });
       const shown = placed.filter(({ marker }) => map.hasLayer(marker)).map(({ m }) => [m.lat, m.lng]);
       const opts = { duration: animate ? 0.6 : 0, animate };
-      if (part === 'all' || shown.length === 0) map.setView([15, 15], 2, { animate });
-      else map.fitBounds(shown, { padding: [40, 40], maxZoom: 5, ...opts });
+      fitTo(shown.length ? shown : all, opts);
     };
     document.addEventListener('partchange', (e) => applyPart(e.detail, true));
     // A part may already be picked (from ?part=) before the map has loaded.

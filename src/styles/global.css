@@ -482,7 +482,8 @@ h2:not(.text-xs, .text-sm, .text-base, .text-lg) { font-size: clamp(1.5rem, 2.1v
     box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
   }
   .pin svg { width: 60%; height: 60%; }
-  .leaflet-marker-icon.uct-pin { background: none; border: 0; }
+  .leaflet-marker-icon.uct-pin { display: flex; align-items: center; justify-content: center; background: none; border: 0; }
+  @media (max-width: 600px) { .uct-pin .pin { width: 22px; height: 22px; border-width: 1.5px; } }
   .uct-pin .pin { transition: transform 0.15s; }
   .uct-pin:hover .pin { transform: scale(1.15); }
   :root { --pin: #3E8E2F; }
