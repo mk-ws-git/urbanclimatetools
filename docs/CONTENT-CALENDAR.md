@@ -16,8 +16,8 @@ _Rescheduled 2026-12-22: the seven entries due 10 Nov to 22 Dec were never draft
 |---|---|---|---|---|---|
 | 2027-01-05 | Tool | Urban ReLeaf Toolkit | Free guide for cities on using citizen science for heat, air quality and green-space access | green | PR #30 |
 | 2027-01-12 | Case study | Athens: Urban ReLeaf | Testing every building against the 3-30-300 rule with canopy maps and citizen tree data | Europe | PR #31 |
-| 2027-01-19 | Case study | Stuttgart | Cold-air ventilation corridors written into the city's zoning | Europe |  |
-| 2027-01-26 | Tool | CDC Heat and Health Tracker | US heat-health indicators by county | heat |  |
+| 2027-01-19 | Case study | Stuttgart | Cold-air ventilation corridors written into the city's zoning | Europe | PR #34 |
+| 2027-01-26 | Tool | NWS HeatRisk | Seven-day heat-health risk forecast for the contiguous US (replaces the CDC Heat and Health Tracker, unmaintained since 2025) | heat | PR #35 |
 | 2027-02-02 | Case study | Chennai | Restoring lakes and wetlands after the 2015 floods | Asia |  |
 | 2027-02-09 | Tool | World Bank Climate Change Knowledge Portal | Country and sub-national climate data and projections | data |  |
 | 2027-02-16 | Case study | Sydney | Cooling the west: urban heat and the Greener Places strategy | Oceania |  |
