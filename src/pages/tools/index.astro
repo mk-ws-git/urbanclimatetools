@@ -153,7 +153,12 @@ const difficulties = ['beginner', 'intermediate', 'advanced'];
   .level-n { font-size: 0.8125rem; color: var(--ink-3); }
   .level[aria-pressed='true'] { background: var(--pin); color: #fff; }
   .level[aria-pressed='true'] .level-n { color: rgb(255 255 255 / 0.8); }
-  @media (max-width: 480px) { .level { padding: 0 0.625rem; font-size: 0.875rem; } }
+  @media (max-width: 520px) {
+    .levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; border-radius: 6px; }
+    .level { border-left: 0; border-top: 1px solid var(--rule); }
+    .level:nth-child(even) { border-left: 1px solid var(--rule); }
+    .level:nth-child(-n+2) { border-top: 0; }
+  }
 
   .result { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
   .result-n { font-size: 1.125rem; }
