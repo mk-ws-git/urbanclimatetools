@@ -45,6 +45,9 @@ const CITIES = [
   { file: 'doha', md: 'doha-qatar.md', name: 'Doha Qatar',
     alt: 'The skyline and corniche of Doha, Qatar',
     queries: ['Doha Qatar skyline', 'Doha corniche skyline', 'Doha Qatar cityscape'] },
+  { file: 'stuttgart', md: 'stuttgart-germany.md', name: 'Stuttgart Germany',
+    alt: 'Stuttgart in its basin, ringed by wooded and vineyard-covered hillsides',
+    queries: ['Stuttgart Kessel panorama', 'Stuttgart panorama Weinberge', 'Stuttgart cityscape'] },
 ];
 
 async function api(params) {
