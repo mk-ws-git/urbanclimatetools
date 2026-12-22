@@ -8,6 +8,7 @@ homepage: "https://doi.org/10.5281/zenodo.23797684"
 difficulty: beginner
 lastUpdated: "2026"
 featured: false
+published: "2027-01-05"
 dataInputs: ["Your city's greening, heat or air-quality question", "Local partners and resident volunteers"]
 outputs: ["Campaign designs and methods from six pilot cities", "Guidance on bringing citizen data into municipal planning", "Links to open tree canopy, tree crown and 3-30-300 datasets for the pilot cities"]
 ---
