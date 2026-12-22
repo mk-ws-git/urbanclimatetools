@@ -1,10 +1,13 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { PARTS, studyPart } from '../lib/parts.mjs';
+import { PART_ICONS } from '../lib/part-icons.mjs';
 
 interface Props {
   studies: CollectionEntry<'case-studies'>[];
+  showKey?: boolean;
 }
-const { studies } = Astro.props;
+const { studies, showKey = true } = Astro.props;
 
 const markers = studies.map((s) => ({
   lat: s.data.lat,
@@ -13,20 +16,41 @@ const markers = studies.map((s) => ({
   country: s.data.country,
   slug: s.id,
   themes: s.data.themes,
+  part: studyPart(s).id,
   stat: s.data.statValue ?? '',
   label: s.data.statLabel ?? '',
 }));
 ---
 
 <div class="relative overflow-hidden rounded-[4px] border" style="border-color: var(--rule)">
-  <div id="case-study-map" class="uct-map h-[300px] sm:h-[480px] w-full" style="background: var(--surface)"></div>
+  <div id="case-study-map" class="uct-map h-[340px] sm:h-[520px] w-full" style="background: var(--surface)"></div>
 </div>
+{showKey && (
+  <ul class="map-key" aria-label="Map key">
+    {PARTS.map((p) => (
+      <li><span class="pin" set:html={PART_ICONS[p.id]} /> {p.short}</li>
+    ))}
+  </ul>
+)}
+
+<style is:global>
+  .map-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 0.875rem;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+  .map-key li { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .map-key .pin { width: 24px; height: 24px; border-width: 1.5px; box-shadow: none; }
+</style>
 
 <!-- Leaflet -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-<script define:vars={{ markers }}>
+<script define:vars={{ markers, icons: PART_ICONS }}>
   window.addEventListener('load', () => {
     const L = window.L;
     if (!L) return;
@@ -38,19 +62,24 @@ const markers = studies.map((s) => ({
       { attribution: 'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, OpenStreetMap contributors', maxZoom: 16 },
     );
 
-    const map = L.map('case-study-map', { zoomControl: true, scrollWheelZoom: false })
+    const map = L.map('case-study-map', { zoomControl: true, scrollWheelZoom: false, zoomSnap: 0.25 })
       .setView([15, 15], 2);
 
     // Follow the site theme (the toggle), and swap tiles when it changes.
     let layer = tiles(document.documentElement.classList.contains('dark')).addTo(map);
+    // Offline copies (such as design mockups) can't load map tiles; a bundled
+    // outline of the land stands in when one is provided.
+    if (window.UCT_LAND) {
+      L.geoJSON(window.UCT_LAND, { interactive: false, style: { stroke: false, fillColor: '#DDE5DF', fillOpacity: 1 } }).addTo(map);
+    }
     document.addEventListener('themechange', (e) => {
       map.removeLayer(layer);
       layer = tiles(e.detail.dark).addTo(map);
       layer.bringToBack();
     });
 
-    // One marker style in the site accent; the figure does the talking in the popup.
-    markers.forEach((m) => {
+    // One leaf-green marker; its icon says which part of the city the project changed.
+    const placed = markers.map((m) => {
       const figure = m.stat
         ? `<p style="font-size:22px; font-weight:600; letter-spacing:-0.03em; margin:6px 0 0; color:#1B6A48">${m.stat}</p>
            <p style="font-size:12px; margin:2px 0 8px; color:#3A4841">${m.label}</p>`
@@ -61,9 +90,44 @@ const markers = studies.map((s) => ({
           ${figure}
           <a href="/case-studies/${m.slug}" style="font-size:12px; color:#9A4A0C; font-weight:600; text-decoration:underline">Read the case study</a>
         </div>`;
-      L.circleMarker([m.lat, m.lng], { radius: 7, color: '#0F1714', weight: 1.5, fillColor: '#F2A65A', fillOpacity: 1 })
+      const icon = L.divIcon({
+        className: 'uct-pin',
+        html: `<span class="pin">${icons[m.part]}</span>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+        popupAnchor: [0, -14],
+      });
+      const marker = L.marker([m.lat, m.lng], { icon, title: `${m.city}, ${m.country}`, alt: m.city })
         .addTo(map)
         .bindPopup(popup);
+      return { m, marker };
     });
+
+    // Open on the whole set of pins, with room around the edges.
+    const all = markers.map((m) => [m.lat, m.lng]);
+    // On a phone the pins span nearly the whole map width, so step back a little
+    // further to keep the outermost pins clear of the edges.
+    const fitTo = (pts, opts = {}) => {
+      const narrow = map.getSize().x < 600;
+      const z = map.getBoundsZoom(pts, false, L.point(narrow ? 40 : 96, 96));
+      map.setView(L.latLngBounds(pts).getCenter(), Math.min(5, Math.max(0, z - (narrow ? 0.5 : 0))), opts);
+    };
+    fitTo(all, { animate: false });
+
+    // The part-of-the-city buttons filter the map as well as the list.
+    const applyPart = (part, animate) => {
+      placed.forEach(({ m, marker }) => {
+        const show = part === 'all' || m.part === part;
+        if (show && !map.hasLayer(marker)) marker.addTo(map);
+        if (!show && map.hasLayer(marker)) marker.remove();
+      });
+      const shown = placed.filter(({ marker }) => map.hasLayer(marker)).map(({ m }) => [m.lat, m.lng]);
+      const opts = { duration: animate ? 0.6 : 0, animate };
+      fitTo(shown.length ? shown : all, opts);
+    };
+    document.addEventListener('partchange', (e) => applyPart(e.detail, true));
+    // A part may already be picked (from ?part=) before the map has loaded.
+    const picked = document.querySelector('[data-part][aria-pressed="true"]');
+    if (picked && picked.dataset.part !== 'all') applyPart(picked.dataset.part, false);
   });
 </script>
