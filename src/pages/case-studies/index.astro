@@ -2,9 +2,10 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyMap from '../../components/CaseStudyMap.astro';
-import CityFilter from '../../components/CityFilter.astro';
+import PartChips from '../../components/PartChips.astro';
 import { categoryLabel } from '../../lib/labels.mjs';
 import { PARTS, studyPart } from '../../lib/parts.mjs';
+import { PART_ICONS } from '../../lib/part-icons.mjs';
 
 const allStudies = (await getCollection('case-studies')).sort((a, b) => a.data.city.localeCompare(b.data.city));
 
@@ -19,16 +20,18 @@ const counts = Object.fromEntries(PARTS.map((p) => [p.id, allStudies.filter((s) 
 <BaseLayout title="Case Studies" description={`Explore ${allStudies.length} case studies showing how cities around the world have adapted to heat, flooding and sea-level rise.`}>
   <div class="page">
 
-    <div class="intro">
-      <header class="page-head">
-        <p class="section-label">The evidence</p>
-        <h1>What cities have actually done.</h1>
-        <p class="lede">
-          {allStudies.length} cities in {countryCount} countries. Tap a part of the drawing to see
-          what cities have done to their buildings, streets, parks and rivers.
-        </p>
-      </header>
-      <CityFilter counts={counts} total={allStudies.length} />
+    <header class="page-head">
+      <p class="section-label">The evidence</p>
+      <h1>What cities have actually done.</h1>
+      <p class="lede">
+        {allStudies.length} cities in {countryCount} countries. Each pin shows the part of the city
+        the project changed: its buildings, streets, parks, rivers and coasts, or the whole city.
+      </p>
+    </header>
+
+    <div class="map-hero">
+      <CaseStudyMap studies={allStudies} showKey={false} />
+      <PartChips counts={counts} total={allStudies.length} />
     </div>
 
     <div class="controls">
@@ -58,42 +61,24 @@ const counts = Object.fromEntries(PARTS.map((p) => [p.id, allStudies.filter((s) 
           {s.data.statValue && <span class="figure-stat">{s.data.statValue}</span>}
           {s.data.statLabel && <span class="entry-label">{s.data.statLabel}</span>}
           <span class="entry-title">{s.data.title}</span>
-          <span class="part-tag"><span class="chip-num">{studyPart(s).num}</span> {studyPart(s).short}</span>
+          <span class="part-tag"><span class="pin" set:html={PART_ICONS[studyPart(s).id]} /> {studyPart(s).short}</span>
         </a>
       ))}
     </div>
 
     <p id="cs-no-results" class="no-results" hidden>
       No case studies match those filters.
-      <button type="button" class="text-link" id="cs-reset">Clear filters</button>
+      <button type="button" class="text-link" id="cs-reset">Clear Filters</button>
     </p>
 
-    <section class="on-map" aria-label="Map of case studies">
-      <div class="group-head">
-        <h2>On the map</h2>
-        <span class="meta">{allStudies.length} cities</span>
-      </div>
-      <CaseStudyMap studies={allStudies} />
-    </section>
 
   </div>
 </BaseLayout>
 
 <style>
   .page { padding-bottom: 6rem; }
-  .intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0 3rem;
-    align-items: center;
-    padding-bottom: 2rem;
-  }
-  .intro .page-head { padding-bottom: 1.5rem; }
-  @media (min-width: 900px) {
-    .intro { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); align-items: end; }
-    .intro .page-head { padding-bottom: 0.5rem; align-self: center; }
-    .intro > :global(.city-filter) { padding-top: 2.5rem; }
-  }
+  .map-hero { display: flex; flex-direction: column; gap: 0.875rem; margin-bottom: 2rem; }
+  @media (max-width: 640px) { .map-hero > :first-child { margin-inline: -1rem; } }
   .controls {
     display: flex;
     flex-wrap: wrap;
@@ -111,11 +96,10 @@ const counts = Object.fromEntries(PARTS.map((p) => [p.id, allStudies.filter((s) 
     .controls #cs-search { flex-basis: 100%; }
   }
   .cs-item[hidden] { display: none; }
-  .part-tag { margin-top: 0.5rem; font-size: 0.875rem; color: var(--ink-2); }
+  .part-tag { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; font-size: 0.875rem; color: var(--ink-2); }
+  .part-tag :global(.pin) { width: 22px; height: 22px; border-width: 1.5px; box-shadow: none; }
   .chip-num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
   .no-results { padding: 4rem 0; color: var(--ink-2); }
-  .on-map { margin-top: 4rem; }
-  .on-map .group-head { margin-bottom: 1.5rem; }
 </style>
 
 <script>
@@ -146,7 +130,7 @@ const counts = Object.fromEntries(PARTS.map((p) => [p.id, allStudies.filter((s) 
   }
 
   const pickPart = (id: string) =>
-    document.querySelector<HTMLButtonElement>(`.chip[data-part="${id}"]`)?.click();
+    document.querySelector<HTMLButtonElement>(`.pchip[data-part="${id}"]`)?.click();
 
   document.addEventListener('partchange', (e) => {
     activePart = (e as CustomEvent<string>).detail;
@@ -163,5 +147,5 @@ const counts = Object.fromEntries(PARTS.map((p) => [p.id, allStudies.filter((s) 
   });
 
   const part = new URLSearchParams(window.location.search).get('part');
-  if (part && document.querySelector(`.chip[data-part="${part}"]`)) pickPart(part);
+  if (part && document.querySelector(`.pchip[data-part="${part}"]`)) pickPart(part);
 </script>

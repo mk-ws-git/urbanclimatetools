@@ -40,7 +40,7 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
   <div class="page">
 
     <nav class="crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
-      <a href="/">Home</a><span>/</span><a href="/case-studies">Case studies</a><span>/</span><span>{city}</span>
+      <a href="/">Home</a><span>/</span><a href="/case-studies">Case Studies</a><span>/</span><span>{city}</span>
     </nav>
 
     {photo && (
@@ -77,7 +77,7 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
           mode="locator"
           active={part.id}
           moreHref={`/case-studies?part=${part.id}`}
-          moreLabel={`More case studies: ${part.short.toLowerCase()}`}
+          moreLabel={`More Case Studies: ${part.short}`}
         />
       </div>
     </section>

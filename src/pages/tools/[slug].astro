@@ -41,7 +41,7 @@ const resolvedOg = ogImage ?? `/og/tools-${tool.id}.png`;
       <h1 class="wide">{title}</h1>
       <p class="lede">{tagline}</p>
       <div class="actions">
-        {homepage && <a href={homepage} target="_blank" rel="noreferrer" class="btn-primary">Open the tool</a>}
+        {homepage && <a href={homepage} target="_blank" rel="noreferrer" class="btn-primary">Open the Tool</a>}
         {github && <a href={github} target="_blank" rel="noreferrer" class="btn-secondary">Source on GitHub</a>}
       </div>
     </header>
@@ -99,7 +99,7 @@ const resolvedOg = ogImage ?? `/og/tools-${tool.id}.png`;
             mode="locator"
             active={part.id}
             moreHref={`/tools?part=${part.id}`}
-            moreLabel={`More tools: ${part.short.toLowerCase()}`}
+            moreLabel={`More Tools: ${part.short}`}
           />
         </div>
         {usedIn.length > 0 && (

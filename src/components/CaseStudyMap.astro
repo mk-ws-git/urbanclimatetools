@@ -5,8 +5,9 @@ import { PART_ICONS } from '../lib/part-icons.mjs';
 
 interface Props {
   studies: CollectionEntry<'case-studies'>[];
+  showKey?: boolean;
 }
-const { studies } = Astro.props;
+const { studies, showKey = true } = Astro.props;
 
 const markers = studies.map((s) => ({
   lat: s.data.lat,
@@ -22,13 +23,15 @@ const markers = studies.map((s) => ({
 ---
 
 <div class="relative overflow-hidden rounded-[4px] border" style="border-color: var(--rule)">
-  <div id="case-study-map" class="uct-map h-[300px] sm:h-[480px] w-full" style="background: var(--surface)"></div>
+  <div id="case-study-map" class="uct-map h-[340px] sm:h-[520px] w-full" style="background: var(--surface)"></div>
 </div>
-<ul class="map-key" aria-label="Map key">
-  {PARTS.map((p) => (
-    <li><span class="pin" set:html={PART_ICONS[p.id]} /> {p.short}</li>
-  ))}
-</ul>
+{showKey && (
+  <ul class="map-key" aria-label="Map key">
+    {PARTS.map((p) => (
+      <li><span class="pin" set:html={PART_ICONS[p.id]} /> {p.short}</li>
+    ))}
+  </ul>
+)}
 
 <style is:global>
   .map-key {
@@ -64,6 +67,11 @@ const markers = studies.map((s) => ({
 
     // Follow the site theme (the toggle), and swap tiles when it changes.
     let layer = tiles(document.documentElement.classList.contains('dark')).addTo(map);
+    // Offline copies (such as design mockups) can't load map tiles; a bundled
+    // outline of the land stands in when one is provided.
+    if (window.UCT_LAND) {
+      L.geoJSON(window.UCT_LAND, { interactive: false, style: { stroke: false, fillColor: '#DDE5DF', fillOpacity: 1 } }).addTo(map);
+    }
     document.addEventListener('themechange', (e) => {
       map.removeLayer(layer);
       layer = tiles(e.detail.dark).addTo(map);
@@ -95,14 +103,21 @@ const markers = studies.map((s) => ({
       return { m, marker };
     });
 
-    // The city drawing above the list filters the map too.
-    document.addEventListener('partchange', (e) => {
-      const part = e.detail;
+    // The part-of-the-city buttons filter the map as well as the list.
+    const applyPart = (part, animate) => {
       placed.forEach(({ m, marker }) => {
         const show = part === 'all' || m.part === part;
         if (show && !map.hasLayer(marker)) marker.addTo(map);
         if (!show && map.hasLayer(marker)) marker.remove();
       });
-    });
+      const shown = placed.filter(({ marker }) => map.hasLayer(marker)).map(({ m }) => [m.lat, m.lng]);
+      const opts = { duration: animate ? 0.6 : 0, animate };
+      if (part === 'all' || shown.length === 0) map.setView([15, 15], 2, { animate });
+      else map.fitBounds(shown, { padding: [40, 40], maxZoom: 5, ...opts });
+    };
+    document.addEventListener('partchange', (e) => applyPart(e.detail, true));
+    // A part may already be picked (from ?part=) before the map has loaded.
+    const picked = document.querySelector('[data-part][aria-pressed="true"]');
+    if (picked && picked.dataset.part !== 'all') applyPart(picked.dataset.part, false);
   });
 </script>
