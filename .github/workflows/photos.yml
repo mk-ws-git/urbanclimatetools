@@ -6,6 +6,11 @@ name: Source city photos
 # manually from the Actions tab.
 on:
   workflow_dispatch:
+    inputs:
+      list:
+        description: "Only list candidates for this city file name (e.g. stuttgart); commits nothing"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -23,9 +28,12 @@ jobs:
       - run: npm ci
 
       - name: Fetch photos + wire frontmatter
+        env:
+          PHOTO_LIST: ${{ inputs.list }}
         run: node scripts/fetch-city-photos.mjs
 
       - name: Commit any new photos
+        if: inputs.list == ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

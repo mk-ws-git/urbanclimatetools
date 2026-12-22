@@ -47,7 +47,8 @@ const CITIES = [
     queries: ['Doha Qatar skyline', 'Doha corniche skyline', 'Doha Qatar cityscape'] },
   { file: 'stuttgart', md: 'stuttgart-germany.md', name: 'Stuttgart Germany',
     alt: 'Stuttgart in its basin, ringed by wooded and vineyard-covered hillsides',
-    queries: ['Stuttgart', 'View of Stuttgart', 'Stuttgart Germany', 'Stuttgart Panorama', 'Stuttgart Talkessel'] },
+    exclude: /winter|snow|schnee|night|nacht|christmas|weihnacht/i,
+    queries: ['Stuttgart Panorama Sommer', 'Stuttgart Talkessel', 'Blick auf Stuttgart', 'Stuttgart Weinberge', 'Stuttgart Panorama', 'View of Stuttgart'] },
 ];
 
 async function api(params) {
@@ -67,19 +68,39 @@ const infoOf = (p) => {
   };
 };
 
-async function bestCandidate(query, allow = ALLOWED) {
-  const r = await api({
-    action: 'query', generator: 'search', gsrsearch: `${query} filetype:bitmap`,
-    gsrnamespace: 6, gsrlimit: 30, prop: 'imageinfo',
-    iiprop: 'url|size|extmetadata|mime', iiurlwidth: 1600,
-  });
+async function candidates(query, allow = ALLOWED, exclude = null) {
+  // A query starting with "File:" pins one exact Commons file.
+  const r = await api(query.startsWith('File:')
+    ? { action: 'query', titles: query, prop: 'imageinfo', iiprop: 'url|size|extmetadata|mime', iiurlwidth: 1600 }
+    : {
+      action: 'query', generator: 'search', gsrsearch: `${query} filetype:bitmap`,
+      gsrnamespace: 6, gsrlimit: 30, prop: 'imageinfo',
+      iiprop: 'url|size|extmetadata|mime', iiurlwidth: 1600,
+    });
   const rows = Object.values(r.query?.pages || {}).map(infoOf).filter(Boolean)
     .filter((i) => i.mime === 'image/jpeg' && i.width >= 1800 && ALLOWED.test(i.licence)
       && i.width / i.height >= 1.3 && i.width / i.height <= 2.2 && i.thumb)
-    .filter((i) => allow.test(i.licence));
+    .filter((i) => allow.test(i.licence))
+    .filter((i) => !exclude || !exclude.test(`${i.title} ${i.desc}`));
   // Prefer wide, landscape-ish images (closest to ~1.6 wins ties by width).
   rows.sort((a, b) => Math.abs(a.width / a.height - 1.6) - Math.abs(b.width / b.height - 1.6) || b.width - a.width);
-  return rows[0] || null;
+  return rows;
+}
+
+async function bestCandidate(query, allow = ALLOWED, exclude = null) {
+  return (await candidates(query, allow, exclude))[0] || null;
+}
+
+// PHOTO_LIST=<file> prints the candidates for that city and writes nothing,
+// so a person can choose one and pin it with a "File:..." query.
+if (process.env.PHOTO_LIST) {
+  const city = CITIES.find((c) => c.file === process.env.PHOTO_LIST);
+  for (const q of city?.queries || []) {
+    const rows = await candidates(q, city.photoOnly ? PHOTO_ALLOWED : ALLOWED, city.exclude);
+    console.log(`\n## ${q}`);
+    for (const i of rows.slice(0, 8)) console.log(`${i.title} | ${i.licence} | ${i.artist} | ${i.desc} | ${i.thumb}`);
+  }
+  process.exit(0);
 }
 
 function injectFrontmatter(mdPath, city, pick) {
@@ -111,7 +132,7 @@ for (const city of CITIES) {
   }
   let pick = null;
   for (const q of city.queries) {
-    try { pick = await bestCandidate(q, city.photoOnly ? PHOTO_ALLOWED : ALLOWED); } catch (e) { /* try next query */ }
+    try { pick = await bestCandidate(q, city.photoOnly ? PHOTO_ALLOWED : ALLOWED, city.exclude); } catch (e) { /* try next query */ }
     if (pick) break;
   }
   if (!pick) { failed.push(city.file); console.log(`✗ ${city.file}: no licence-safe landscape candidate`); continue; }
