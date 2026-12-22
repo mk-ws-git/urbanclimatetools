@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { PARTS, studyPart } from '../lib/parts.mjs';
+import { PART_ICONS } from '../lib/part-icons.mjs';
 
 interface Props {
   studies: CollectionEntry<'case-studies'>[];
@@ -13,6 +15,7 @@ const markers = studies.map((s) => ({
   country: s.data.country,
   slug: s.id,
   themes: s.data.themes,
+  part: studyPart(s).id,
   stat: s.data.statValue ?? '',
   label: s.data.statLabel ?? '',
 }));
@@ -21,12 +24,30 @@ const markers = studies.map((s) => ({
 <div class="relative overflow-hidden rounded-[4px] border" style="border-color: var(--rule)">
   <div id="case-study-map" class="uct-map h-[300px] sm:h-[480px] w-full" style="background: var(--surface)"></div>
 </div>
+<ul class="map-key" aria-label="Map key">
+  {PARTS.map((p) => (
+    <li><span class="pin" set:html={PART_ICONS[p.id]} /> {p.short}</li>
+  ))}
+</ul>
+
+<style is:global>
+  .map-key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 0.875rem;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+  .map-key li { display: inline-flex; align-items: center; gap: 0.5rem; }
+  .map-key .pin { width: 24px; height: 24px; border-width: 1.5px; box-shadow: none; }
+</style>
 
 <!-- Leaflet -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-<script define:vars={{ markers }}>
+<script define:vars={{ markers, icons: PART_ICONS }}>
   window.addEventListener('load', () => {
     const L = window.L;
     if (!L) return;
@@ -49,8 +70,8 @@ const markers = studies.map((s) => ({
       layer.bringToBack();
     });
 
-    // One marker style in the site accent; the figure does the talking in the popup.
-    markers.forEach((m) => {
+    // One leaf-green marker; its icon says which part of the city the project changed.
+    const placed = markers.map((m) => {
       const figure = m.stat
         ? `<p style="font-size:22px; font-weight:600; letter-spacing:-0.03em; margin:6px 0 0; color:#1B6A48">${m.stat}</p>
            <p style="font-size:12px; margin:2px 0 8px; color:#3A4841">${m.label}</p>`
@@ -61,9 +82,27 @@ const markers = studies.map((s) => ({
           ${figure}
           <a href="/case-studies/${m.slug}" style="font-size:12px; color:#9A4A0C; font-weight:600; text-decoration:underline">Read the case study</a>
         </div>`;
-      L.circleMarker([m.lat, m.lng], { radius: 7, color: '#0F1714', weight: 1.5, fillColor: '#F2A65A', fillOpacity: 1 })
+      const icon = L.divIcon({
+        className: 'uct-pin',
+        html: `<span class="pin">${icons[m.part]}</span>`,
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+        popupAnchor: [0, -14],
+      });
+      const marker = L.marker([m.lat, m.lng], { icon, title: `${m.city}, ${m.country}`, alt: m.city })
         .addTo(map)
         .bindPopup(popup);
+      return { m, marker };
+    });
+
+    // The city drawing above the list filters the map too.
+    document.addEventListener('partchange', (e) => {
+      const part = e.detail;
+      placed.forEach(({ m, marker }) => {
+        const show = part === 'all' || m.part === part;
+        if (show && !map.hasLayer(marker)) marker.addTo(map);
+        if (!show && map.hasLayer(marker)) marker.remove();
+      });
     });
   });
 </script>

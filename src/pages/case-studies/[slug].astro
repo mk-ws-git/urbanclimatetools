@@ -4,6 +4,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CityFilter from '../../components/CityFilter.astro';
 import { categoryLabel } from '../../lib/labels.mjs';
 import { studyPart } from '../../lib/parts.mjs';
+import { PART_ICONS } from '../../lib/part-icons.mjs';
 
 export async function getStaticPaths() {
   const studies = await getCollection('case-studies');
@@ -219,7 +220,7 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
 <!-- Mini map -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script define:vars={{ lat: study.data.lat, lng: study.data.lng, city }}>
+<script define:vars={{ lat: study.data.lat, lng: study.data.lng, city, pinIcon: PART_ICONS[part.id] }}>
   window.addEventListener('load', () => {
     const L = window.L;
     if (!L) return;
@@ -237,7 +238,7 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
       layer = tiles(e.detail.dark).addTo(map);
       layer.bringToBack();
     });
-    L.circleMarker([lat, lng], { radius: 8, color: '#0F1714', fillColor: '#F2A65A', fillOpacity: 1, weight: 2 })
-      .addTo(map).bindPopup(city);
+    const icon = L.divIcon({ className: 'uct-pin', html: `<span class="pin">${pinIcon}</span>`, iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -14] });
+    L.marker([lat, lng], { icon, title: city, alt: city }).addTo(map).bindPopup(city);
   });
 </script>
