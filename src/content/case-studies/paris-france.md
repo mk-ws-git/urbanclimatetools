@@ -36,12 +36,19 @@ diagram:
     - at: open
       text: Hot asphalt
       tone: hot
+    spots:
+    - at: open
+      title: Sealed ground
+      text: No shade, no soil, and rain cannot soak in.
+    - at: sky
+      title: 2003 heatwave
+      text: It killed an estimated 15,000 people across France and still guides the city’s heat planning.
   - id: after
     label: OASIS Yard
     kind: now
     status: ~75 yards by 2022
     figure: ~700
-    caption: schoolyards to become cool islands by 2050, after 10 EU-funded pilots and about 75 greened by 2022.
+    caption: schoolyards to become cool islands, with all public yards targeted by 2050, after 10 EU-funded pilots.
     show:
     - sun
     - cool-air
@@ -50,12 +57,15 @@ diagram:
     - at: open
       text: Trees, water, soil
     spots:
+    - at: open
+      title: Asphalt out
+      text: Trees, shade, water features and permeable ground go in.
     - at: far
       title: Pupils help design
-      text: Asphalt comes out; trees, shade, water and permeable ground go in.
+      text: Children take part in redesigning their own yard.
     - at: homes
       title: Open to neighbours
-      text: Opening yards out of hours needs staffing and governance as much as design.
+      text: Opening yards out of hours needs staffing and rules as much as design.
 ---
 
 ## Background

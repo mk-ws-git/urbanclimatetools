@@ -38,6 +38,13 @@ diagram:
     - at: street
       text: 43 °C and above
       tone: hot
+    spots:
+    - at: street
+      title: Outdoor heat
+      text: Heat is a leading weather-related cause of death in Arizona.
+    - at: homes
+      title: No one in charge
+      text: There was no city office leading the heat response.
   - id: after
     label: Heat Office
     kind: now
@@ -55,10 +62,13 @@ diagram:
     spots:
     - at: homes
       title: Cooling centres
-      text: A later study questioned whether they reduce deaths; the city lacks staff to evaluate use.
-    - at: open
+      text: A later study questioned whether they reduce deaths, and the city lacks staff to evaluate them.
+    - at: street
       title: Cool pavement test
-      text: It lowers surface heat but raised the radiant heat people feel by about 5.5 °F (ASU study).
+      text: It lowers surface heat but raised the heat a person feels by about 5.5 °F (ASU study).
+    - at: verge
+      title: Deaths still high
+      text: Officials reported more than 400 heat deaths in 2024 so far.
 ---
 
 ## Background

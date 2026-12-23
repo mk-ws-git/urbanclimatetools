@@ -35,12 +35,19 @@ diagram:
     - at: street
       text: Runoff
       tone: water
+    spots:
+    - at: roof
+      title: Bare roof
+      text: Rain runs straight off and the roof heats up in the sun.
+    - at: pipe
+      title: Loaded drains
+      text: Runoff from roofs goes into the drains in a storm.
   - id: after
     label: Green Roof
     kind: now
-    status: Bylaw from 2009
+    status: Bylaw from 2009, repealed 2025
     figure: 1,200+
-    caption: green roofs built, about 111,400 m², under the mandate and the Eco-Roof grants for existing buildings.
+    caption: green roofs built, about 111,400 m², under the bylaw and the Eco-Roof grants for existing buildings.
     show:
     - rain
     - green-roof
@@ -49,9 +56,15 @@ diagram:
     - at: roof
       text: 20–60% of roof
     spots:
+    - at: roof
+      title: Sized by building
+      text: New buildings over 2,000 m² green 20 to 60% of their roof, depending on size.
+    - at: far
+      title: Eco-Roof grants
+      text: Grants helped existing buildings add green and cool roofs.
     - at: homes
       title: Repealed in 2025
-      text: The Province of Ontario repealed the bylaw, a reminder that results need legal foundations.
+      text: The Province of Ontario repealed the bylaw, so results need firm legal foundations.
 ---
 
 ## Background

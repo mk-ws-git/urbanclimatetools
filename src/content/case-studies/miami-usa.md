@@ -40,7 +40,10 @@ diagram:
     spots:
     - at: pipe
       title: Through the drains
-      text: Seawalls alone cannot stop water reaching the surface through limestone.
+      text: Seawater pushes up the drains at high tide.
+    - at: ground
+      title: Porous limestone
+      text: Seawalls alone cannot stop water rising through the ground.
   - id: after
     label: Valves & Pumps
     kind: now
@@ -52,6 +55,7 @@ diagram:
     - sea
     - pipe
     - backflow-valve
+    - pump
     - raised-road
     spots:
     - at: ground
@@ -60,6 +64,9 @@ diagram:
     - at: street
       title: Raised roads
       text: Miami Beach raises roads and adds pumps, which can push water onto neighbouring lots.
+    - at: far
+      title: $3.8 billion plan
+      text: The stormwater master plan calls for about $3.8 billion over four decades.
 ---
 
 ## Background

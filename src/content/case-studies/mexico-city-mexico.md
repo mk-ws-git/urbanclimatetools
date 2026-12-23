@@ -26,7 +26,7 @@ diagram:
     label: Pumped Dry
     kind: problem
     status: The problem
-    caption: Groundwater over-extraction causes subsidence of up to 50 cm a year, cracking pipes and buildings, while aquifers run low.
+    caption: Over-extraction of groundwater makes the land sink by up to 50 cm a year, cracking pipes and buildings, while aquifers run low.
     show:
     - rain
     - well
@@ -36,6 +36,13 @@ diagram:
     - at: ground
       text: Aquifer running low
       tone: water
+    spots:
+    - at: ground
+      title: Pumping the aquifer
+      text: Water is drawn from below faster than it is replaced.
+    - at: open
+      title: Sinking ground
+      text: The old lakebed compacts as water is removed.
   - id: after
     label: Rain Harvest
     kind: now
@@ -51,12 +58,15 @@ diagram:
       text: Rain to tank
       tone: water
     spots:
+    - at: homes
+      title: Roof to tank
+      text: Systems capture, filter and store roof runoff for household use.
     - at: verge
-      title: Less pressure on the aquifer
-      text: Stored roof water is filtered for household use, so less is pumped from below.
+      title: Eight months a year
+      text: A system can supply most of a home’s water in the rainy season.
     - at: ground
       title: Not a silver bullet
-      text: The deeper subsidence and infrastructure problems need longer-term fixes too.
+      text: Sinking and leaking pipes still need longer-term fixes.
 ---
 
 ## Background

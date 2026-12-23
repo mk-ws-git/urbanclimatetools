@@ -25,7 +25,7 @@ diagram:
     label: Eroding Coast
     kind: problem
     status: A century of retreat
-    caption: Project material blames breakwaters built at the Port of Lagos in 1908 to 1912 for blocking the sand that fed the beach.
+    caption: Eko Atlantic project material blames breakwaters built at the Port of Lagos in 1908 to 1912 for blocking the sand that fed the beach. The cause is disputed.
     show:
     - sea
     - erosion
@@ -33,11 +33,18 @@ diagram:
     - at: open
       text: Shore washing away
       tone: water
+    spots:
+    - at: far
+      title: Blocked sand
+      text: Breakwaters stop sand moving along the coast, so beaches are not replenished.
+    - at: open
+      title: Disputed cause
+      text: Independent reporting describes further land loss since reclamation began in 2007.
   - id: after
     label: Wall & Mangroves
     kind: now
     status: Ongoing
-    caption: Eko Atlantic reclaims land behind a seawall, while the state calls mangrove planting a priority to slow waves and erosion. Verified results were not found.
+    caption: Eko Atlantic reclaims land behind a seawall, while the state calls mangrove planting a priority to slow waves and erosion.
     show:
     - sea
     - sea-wall
@@ -46,9 +53,15 @@ diagram:
     - at: far
       text: Mangroves
     spots:
+    - at: open
+      title: Seawall
+      text: Supporters see it as shoreline protection; critics link it to wider environmental concerns.
+    - at: far
+      title: Mangrove planting
+      text: Mangroves slow waves and erosion, with restoration ongoing.
     - at: verge
-      title: Engineering vs nature
-      text: Large engineering projects and nature-based approaches can conflict, so independent assessment matters.
+      title: Not yet measured
+      text: Verified figures on mangroves restored or people protected are not yet public.
 ---
 
 ## Background

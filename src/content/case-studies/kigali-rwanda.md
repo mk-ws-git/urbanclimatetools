@@ -36,10 +36,17 @@ diagram:
     - at: street
       text: More frequent floods
       tone: water
+    spots:
+    - at: open
+      title: Wetland lost
+      text: Building and farming on the valley floor removed its natural sponge.
+    - at: street
+      title: Deadlier floods
+      text: Floods grew more frequent and deadly as the wetlands were lost.
   - id: after
     label: Eco-Park
     kind: now
-    status: Opened 2022
+    status: Nyandungu, opened 2022
     figure: 121 ha
     caption: of wetland restored at Nyandungu for roughly US$5 million, now catching stormwater, filtering pollution and serving as public green space.
     show:
@@ -52,12 +59,15 @@ diagram:
       text: Restored wetland
       tone: water
     spots:
+    - at: water
+      title: Catches stormwater
+      text: Ponds and wetland hold and filter rain.
     - at: open
       title: Trails and forest
-      text: Ponds, a riverine forest, walking trails and recreation areas.
+      text: A riverine forest, walking trails and recreation areas.
     - at: homes
       title: The social cost
-      text: The 2050 plan could affect more than 14,000 farming households, so livelihoods matter as much as engineering.
+      text: The 2050 plan could affect more than 14,000 farming households.
 ---
 
 ## Background

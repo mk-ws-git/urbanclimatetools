@@ -27,7 +27,7 @@ diagram:
     label: January 2023
     kind: past
     status: Record rainfall
-    caption: About 245 to 258 mm fell in a single day. Four people died in Auckland, and homes in flood paths were badly damaged.
+    caption: About 245 to 258 mm fell in a single day, and January was central Auckland’s wettest month on record. Four people died in the floods.
     show:
     - rain
     - river-wide
@@ -41,7 +41,10 @@ diagram:
     spots:
     - at: open
       title: Homes in the flood path
-      text: Properties were later sorted into risk categories; Category 3 means a house should be removed or not rebuilt.
+      text: Properties were then sorted into risk categories. Category 3 means a house should be removed or not rebuilt.
+    - at: sky
+      title: 539 mm in a month
+      text: January 2023 was the wettest month on record for central Auckland.
   - id: after
     label: Voluntary Buyout
     kind: now
@@ -59,9 +62,12 @@ diagram:
     - at: water
       title: Room for the river
       text: Bought-out land is not rebuilt, so floods no longer reach homes there.
+    - at: far
+      title: Up to $387 million
+      text: The Crown agreed to put up to $387 million toward Auckland’s Category 3 purchases.
     - at: homes
       title: Slow and uncertain
-      text: The first four buyouts came in December 2023; some insurers stopped covering Category 3 homes.
+      text: The first four buyouts came in December 2023, and some insurers stopped covering Category 3 homes.
 ---
 
 ## Background

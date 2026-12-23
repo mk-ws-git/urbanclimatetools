@@ -30,11 +30,19 @@ diagram:
     caption: The three sunken basins are places to play basketball, skate and gather.
     show:
     - sun
+    - people
     - water-square-dry
     - pipe
     labels:
     - at: open
       text: Sunken basins
+    spots:
+    - at: open
+      title: A sports square
+      text: Basins double as courts and seating in dry weather.
+    - at: far
+      title: €4.5 million
+      text: Everyday use helps justify the cost of the storage.
   - id: wet
     label: Heavy Rain
     kind: now
@@ -53,10 +61,10 @@ diagram:
     spots:
     - at: street
       title: Water led in
-      text: Rain from surrounding streets is directed into the basins.
-    - at: far
-      title: €4.5 million
-      text: Combining storage with public space helps justify the cost through everyday use.
+      text: Rain from the surrounding streets is directed into the basins.
+    - at: water
+      title: Held until the storm passes
+      text: Water stays in the square instead of overloading the sewers.
 ---
 
 ## Background

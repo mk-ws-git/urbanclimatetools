@@ -45,6 +45,9 @@ diagram:
     - at: pipe
       title: Sewer at capacity
       text: In a cloudburst far more rain falls than the pipes can take.
+    - at: homes
+      title: Basements flood
+      text: Water backs up from the street into homes.
   - id: sewer
     label: Bigger Sewers
     kind: rejected
@@ -61,7 +64,10 @@ diagram:
     spots:
     - at: pipe
       title: A much bigger pipe
-      text: Sewer-only was costed at about DKK 20 billion.
+      text: The sewer-only option was costed at about DKK 20 billion.
+    - at: open
+      title: Nothing new above ground
+      text: Streets and parks stay as they are.
   - id: plan
     label: Cloudburst Plan
     kind: chosen

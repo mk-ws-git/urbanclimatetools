@@ -26,7 +26,7 @@ diagram:
     label: Through Traffic
     kind: problem
     status: The Eixample grid
-    caption: Dense streets with little greenery and some of Europe’s worst traffic pollution and noise.
+    caption: Dense 19th-century streets with little greenery and some of Europe’s worst traffic pollution and noise.
     show:
     - sun
     - cars
@@ -36,6 +36,13 @@ diagram:
     - at: street
       text: Traffic, NO₂, noise
       tone: hot
+    spots:
+    - at: street
+      title: Cars everywhere
+      text: Through-traffic runs on every street in the grid.
+    - at: open
+      title: Little greenery
+      text: The dense grid left little room for trees and parks.
   - id: after
     label: Superblock
     kind: now
@@ -55,12 +62,15 @@ diagram:
     - at: street
       title: Junctions become plazas
       text: Motor traffic is limited to the perimeter streets.
+    - at: verge
+      title: Trees and shade
+      text: New trees, shade and permeable surfaces lower street temperatures.
     - at: open
       title: Green axes
-      text: The plan converts one in three Eixample streets into linear parks.
+      text: The plan turns one in three Eixample streets into linear parks.
     - at: homes
       title: Who benefits
-      text: Cities need to watch for traffic displacement and green gentrification.
+      text: Cities need to watch for traffic displacement and “green gentrification”.
 ---
 
 ## Background

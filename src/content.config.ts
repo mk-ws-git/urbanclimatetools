@@ -18,7 +18,7 @@ const diagramSchema = z.object({
     caption: z.string(),
     show: z.array(featureEnum).min(1),
     labels: z.array(z.object({ at: anchorEnum, text: z.string().max(24), tone: z.enum(['water', 'hot']).optional() })).max(4).default([]),
-    spots: z.array(z.object({ at: anchorEnum, title: z.string(), text: z.string() })).max(4).default([]),
+    spots: z.array(z.object({ at: anchorEnum, title: z.string().max(40), text: z.string().max(160) })).min(2).max(4),
   })).min(2).max(3),
   compare: z.object({
     bars: z.array(z.object({ state: z.string(), label: z.string(), value: z.number(), display: z.string().optional(), note: z.string().optional() })),

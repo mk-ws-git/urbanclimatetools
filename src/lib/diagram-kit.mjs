@@ -22,6 +22,7 @@ export const ANCHORS = {
   open: [645, 140],
   water: [645, 232],
   far: [760, 90],
+  deep: [650, 272],
 };
 
 const tree = (x, y = 200, r = 18, h = 38, cls = '') =>

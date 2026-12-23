@@ -36,6 +36,13 @@ diagram:
     - at: street
       text: Waterlogged street
       tone: water
+    spots:
+    - at: verge
+      title: Hard ground
+      text: Sealed surfaces let no rain soak in.
+    - at: pipe
+      title: Overwhelmed drains
+      text: Everything runs to the drains at once.
   - id: after
     label: Sponge City
     kind: goal
@@ -60,7 +67,7 @@ diagram:
       text: They store rain in medium storms.
     - at: pipe
       title: Still needs drains
-      text: In July 2016 over 600 mm fell in a week, against a design of about 32 mm a day, so big drains are still needed.
+      text: In July 2016 over 600 mm fell in a week, against a design of about 32 mm a day.
 ---
 
 ## Background

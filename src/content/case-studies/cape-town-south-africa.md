@@ -21,13 +21,13 @@ imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Camps_bay_%285346031947
 published: "2026-07-22"
 diagram:
   title: Avoiding Day Zero
-  intro: After three years of drought, Cape Town came close to turning off most taps.
+  intro: After three years of drought, Cape Town came close to turning off most of its taps.
   states:
   - id: before
     label: Day Zero Looms
     kind: past
     status: January 2018
-    caption: Dam levels fell below 30%, and the projected Day Zero moved forward to 12 April.
+    caption: Dam levels fell below 30%, and the projected Day Zero moved forward from 21 April to 12 April.
     show:
     - sun
     - reservoir-low
@@ -36,12 +36,19 @@ diagram:
     - at: water
       text: Dams below 30%
       tone: water
+    spots:
+    - at: water
+      title: Falling dams
+      text: Day Zero was the date dams would be too low to supply most taps.
+    - at: homes
+      title: Normal use
+      text: Homes were still using far more water than the dams could support.
   - id: after
     label: Water Cut in Half
     kind: now
     status: By March 2018
     figure: 50%+
-    caption: cut in citywide daily use, to about 500 million litres a day, through restrictions, pricing and a big public campaign. Rains from June 2018 refilled the dams.
+    caption: cut in citywide daily use, to roughly 500 million litres a day, through restrictions, pricing and a large public campaign.
     show:
     - rain
     - reservoir
@@ -53,10 +60,13 @@ diagram:
     spots:
     - at: homes
       title: 50 litres a day
-      text: Residents were limited to 87 litres a day, then 50 litres from 1 February 2018.
+      text: Use was limited to 87 litres a person, then 50 litres from 1 February 2018.
     - at: far
-      title: Visible dam data
-      text: Clear messaging and public dam levels changed behaviour faster than new supply could be built.
+      title: Dam levels in public
+      text: Clear messages and visible dam data changed behaviour faster than new supply could be built.
+    - at: water
+      title: Rain refilled the dams
+      text: Strong rains from June 2018 helped the dams recover, and Day Zero was called off.
 ---
 
 ## Background

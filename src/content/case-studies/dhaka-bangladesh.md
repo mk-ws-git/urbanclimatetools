@@ -27,7 +27,7 @@ diagram:
     label: Wetlands
     kind: past
     status: 1960s
-    caption: Wetlands and canals soaked up and carried away the monsoon rain.
+    caption: Wetlands, canals and retention ponds soaked up and carried away the monsoon rain.
     show:
     - rain
     - wetland
@@ -35,6 +35,13 @@ diagram:
     labels:
     - at: open
       text: Wetland absorbs rain
+    spots:
+    - at: open
+      title: Natural drainage
+      text: Low wetland areas filled with water in the monsoon instead of the streets.
+    - at: water
+      title: Canals
+      text: A network of canals carried water away from the city.
   - id: after
     label: Built Over
     kind: problem
@@ -51,12 +58,15 @@ diagram:
       text: Waterlogging
       tone: water
     spots:
+    - at: open
+      title: Filled for building
+      text: Development has filled wetlands, canals and ponds.
     - at: pipe
       title: Drains alone fall short
       text: Experts note that drains and box culverts have not solved waterlogging.
     - at: far
-      title: Reviving canals
-      text: A 2022 project aims to revive four canals; results showing less flooding were not found.
+      title: Reviving four canals
+      text: A 2022 project aims to revive the Kalunagar, Jirani, Manda and Shyampur canals.
 ---
 
 ## Background

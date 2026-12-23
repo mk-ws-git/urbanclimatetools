@@ -27,7 +27,7 @@ diagram:
     label: Bare Roof
     kind: problem
     status: Most roofs today
-    caption: About 60% of Amsterdam’s roof area is suitable for greening, yet only about 4% is used. Rain runs straight off into the drains.
+    caption: Around 60% of Amsterdam’s roof area is suitable for greening, yet only about 4% is used. Rain runs straight off into the drains.
     show:
     - rain
     - pipe
@@ -35,10 +35,16 @@ diagram:
     labels:
     - at: roof
       text: Bare roof
-    spots:
     - at: street
-      title: Runoff
-      text: Rain from bare roofs goes straight into the street and sewers.
+      text: Runoff
+      tone: water
+    spots:
+    - at: roof
+      title: Unused space
+      text: A nationwide survey found most of the city’s roof area could be greened right away.
+    - at: pipe
+      title: Straight to the sewer
+      text: Rain from bare roofs goes into the drains all at once in a storm.
   - id: after
     label: Blue-Green Roof
     kind: now
@@ -54,12 +60,15 @@ diagram:
       text: Water held on roof
       tone: water
     spots:
+    - at: roof
+      title: Stores rain on the roof
+      text: Blue-green roofs hold rainwater on the roof instead of sending it straight to the drains.
     - at: homes
       title: Subsidies
-      text: Summaries report support of up to 50% of cost, with a minimum area of 30 m²; check current municipal rules.
-    - at: street
+      text: Support of up to 50% of the cost has been reported, for roofs of at least 30 m².
+    - at: far
       title: What limits uptake
-      text: Inconsistent subsidy availability makes housing associations reluctant to commit.
+      text: Inconsistent subsidies make housing associations reluctant to commit.
 ---
 
 ## Background

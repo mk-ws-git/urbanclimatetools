@@ -20,7 +20,7 @@ imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Historic_City_of_Ahmeda
 published: "2026-07-22"
 diagram:
   title: Warning people before the heat
-  intro: After a deadly 2010 heatwave, Ahmedabad built South Asia’s first city Heat Action Plan.
+  intro: After a deadly 2010 heatwave, Ahmedabad built South Asia’s first city Heat Action Plan, launched in 2013.
   states:
   - id: before
     label: No Plan
@@ -40,18 +40,22 @@ diagram:
     spots:
     - at: homes
       title: Hot homes
-      text: Without warning or support, people faced the heat on their own.
+      text: Roofs soaked up the sun and indoor temperatures climbed.
+    - at: sky
+      title: No warning
+      text: There was no citywide alert to tell people, hospitals or the media what was coming.
   - id: after
     label: Heat Action Plan
     kind: now
     status: Since 2013
     figure: 1,190
-    caption: fewer deaths per year after the plan began, a peer-reviewed evaluation estimated. India now has heat action plans in dozens of cities and states.
+    caption: fewer deaths a year after the plan began, a peer-reviewed evaluation estimated. India now has heat action plans in dozens of cities and states.
     show:
     - sun
     - heat-haze
     - cool-roof
     - cooling-centre
+    - tap
     - alert
     labels:
     - at: roof
@@ -60,10 +64,13 @@ diagram:
     - at: sky
       title: Colour-coded alerts
       text: Heat alerts go to hospitals, media and the public days in advance.
-    - at: homes
-      title: Cooling spaces
-      text: Temples, malls and public buildings open as cooling spaces, and water distribution is scaled up.
+    - at: roof
+      title: Cool roofs
+      text: High-albedo and lime-washed roofs were piloted in low-income areas to cut indoor heat.
     - at: street
+      title: Cooling spaces and water
+      text: Temples, malls and public buildings open as cooling spaces, and water distribution is scaled up.
+    - at: verge
       title: Trained health workers
       text: Front-line staff learn to recognise and treat heat illness.
 ---

@@ -33,6 +33,17 @@ diagram:
     - heat-haze
     - hot-roof
     - hot-inside
+    labels:
+    - at: roof
+      text: Bare roof
+      tone: hot
+    spots:
+    - at: homes
+      title: Hot top floors
+      text: Heat passes through the roof into the rooms below.
+    - at: street
+      title: A hot city
+      text: Roofs add to the heat that builds up across the city.
   - id: after
     label: Green Roof
     kind: now
@@ -50,6 +61,9 @@ diagram:
     - at: homes
       title: 1 to 3 °C cooler ceilings
       text: A 2004 study found lightweight green roofs could lower ceiling temperatures by 1 to 3 °C.
+    - at: roof
+      title: Stricter since 2009
+      text: Public buildings over 250 m² are covered too.
     - at: street
       title: Slow start
       text: Only about 13 hectares were greened in fiscal 2002, partly because of high upfront costs.

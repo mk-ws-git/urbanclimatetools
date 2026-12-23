@@ -36,12 +36,19 @@ diagram:
     - at: street
       text: Hot asphalt
       tone: hot
+    spots:
+    - at: street
+      title: Cars and asphalt
+      text: Hard, sunny streets with little shade.
+    - at: homes
+      title: Nowhere to cool off
+      text: Few places nearby to drink water or rest in the shade.
   - id: after
     label: Cool Street
     kind: now
     status: Measured effect
-    figure: 1.2 °C
-    caption: daytime cooling from street trees, and over 2 °C in shaded spots. Trees were the single most effective measure.
+    figure: up to 1.2 °C
+    caption: lower daytime air temperature from street trees, and over 2 °C in shaded spots. More tree cover was the single most effective measure.
     show:
     - sun
     - cool-air
@@ -59,7 +66,7 @@ diagram:
       text: About 1,600 drinking fountains and 22 cool zones open in summer.
     - at: open
       title: 4,500 trees a year
-      text: With a goal of green space within 250 metres of everyone.
+      text: Plus green facades and new parks.
 ---
 
 ## Background

@@ -21,7 +21,7 @@ imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Atardecer_En_Santiago_%
 published: "2026-10-29"
 diagram:
   title: Greening the hottest neighbourhoods first
-  intro: In Santiago, wealthy eastern communes have plenty of trees; dense southern ones have little.
+  intro: In Santiago, wealthy eastern communes have plenty of trees and parks; dense southern ones have little.
   states:
   - id: before
     label: Little Green
@@ -37,6 +37,13 @@ diagram:
     - at: street
       text: Hot, few trees
       tone: hot
+    spots:
+    - at: open
+      title: Unequal green
+      text: Eastern communes have abundant canopy; southern ones have little.
+    - at: sky
+      title: A basin that traps heat
+      text: The Andes ring the city and poor ventilation holds the heat.
   - id: after
     label: Parks Targeted
     kind: now
@@ -57,7 +64,10 @@ diagram:
       text: Stgo+ sets out 10 strategies and 37 actions, prioritised by heat and canopy mapping.
     - at: roof
       title: Simulated, not measured
-      text: Green-roof cooling comes from simulations; a citywide evaluation is still missing.
+      text: Green-roof cooling comes from simulations.
+    - at: far
+      title: No citywide check yet
+      text: A citywide evaluation of canopy gain and temperature has not been done.
 ---
 
 ## Background
