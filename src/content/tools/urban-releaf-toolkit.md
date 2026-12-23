@@ -6,6 +6,7 @@ tags: [citizen-science, tree-canopy, heat, air-quality, participation, 3-30-300,
 license: Free-to-use
 homepage: "https://doi.org/10.5281/zenodo.23797684"
 difficulty: beginner
+startWith: place
 lastUpdated: "2026"
 featured: false
 published: "2027-01-05"
