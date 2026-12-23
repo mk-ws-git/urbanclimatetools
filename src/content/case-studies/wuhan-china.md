@@ -60,7 +60,7 @@ diagram:
       text: They store rain in medium storms.
     - at: pipe
       title: Still needs drains
-      text: 'Record rain in 2020 still caused flooding: sponge measures complement big drains, not replace them.'
+      text: In July 2016 over 600 mm fell in a week, against a design of about 32 mm a day, so big drains are still needed.
 ---
 
 ## Background

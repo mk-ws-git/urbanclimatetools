@@ -41,7 +41,7 @@ diagram:
     kind: now
     status: Cosecha de Lluvia, since 2019
     figure: 62,700+
-    caption: household rainwater systems installed by October 2023, prioritising water-stressed, lower-income boroughs.
+    caption: household rainwater systems installed across nine boroughs by the end of 2023; the city reported over 73,000 by August 2024.
     show:
     - rain
     - rain-tank

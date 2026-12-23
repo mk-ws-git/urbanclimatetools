@@ -41,7 +41,7 @@ diagram:
     kind: now
     status: Sant Antoni superblock
     figure: ~25%
-    caption: drop in NO₂ measured within a year, with sharp falls in interior traffic and less noise, while local shops held up or improved.
+    caption: drop in NO₂ at one crossing within a year, with daytime noise down about 3.5 dB and over 900 people an hour using the reclaimed space.
     show:
     - sun
     - people

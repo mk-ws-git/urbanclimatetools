@@ -26,7 +26,7 @@ diagram:
     label: No Plan
     kind: past
     status: May 2010
-    caption: A heatwave pushed Ahmedabad above 46 °C and caused a sharp spike in deaths.
+    caption: A heatwave pushed Ahmedabad to 46.8 °C and caused a sharp spike in deaths.
     show:
     - sun
     - heat-haze
@@ -35,7 +35,7 @@ diagram:
     - people
     labels:
     - at: street
-      text: Above 46 °C
+      text: 46.8 °C
       tone: hot
     spots:
     - at: homes
