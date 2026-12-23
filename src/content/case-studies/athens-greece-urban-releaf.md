@@ -14,6 +14,38 @@ impact: "Of 86,419 buildings in Urban ReLeaf's open 3-30-300 assessment of Athen
 statValue: "1.9%"
 statLabel: "of Athens buildings have 30% canopy within 500 m"
 published: "2027-01-12"
+diagram:
+  title: Measuring heat and trees, street by street
+  intro: Urban ReLeaf combined heat readings from outdoor workers with an open, building-by-building check of the 3-30-300 rule.
+  states:
+  - id: heat
+    label: Heat at Street Level
+    kind: past
+    status: June to September 2025
+    figure: 208,000+
+    caption: temperature and humidity readings from 92 municipal cleaning workers on their daily routes.
+    show: [sun, heat-haze, asphalt, cars, people]
+    labels:
+    - { at: street, text: Sensors on workers, tone: hot }
+    spots:
+    - { at: street, title: Wearable sensors, text: "Cleaning workers carried temperature and humidity sensors across all districts of Athens." }
+    - { at: sky, title: Where shade is needed, text: "The project says the data is helping Athens find where more shade, cooling or worker protection is needed." }
+    - { at: verge, title: Trees recorded by residents, text: "In Athens and Mannheim, almost 240 residents recorded more than 380 trees in the Tree Registry app." }
+  - id: check
+    label: The 3-30-300 Check
+    kind: now
+    status: Open data, December 2026
+    figure: "1.9%"
+    caption: of 86,419 Athens buildings have 30% tree canopy within 500 m. Only 1.1% meet all three parts of the rule.
+    show: [sun, heat-haze, street-trees, asphalt, cars, people, park]
+    labels:
+    - { at: street, text: "3 trees nearby: 62.7%" }
+    - { at: open, text: "Park in 300 m: 36.6%" }
+    spots:
+    - { at: street, title: Three trees, text: "62.7% of buildings have at least three trees within 25 m." }
+    - { at: open, title: A park within 300 m, text: "36.6% of buildings can reach a green-space entrance within 300 m on foot." }
+    - { at: far, title: The canopy gap, text: "Averaged across buildings, canopy within 500 m is about 10%, far below the 30% target." }
+    - { at: sky, title: Indicative, not validated, text: "The 3-30-300 layer has had no dedicated validation. These counts are our own tally of the published file." }
 image: "/images/cities/athens-urban-releaf-street.jpg"
 imageAlt: "A wide avenue lined with mature trees in Athens, leading to a street with a yellow taxi and a city bus"
 imageCredit: "Photo: Walter Martin on Unsplash (Unsplash License)"
