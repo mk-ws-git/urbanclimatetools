@@ -54,8 +54,7 @@ export const CITY_PARTS = [
   },
   {
     id: 'city',
-    name: 'The Whole City',
-    short: 'Whole City',
+    name: 'Whole City',
     lede: 'Plans, maps, data and the people in charge: the work that decides where everything else goes.',
     helps: ['Heat', 'Flooding', 'Water supply', 'Planning'],
     pos: [27.4, 16.93],
