@@ -11,14 +11,45 @@ toolsUsed: ["climate-adapt", "eea-urban-heat-island", "envi-met"]
 population: "609,000 (city, 31 Dec 2025)"
 year: 2008
 impact: "Stuttgart's council decided in 1938 to employ a meteorologist for city planning, and the 2008 regional Climate Atlas maps air exchange and cold-air flow for 179 towns and municipalities so that valleys and slopes that ventilate the city stay unbuilt."
-statValue: "1938"
-statLabel: "year the council chose to hire a city meteorologist"
+statValue: "60 ha"
+statLabel: "of greenfield land taken out of the 2010 land-use plan"
 featured: false
 image: "/images/cities/stuttgart.jpg"
 imageAlt: "Stuttgart seen from the TV tower on a clear day, the city spreading across its basin below wooded slopes"
 imageCredit: "Photo: Jedesto, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Stuttgart_vom_Fernsehturm.jpg"
 published: "2027-01-19"
+diagram:
+  title: Letting cool night air into the basin
+  intro: Stuttgart keeps its valleys and hillsides unbuilt so air cooled on the slopes can drain into the hot city centre.
+  states:
+  - id: basin
+    label: Heat in the Basin
+    kind: problem
+    status: Projected by the DWD for 2031 to 2060
+    figure: 2×
+    caption: as many days above 32 °C in the city centre as in 1971 to 2000, according to a 2016 German Weather Service study.
+    show: [sun, heat-haze, built-over, cars, people]
+    labels:
+    - { at: open, text: Heat settles in basin, tone: hot }
+    spots:
+    - { at: sky, title: A city in a bowl, text: "The centre sits at about 240 m, ringed by hills up to 500 m, so heat and pollution settle on still days." }
+    - { at: street, title: 60+ heat-stress days, text: Built-up parts of the basin and the Neckar valley could see more than 60 days of heat stress a year by 2050. }
+  - id: corridors
+    label: Cool Air Flows In
+    kind: now
+    status: Current planning practice
+    figure: 60 ha
+    caption: of greenfield land taken out of the 2010 land-use plan, keeping it open.
+    show: [cool-air, forest, street-trees, green-roof, people]
+    labels:
+    - { at: far, text: Slopes kept unbuilt }
+    - { at: open, text: Cool air drains down }
+    spots:
+    - { at: far, title: No building on the hills, text: "Valleys stay free as air corridors, and a building ban applies in the hills around the town." }
+    - { at: open, title: Mapped since 2008, text: The regional Climate Atlas sorts land in 179 towns and municipalities by air exchange and cold-air flow. }
+    - { at: roof, title: Green roofs, text: "More than 300,000 m² of roofs have been greened, with subsidies since 1986." }
+    - { at: sky, title: Cooling not isolated, text: No published before-and-after measurements isolate the corridors' cooling effect. }
 ---
 
 ## Background
@@ -47,7 +78,7 @@ Greening sits alongside the corridors. Trees in the urban core with a trunk circ
 - **Green and open land:** greenery covers more than 60% of the city, and over 39% of its area is protected.
 - **Land kept open:** 60 hectares of greenfield land were removed from development in the 2010 land-use plan.
 - **Rooftops:** more than 300,000 m² of roofs have been greened.
-- **What is not measured:** we found no published before-and-after temperature or air-quality results that isolate the effect of the corridors. The figures above describe the policy and the land protected, not measured cooling.
+- **What is not measured:** no published before-and-after temperature or air-quality results isolate the effect of the corridors. The figures above describe the policy and the land protected, not measured cooling.
 
 The pressure is growing. A 2016 German Weather Service study cited by Climate-ADAPT projects that days above 32 °C in the city centre will double between 1971–2000 and 2031–2060. Built-up parts of the basin and the Neckar valley could see more than 60 days of heat stress a year by 2050.
 
