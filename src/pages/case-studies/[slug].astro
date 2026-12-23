@@ -61,7 +61,7 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
       <p class="lede">{tagline}</p>
     </header>
 
-    <section class="lead" aria-label="Headline figure and where in the city">
+    <section class="lead" aria-label="Headline figure">
       <div class="lead-stat">
         <p class="meta">Headline figure</p>
         {hasStat ? (
@@ -72,14 +72,6 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
         ) : (
           <p class="lead-label">{impact}</p>
         )}
-      </div>
-      <div class="lead-part">
-        <CityFilter
-          mode="locator"
-          active={part.id}
-          moreHref={`/case-studies?part=${part.id}`}
-          moreLabel={`More Case Studies: ${part.short}`}
-        />
       </div>
     </section>
 
@@ -135,6 +127,15 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
           <h2>Related case studies</h2>
           <a href="/case-studies" class="text-link">See all</a>
         </div>
+        <div class="more-grid">
+        <div class="more-part">
+          <CityFilter
+            mode="locator"
+            active={part.id}
+            moreHref={`/case-studies?part=${part.id}`}
+            moreLabel={`More Case Studies: ${part.short}`}
+          />
+        </div>
         <div class="entry-grid">
           {related.map((s) => (
             <a href={`/case-studies/${s.id}`} class="entry">
@@ -144,6 +145,7 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
               <span class="entry-title">{s.data.title}</span>
             </a>
           ))}
+        </div>
         </div>
       </section>
     )}
@@ -177,8 +179,11 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
     align-items: center;
     padding-bottom: 3rem;
   }
+  .more-grid { display: grid; gap: 2.5rem; }
+  .more-part { max-width: 26rem; }
   @media (min-width: 900px) {
-    .lead { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); }
+    .more-grid { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 4rem; align-items: start; }
+    .more-grid .entry-grid { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
   }
   .big { margin-top: 0.75rem; font-size: clamp(4rem, 11vw, 8.5rem); overflow-wrap: anywhere; }
   .lead-label { margin-top: 0.75rem; max-width: 26rem; font-size: 1.25rem; color: var(--ink-2); }
