@@ -6,13 +6,14 @@ import PartChips from '../../components/PartChips.astro';
 import { categoryLabel } from '../../lib/labels.mjs';
 import { PARTS, studyPart } from '../../lib/parts.mjs';
 import { PART_ICONS } from '../../lib/part-icons.mjs';
+import { getCatalogStats } from '../../lib/catalog';
 
 const allStudies = (await getCollection('case-studies')).sort((a, b) => a.data.city.localeCompare(b.data.city));
 
 const continents = ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania']
   .filter((c) => allStudies.some((s) => s.data.continent === c));
 const themes = ['heat', 'flood', 'coastal', 'green', 'data', 'planning'];
-const countryCount = new Set(allStudies.map((s) => s.data.country)).size;
+const { cityCount, countryCount } = await getCatalogStats();
 const slug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
 const thumb = (src: string) => src.replace(/\/images\/cities\/(.+)\.\w+$/, '/images/cities/thumbs/$1.webp');
 const counts = Object.fromEntries(PARTS.map((p) => [p.id, allStudies.filter((s) => studyPart(s).id === p.id).length]));
@@ -25,7 +26,7 @@ const counts = Object.fromEntries(PARTS.map((p) => [p.id, allStudies.filter((s) 
       <p class="section-label">The evidence</p>
       <h1>What cities have actually done.</h1>
       <p class="lede">
-        {allStudies.length} cities in {countryCount} countries. Each pin shows the part of the city
+        {cityCount} cities in {countryCount} countries. Each pin shows the part of the city
         the project changed: its buildings, streets, parks, rivers and coasts, or the whole city.
       </p>
     </header>

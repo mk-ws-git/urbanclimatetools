@@ -80,4 +80,7 @@ Beginning in 2003, the city demolished the expressway and restored a **5.8 km st
 
 Cheonggyecheon shows that removing car infrastructure can deliver measurable cooling, biodiversity and amenity gains at once — but it is not "free nature": the stream relies on supplemented flow, and critics note the restored channel is an engineered park rather than a fully natural river. The decisive ingredient was sustained political will to take road space back.
 
-**Sources:** [Landscape Performance Series — Cheonggyecheon Stream Restoration](https://landscapeperformance.org/node/382); [UNA City — Cheonggyecheon stream restoration project](https://una.city/nbs/seoul/cheonggyecheon-stream-restoration-project).
+## Sources
+
+- [Landscape Performance Series — Cheonggyecheon Stream Restoration](https://landscapeperformance.org/node/382)
+- [UNA City — Cheonggyecheon stream restoration project](https://una.city/nbs/seoul/cheonggyecheon-stream-restoration-project)

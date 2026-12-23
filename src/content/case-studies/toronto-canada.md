@@ -71,3 +71,9 @@ The bylaw and incentive program together produced **more than 1,200 green roofs*
 ## Lessons
 
 Toronto proved a mandate can rapidly scale green roofs. But in 2025 the **Province of Ontario repealed the bylaw**, a reminder that even successful municipal climate policy can be undone by higher levels of government — durable results need broad political and legal foundations.
+
+## Sources
+
+- [City of Toronto: Green Roof Bylaw](https://www.toronto.ca/city-government/planning-development/official-plan-guidelines/green-roof-bylaw/)
+- [Urban Land Institute, Developing Resilience: Toronto Green Roof Bylaw and Eco-Roof Incentive Program](https://developingresilience.uli.org/?p=7554)
+- [NRCA: Ontario's repeal of Toronto's green roof bylaw causes concern (2025)](https://www.nrca.net/RoofingNews/ontarios-repeal-of-torontos-green-roof-bylaw-causes-concern.11-20-2025.13046/Details/Story)

@@ -78,4 +78,7 @@ The flagship is **Nyandungu Eco-Park**: over about three years a degraded valley
 
 Kigali reframes wetlands as flood infrastructure — cheaper and more multifunctional than hard drainage. The hard part is social, not technical: restoration displaces farming and informal livelihoods (the 2050 plan could affect more than 14,000 farming households), so a credible livelihood-transition plan is as important as the engineering. Outcomes at the newer sites like Gikondo are still being realised and should be tracked against completion, not announcement.
 
-**Sources:** [TheCityFix — Breathing new life into 5 Kigali wetlands](https://thecityfix.com/blog/breathing-new-life-into-5-kigali-wetlands-to-enhance-climate-resilience-and-quality-of-life/); [Mother Jones — A flood-plagued African city reengineers its wetlands](https://www.motherjones.com/politics/2026/01/flood-protection-kigali-rwands-wetlands-restoration-project-deforestation/).
+## Sources
+
+- [TheCityFix — Breathing new life into 5 Kigali wetlands](https://thecityfix.com/blog/breathing-new-life-into-5-kigali-wetlands-to-enhance-climate-resilience-and-quality-of-life/)
+- [Mother Jones — A flood-plagued African city reengineers its wetlands](https://www.motherjones.com/politics/2026/01/flood-protection-kigali-rwands-wetlands-restoration-project-deforestation/)

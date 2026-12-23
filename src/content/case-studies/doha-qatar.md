@@ -80,4 +80,7 @@ Two tracks run in parallel. First, **engineered outdoor cooling and shading**: t
 
 Doha is the Gulf test of an uncomfortable trade-off: mechanical and district cooling deliver reliable relief today but entrench energy demand and waste heat, while the nature-based gains are so far **modelled rather than measured** on the ground. The honest read is that extreme-heat adaptation here is real but early — the modelling sets a target (significant cooling and energy savings are physically achievable), and the next step is built pilots that verify those numbers outdoors.
 
-**Sources:** [HBKU — Sustainable urban cooling in Doha](https://www.hbku.edu.qa/en/news/sustainable-urban-cooling-in-doha); [Gulf Times — With shaded routes, walking in Doha gets cooler in summer](https://www.gulf-times.com/article/729858/qatar/with-shaded-routes-walking-in-doha-gets-cooler-in-summer).
+## Sources
+
+- [HBKU — Sustainable urban cooling in Doha](https://www.hbku.edu.qa/en/news/sustainable-urban-cooling-in-doha)
+- [Gulf Times — With shaded routes, walking in Doha gets cooler in summer](https://www.gulf-times.com/article/729858/qatar/with-shaded-routes-walking-in-doha-gets-cooler-in-summer)

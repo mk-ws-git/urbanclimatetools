@@ -84,4 +84,7 @@ The **Greater Accra Resilient Integrated Development (GARID)** programme, financ
 
 Accra shows both the scale and the limits of hard drainage retrofits in a fast-growing coastal city: the engineering only works if paired with solid-waste management and floodplain governance, because debris and encroachment are what defeat the drains. It is an honest "in-progress" case — the infrastructure is being built, but verified flood-reduction outcomes should be reported only once the programme's own monitoring delivers them.
 
-**Sources:** [World Bank — Greater Accra Resilient and Integrated Development Project (P164330)](https://projects.worldbank.org/en/projects-operations/project-detail/P164330); [Graphic Online — Mitigating floods in Accra: the role of GARID](https://www.graphic.com.gh/features/opinion/mitigating-floods-in-accra-role-of-greater-accra-resilient-integrated-development-programme-garid.html).
+## Sources
+
+- [World Bank — Greater Accra Resilient and Integrated Development Project (P164330)](https://projects.worldbank.org/en/projects-operations/project-detail/P164330)
+- [Graphic Online — Mitigating floods in Accra: the role of GARID](https://www.graphic.com.gh/features/opinion/mitigating-floods-in-accra-role-of-greater-accra-resilient-integrated-development-programme-garid.html)

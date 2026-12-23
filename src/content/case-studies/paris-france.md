@@ -77,4 +77,7 @@ The **OASIS programme** (Openness, Adaptation, Sensitisation, Innovation and Soc
 
 Schoolyards are a replicable, publicly controlled asset almost every city already owns — converting them needs no land acquisition and pairs climate adaptation with everyday benefits for children. Paris's experience also shows the limits: per-yard costs are significant, and opening yards to the public out of hours requires governance and staffing arrangements as much as design.
 
-**Sources:** [EEA Climate-ADAPT — Paris OASIS schoolyard programme](https://climate-adapt.eea.europa.eu/en/metadata/case-studies/paris-oasis-schoolyard-programme-france); [EU Urban Innovative Actions — Paris OASIS](https://uia.urban-initiative.eu/en/operational-challenges/paris-oasis).
+## Sources
+
+- [EEA Climate-ADAPT — Paris OASIS schoolyard programme](https://climate-adapt.eea.europa.eu/en/metadata/case-studies/paris-oasis-schoolyard-programme-france)
+- [EU Urban Innovative Actions — Paris OASIS](https://uia.urban-initiative.eu/en/operational-challenges/paris-oasis)

@@ -75,8 +75,13 @@ Wuhan sits at the confluence of the Yangtze and Han rivers and has long suffered
 
 ## Results
 
-Modelling shows pilot districts trending toward the programme's **70% rainwater-retention** goal. Wuhan's experience is mixed and instructive: extreme events — such as the record rainfall of 2020 — still caused flooding, underlining that distributed green infrastructure complements, but does not replace, large-scale drainage.
+Modelling shows pilot districts trending toward the programme's **70% rainwater-retention** goal. Wuhan's experience is mixed and instructive. Extreme events still overwhelm the system: in July 2016 more than 600 mm of rain fell in a week, while the sponge measures are designed for roughly 32 mm a day. That underlines that distributed green infrastructure complements, but does not replace, large-scale drainage.
 
 ## Lessons
 
 Sponge-city measures deliver everyday stormwater and amenity benefits, but cities must size them honestly against extreme, climate-intensified storms and pair them with grey infrastructure.
+
+## Sources
+
+- [C40 Cities100: Wuhan, waterlogging prevented by sponge infrastructure](https://www.c40.org/case_studies/cities100-wuhan-waterlogging-prevented-by-sponge-infrastructure)
+- [Oates, Dai, Sudmant and Gouldson (2020), Building climate resilience and water security in cities: lessons from the Sponge City of Wuhan, China, Coalition for Urban Transitions](https://eprints.whiterose.ac.uk/id/eprint/158437/1/Building-climate-resilience-and-water-security-in-cities-lessons-from-the-Sponge-City-of-Wuhan-China-final.pdf)

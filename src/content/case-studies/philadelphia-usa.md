@@ -85,4 +85,7 @@ In 2011 Philadelphia Water entered a 25-year agreement, **Green City, Clean Wate
 
 Philadelphia is the reference case that distributed green infrastructure can be a primary stormwater strategy at city scale, not just a demonstration. The trade-off is operational: thousands of small assets must be inspected and maintained for decades, and verifying "greened acres" against overflow reduction requires sustained monitoring. Published acreage should be checked against the latest annual report rather than the original targets.
 
-**Sources:** [Philadelphia Water — 15 years of Green City, Clean Waters](https://water.phila.gov/drops/15-years-of-green-city-clean-waters/); [ASLA Climate & Biodiversity — Green City, Clean Waters](https://climate.asla.org/GreenCityCleanWaters.html).
+## Sources
+
+- [Philadelphia Water — 15 years of Green City, Clean Waters](https://water.phila.gov/drops/15-years-of-green-city-clean-waters/)
+- [ASLA Climate & Biodiversity — Green City, Clean Waters](https://climate.asla.org/GreenCityCleanWaters.html)
