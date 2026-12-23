@@ -6,6 +6,7 @@ tags: [emissions, transport, buildings, solar, data]
 license: Free-to-use
 homepage: "https://insights.sustainability.google"
 difficulty: beginner
+startWith: place
 lastUpdated: "2024"
 featured: false
 dataInputs: ["City or region selection"]

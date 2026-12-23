@@ -6,6 +6,7 @@ tags: [tree-canopy, equity, heat, planning]
 license: Free-to-use
 homepage: "https://www.treeequityscore.org/"
 difficulty: beginner
+startWith: place
 lastUpdated: "2025"
 featured: false
 dataInputs: ["Neighbourhood or city selection"]

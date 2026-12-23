@@ -6,6 +6,7 @@ tags: [flood-forecasting, rivers, copernicus, global]
 license: Free-to-use
 homepage: "https://global-flood.emergency.copernicus.eu/"
 difficulty: intermediate
+startWith: place
 lastUpdated: "2025"
 featured: false
 dataInputs: ["River basin or location", "Copernicus Climate Data Store account for data downloads"]

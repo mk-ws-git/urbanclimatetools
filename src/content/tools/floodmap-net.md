@@ -6,6 +6,7 @@ tags: [flood risk, elevation, sea level, visualization]
 license: Free-to-use
 homepage: "https://www.floodmap.net"
 difficulty: beginner
+startWith: place
 lastUpdated: "2024"
 featured: false
 dataInputs: ["Location (anywhere worldwide)", "Water-level scenario"]

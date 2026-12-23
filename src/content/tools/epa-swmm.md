@@ -8,6 +8,7 @@ language: "C"
 homepage: "https://www.epa.gov/water-research/storm-water-management-model-swmm"
 github: "https://github.com/USEPA/Stormwater-Management-Model"
 difficulty: advanced
+startWith: site
 lastUpdated: "2023"
 featured: false
 dataInputs: ["Catchment areas and land use", "Rainfall time series", "Drainage network (pipes, channels, storage)", "Soil and infiltration parameters"]

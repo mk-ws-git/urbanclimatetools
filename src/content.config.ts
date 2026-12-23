@@ -41,6 +41,11 @@ const tools = defineCollection({
     homepage:     z.string().url().optional(),
     github:       z.string().url().optional(),
     difficulty:   z.enum(['beginner', 'intermediate', 'advanced']),
+    // What a user needs in hand to get a first result (Tools picker "What do you have to start with?").
+    // place = a place name, address or area; city = maps, GIS layers or city-wide data;
+    // site = detailed measurements of a site (tree inventory, roof specs, drainage network, 3D model).
+    // Optional so older drafts still build; a missing value logs a build warning.
+    startWith:    z.enum(['place', 'city', 'site']).optional(),
     lastUpdated:  z.string(),
     featured:     z.boolean().default(false),
     published:    z.string().optional(),      // YYYY-MM-DD, set when the entry goes live

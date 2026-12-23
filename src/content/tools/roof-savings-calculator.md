@@ -6,6 +6,7 @@ tags: [albedo, buildings, energy, retrofit]
 license: Free-to-use
 homepage: "https://www.ornl.gov/content/roof-savings-calculator"
 difficulty: beginner
+startWith: site
 lastUpdated: "2025"
 featured: true
 dataInputs: ["Building location", "Roof area and type", "Roof reflectance", "Insulation level", "HVAC type and energy prices"]

@@ -6,6 +6,7 @@ tags: [risk, multi-hazard, flood, coastal, extreme heat, vulnerability, planning
 license: Free-to-use
 homepage: "https://hazards.fema.gov/nri/"
 difficulty: beginner
+startWith: place
 lastUpdated: "2026"
 featured: false
 published: "2026-10-30"

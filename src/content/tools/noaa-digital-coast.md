@@ -6,6 +6,7 @@ tags: [coastal, sea-level-rise, elevation, training]
 license: Free-to-use
 homepage: "https://coast.noaa.gov/digitalcoast/"
 difficulty: beginner
+startWith: place
 lastUpdated: "2025"
 featured: false
 dataInputs: ["Location or coastal region of interest"]

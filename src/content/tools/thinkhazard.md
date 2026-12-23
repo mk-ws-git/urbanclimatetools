@@ -7,6 +7,7 @@ license: Open-Source
 homepage: "https://thinkhazard.org"
 github: "https://github.com/GFDRR/thinkhazard"
 difficulty: beginner
+startWith: place
 lastUpdated: "2024"
 featured: false
 dataInputs: ["Project location (country, province, or district)"]

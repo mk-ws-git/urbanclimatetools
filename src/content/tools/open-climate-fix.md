@@ -7,6 +7,7 @@ license: Open-Source
 homepage: "https://www.openclimatefix.org"
 github: "https://github.com/openclimatefix"
 difficulty: advanced
+startWith: city
 lastUpdated: "2024"
 featured: false
 dataInputs: ["Satellite imagery", "Numerical weather prediction", "PV system metadata"]

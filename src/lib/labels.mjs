@@ -38,3 +38,14 @@ export const DIFFICULTY_LABEL = {
 export function difficultyLabel(d) {
   return DIFFICULTY_LABEL[d] ?? d;
 }
+
+/** Tools picker step "What do you have to start with?" (tool frontmatter `startWith`). */
+export const START_WITH = {
+  place: { label: 'Just a Place', hint: 'A place name, address or area is enough.' },
+  city:  { label: 'City Data',    hint: 'Maps, GIS layers or city-wide figures.' },
+  site:  { label: 'Site Details', hint: 'Measurements of a site: trees, roofs, drains or a 3D model.' },
+};
+
+export function startWithLabel(s) {
+  return START_WITH[s]?.label ?? s;
+}

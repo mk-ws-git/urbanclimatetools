@@ -7,6 +7,7 @@ license: CC-BY-4.0
 homepage: "https://globalnaturewatch.org"
 github: "https://github.com/wri/gfw"
 difficulty: beginner
+startWith: place
 lastUpdated: "2024"
 featured: false
 dataInputs: ["Area of interest (draw, upload, or select boundary)"]

@@ -7,6 +7,7 @@ language: "C++"
 license: Free-to-use
 homepage: "https://envi-met.com"
 difficulty: advanced
+startWith: site
 lastUpdated: "2024"
 featured: false
 dataInputs: ["3D model of buildings, vegetation, and surfaces", "Local meteorological boundary conditions"]

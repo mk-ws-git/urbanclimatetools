@@ -28,6 +28,7 @@ language: "Python"      # optional
 homepage: "https://example.org"   # optional, must be a valid URL
 github: "https://github.com/org/repo"  # optional
 difficulty: intermediate           # beginner | intermediate | advanced
+startWith: place                   # what you need to start: place (just a place name or area) | city (maps, GIS or city-wide data) | site (detailed site measurements)
 lastUpdated: "2026"
 featured: false
 dataInputs: ["What the tool takes in"]

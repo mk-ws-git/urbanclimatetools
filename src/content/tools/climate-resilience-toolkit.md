@@ -6,6 +6,7 @@ tags: [resilience, adaptation, planning framework, case studies]
 license: Free-to-use
 homepage: "https://toolkit.climate.gov"
 difficulty: beginner
+startWith: place
 lastUpdated: "2024"
 featured: false
 dataInputs: ["Community context", "Hazard of concern"]

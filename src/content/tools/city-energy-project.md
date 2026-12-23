@@ -6,6 +6,7 @@ tags: [energy, benchmarking, buildings, policy]
 license: Free-to-use
 homepage: "https://www.cityenergyproject.org"
 difficulty: beginner
+startWith: city
 lastUpdated: "2024"
 featured: false
 dataInputs: ["City building stock and energy use data"]

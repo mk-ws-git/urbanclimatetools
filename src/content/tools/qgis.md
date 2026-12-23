@@ -8,6 +8,7 @@ license: GPL-3.0
 homepage: "https://qgis.org"
 github: "https://github.com/qgis/QGIS"
 difficulty: intermediate
+startWith: city
 lastUpdated: "2024"
 featured: false
 dataInputs: ["Vector and raster spatial data (Shapefile, GeoTIFF, GeoJSON, PostGIS, etc.)"]

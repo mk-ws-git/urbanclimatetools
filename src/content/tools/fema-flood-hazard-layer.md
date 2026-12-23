@@ -6,6 +6,7 @@ tags: [flood-maps, insurance, gis, united-states]
 license: Free-to-use
 homepage: "https://www.fema.gov/flood-maps/national-flood-hazard-layer"
 difficulty: beginner
+startWith: place
 lastUpdated: "2025"
 featured: false
 dataInputs: ["Street address or location (viewer)", "GIS software for bulk data"]

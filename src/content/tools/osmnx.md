@@ -8,6 +8,7 @@ language: "Python"
 homepage: "https://osmnx.readthedocs.io/"
 github: "https://github.com/gboeing/osmnx"
 difficulty: advanced
+startWith: place
 lastUpdated: "2025"
 featured: false
 dataInputs: ["Place name or bounding box", "OpenStreetMap data"]
