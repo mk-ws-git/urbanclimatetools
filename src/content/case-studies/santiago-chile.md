@@ -39,4 +39,7 @@ Research groups and the regional government have pushed **nature-based cooling t
 
 Santiago's value here is the **method**: using heat and canopy mapping to direct limited green-infrastructure budgets to where they close the biggest equity gap, rather than where greening is easiest. The caveat is that much of the evidence is still pilot- and simulation-based — a formal citywide evaluation of measured canopy gain and temperature change is the missing piece, and claims should stay at the study scale until that exists.
 
-**Sources:** [Oppla / Connecting Nature — Santiago green-infrastructure case study](https://oppla.eu/casestudy/31121); [Universidad de Chile repository — urban parks and surface temperature](https://repositorio.uchile.cl/handle/2250/173635).
+## Sources
+
+- [Oppla / Connecting Nature — Santiago green-infrastructure case study](https://oppla.eu/casestudy/31121)
+- [Universidad de Chile repository — urban parks and surface temperature](https://repositorio.uchile.cl/handle/2250/173635)

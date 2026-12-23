@@ -41,4 +41,10 @@ Planting happens in parks, disused land, road edges and school grounds, and each
 
 ForestaMi shows how a city can work across administrative borders: over 130 municipalities share one planting target rather than each acting alone. It also shows the delivery gap that large tree-planting targets face — roughly a fifth of the goal after about seven seasons, with the remainder depending on land, funding, and survival of young trees. Treat the cooling and air-quality figures as design intent until measured results are published.
 
-**Sources:** [ForestaMi — official site](https://forestami.org/en/); [Politecnico di Milano alumni — "Milan, three million plants to embrace the city"](https://alumni.polimi.it/en/?p=988); [Lampoon Magazine — "Aspettando i 3 milioni di alberi entro il 2030: quali i numeri" (23 March 2026)](https://lampoonmagazine.com/forestami-milano-tre-milioni-di-alberi-entro-2030-forestazione-urbana/); [Qua Milano — "Forestami, tre milioni di nuovi alberi per la Milano del futuro" (7 August 2026)](https://www.quamilano.it/2026/08/07/forestami-tre-milioni-di-nuovi-alberi-per-la-milano-del-futuro/); [ESG News — "Forestami: nel 2026 dieci nuovi progetti di piantagione in nove comuni milanesi" (10 December 2025)](https://esgnews.it/environmental/forestami-nel-2026-dieci-nuovi-progetti-di-piantagione-in-nove-comuni-milanesi/).
+## Sources
+
+- [ForestaMi — official site](https://forestami.org/en/)
+- [Politecnico di Milano alumni — "Milan, three million plants to embrace the city"](https://alumni.polimi.it/en/?p=988)
+- [Lampoon Magazine — "Aspettando i 3 milioni di alberi entro il 2030: quali i numeri" (23 March 2026)](https://lampoonmagazine.com/forestami-milano-tre-milioni-di-alberi-entro-2030-forestazione-urbana/)
+- [Qua Milano — "Forestami, tre milioni di nuovi alberi per la Milano del futuro" (7 August 2026)](https://www.quamilano.it/2026/08/07/forestami-tre-milioni-di-nuovi-alberi-per-la-milano-del-futuro/)
+- [ESG News — "Forestami: nel 2026 dieci nuovi progetti di piantagione in nove comuni milanesi" (10 December 2025)](https://esgnews.it/environmental/forestami-nel-2026-dieci-nuovi-progetti-di-piantagione-in-nove-comuni-milanesi/)

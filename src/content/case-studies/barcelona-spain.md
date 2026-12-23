@@ -10,7 +10,7 @@ themes: [heat, planning, green]
 toolsUsed: ["envi-met", "i-tree", "climate-adapt"]
 population: "1.6 million"
 year: 2016
-impact: "In the Sant Antoni superblock, NO₂ fell roughly 25% and through-traffic dropped sharply within a year; the city plans a wider network of superblocks and green axes."
+impact: "In the Sant Antoni superblock, NO₂ fell roughly 25% and daytime noise dropped about 3.5 dB within a year; the city plans a wider network of superblocks and green axes."
 statValue: "25%"
 statLabel: "drop in NO₂ in the superblock"
 image: "/images/cities/barcelona.jpg"
@@ -32,8 +32,14 @@ Barcelona's dense 19th-century Eixample grid left little room for greenery and e
 
 ## Results
 
-In the Sant Antoni superblock, monitoring found **NO₂ concentrations down around 25%**, sharp drops in interior traffic, and measurable noise reductions within a year — with local retail activity holding up or improving.
+In the Sant Antoni superblock, the Barcelona Public Health Agency measured **NO₂ concentrations down around 25%** at the Comte Borrell–Tamarit crossing (autumn 2017 against autumn 2018) and average daytime noise down about **3.5 dB**, while the reclaimed space was used by more than 900 people an hour.
 
 ## Lessons
 
 Redistributing street space is a powerful, relatively low-cost climate-and-health intervention — but it requires careful attention to displacement of traffic and to "green gentrification" so benefits reach existing residents.
+
+## Sources
+
+- [Barcelona Public Health Agency (ASPB): Salut als carrers, evaluation of the Sant Antoni and Poblenou superblocks (results report, English)](https://www.aspb.cat/wp-content/uploads/2021/10/English-ASPB_salut-carrers-resultsreport-Superblocks.pdf)
+- [WHO: Barcelona, using urban design to improve urban health](https://www.who.int/news-room/feature-stories/detail/barcelona-using-urban-design-to-improve-urban-health)
+- [European Commission Urban Mobility Observatory: Barcelona's experience and plans for superblocks (2022)](https://urban-mobility-observatory.transport.ec.europa.eu/news-events/news/barcelonas-experience-and-plans-superblocks-2022-11-14_en)
