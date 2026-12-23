@@ -10,7 +10,7 @@ themes: [heat, green, planning]
 toolsUsed: ["envi-met", "i-tree", "climate-adapt"]
 population: "1.9 million"
 year: 2019
-impact: "150+ cooling measures — 22 cool zones, ~100 mist stations, and up to ~4,500 trees planted per year; street trees cut daytime air temperatures by up to 1.2 °C (over 2 °C in shade)."
+impact: "22 cool zones, ~100 mist stations, ~1,600 drinking fountains and up to ~4,500 trees planted per year; street trees cut daytime air temperatures by up to 1.2 °C (over 2 °C in shade)."
 statValue: "1.2°C"
 statLabel: "daytime cooling from street trees"
 image: "/images/cities/vienna.jpg"
@@ -28,12 +28,20 @@ Vienna, consistently ranked among the world's most liveable cities, is warming q
 
 - **Cool Streets**: car-free stretches with shade, seating, and cooling elements; sensors release spray-cooling when temperatures exceed a set threshold
 - **22 "cool zones"** open in summer, roughly **100 mist installations**, and ~1,600 drinking fountains
-- Planting up to **~4,500 trees per year**, green facades, and a goal of green space every 250 metres
+- Planting up to **~4,500 trees per year**, plus green facades and new parks
 
 ## Results
 
-Research on Vienna's nature-based measures found street trees lower daytime air temperatures by **up to 1.2 °C**, with **over 2 °C** of relief in shaded spots — with tree cover the single most effective measure. Roughly **85,500 m²** of streets and squares have been greened.
+Research on Vienna's nature-based measures found street trees lower daytime air temperatures by **up to 1.2 °C**, with **over 2 °C** of relief in shaded spots — with more tree cover the single most effective measure.
 
 ## Lessons
 
 A distributed, repeatable toolkit — cool streets, mist, fountains, and above all trees — scales across a whole city and reaches people where they walk, complementing large green corridors.
+
+## Sources
+
+- [CoolLIFE good practice: Vienna Heat Action Plan (2025)](https://ieecp.org/wp-content/uploads/2025/12/CoolLIFE_GoodPractices_AustriaHeatActionPlanVienna.pdf)
+- [City of Vienna: Heat Action Plan](https://www.wien.gv.at/en/environment/heat-action-plan)
+- [GeoSphere Austria: Nature-based measures are effective against heat stress in Vienna (2025)](https://geosphere.at/en/news-and-events/news/nature-based-measures-are-effective-against-heat-stress-in-vienna)
+- [Devdiscourse: Nature-based solutions show power to cool Vienna's urban heat (2025)](https://www.devdiscourse.com/article/science-environment/3636176-nature-based-solutions-show-power-to-cool-viennas-urban-heat-with-trees-and-green-roofs)
+- [Raintime: 22 cool streets in Vienna ensure cooling (2020)](https://www.raintime.at/en/?p=2692)

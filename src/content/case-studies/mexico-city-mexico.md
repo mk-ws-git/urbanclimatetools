@@ -5,12 +5,12 @@ continent: "North America"
 lat: 19.4326
 lng: -99.1332
 title: "Harvesting the Rain in a Sinking City: Mexico City's Water Resilience Push"
-tagline: "The world's largest residential rainwater-harvesting program confronts subsidence and scarcity"
+tagline: "One of the world's largest residential rainwater-harvesting programmes confronts subsidence and scarcity"
 themes: [flood, planning, data]
 toolsUsed: ["wri-aqueduct", "stormwater-calculator"]
 population: "9.2 million (21M metro)"
 year: 2019
-impact: "Cosecha de Lluvia installed 62,700+ residential rainwater-harvesting systems by 2023 — the world's largest such program — as the city battles land subsidence of up to 50 cm per year."
+impact: "Cosecha de Lluvia installed 62,700+ residential rainwater-harvesting systems by the end of 2023, one of the largest such programmes anywhere, as the city battles land subsidence of up to 50 cm per year."
 statValue: "62,700+"
 statLabel: "rainwater systems installed"
 image: "/images/cities/mexico-city.jpg"
@@ -28,12 +28,19 @@ Built on a drained lake bed, Mexico City faces a paradox: it floods and it runs 
 
 - **Cosecha de Lluvia** ("rain harvest"), launched 2019, subsidises and installs **residential rainwater-harvesting systems**, prioritising water-stressed, lower-income boroughs
 - Systems capture, filter, and store roof runoff for household use, easing pressure on the aquifer
-- Partnerships with organisations such as **Isla Urbana** for installation and training
+- The social enterprise **Isla Urbana** helped design the programme and installed its first 10,000 systems in 2019
 
 ## Results
 
-By October 2023 the program had installed **more than 62,700 systems**, making Mexico City the global leader in rainwater-harvesting installations. Studies estimate captured rainwater could meet a significant share of household demand in participating homes.
+By the end of 2023 the program had installed **more than 62,700 systems** across nine boroughs, and the city reported over 73,000 by August 2024. Research behind the programme found a household system can supply most of a home's water for about eight months of the year, in the rainy season.
 
 ## Lessons
 
 Decentralised rainwater harvesting is not a silver bullet for a sinking megacity, but at scale it reduces aquifer stress, buffers supply shocks, and builds household-level resilience — while the deeper subsidence and infrastructure challenges demand parallel, longer-term fixes.
+
+## Sources
+
+- [SEDEMA (Mexico City Environment Secretariat): Internal evaluation of the Cosecha de Lluvia social programme 2023 (Spanish)](https://sedema.cdmx.gob.mx/storage/app/media/CosechaDeLluvia/Evaluacion_interna_del_programa_social_Cosecha_de_Lluvia_2023.pdf)
+- [Mexico Business News: SEDEMA installs 73,000 rain harvesting systems (2024)](https://mexicobusiness.news/agribusiness/news/sedema-installs-73000-rain-harvesting-systems)
+- [Columbia Climate School: Study shows rainwater harvesting can help Mexico City (2021)](https://news.climate.columbia.edu/2021/01/14/study-rainwater-harvesting-mexico-city/)
+- [Eos: The looming crisis of sinking ground in Mexico City (2021)](https://eos.org/research-spotlights/the-looming-crisis-of-sinking-ground-in-mexico-city)

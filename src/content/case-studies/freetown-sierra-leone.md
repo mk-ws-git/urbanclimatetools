@@ -37,3 +37,9 @@ The city is on course to hit **one million trees by 2024** with a survival rate 
 ## Lessons
 
 Tying payment to tree *survival* — verified digitally — aligns incentives and unlocks climate finance, turning reforestation into a measurable, self-sustaining programme.
+
+## Sources
+
+- [The Earthshot Prize: Freetown the Treetown, 2023 finalist](https://earthshotprize.org/winners-finalists/freetown-the-treetown/)
+- [World Bank blog: #FreetownTheTreetown campaign using digital tools to encourage tree cultivation](https://blogs.worldbank.org/en/sustainablecities/freetownthetreetown-campaign-using-digital-tools-encourage-tree-cultivation)
+- [Bloomberg Cities: Freetown, 2021 Global Mayors Challenge winner](https://bloombergcities.jhu.edu/mayors-challenge/2022/freetown-sierra-leone)
