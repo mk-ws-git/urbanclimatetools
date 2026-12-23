@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CityFilter from '../../components/CityFilter.astro';
+import CopenhagenCloudburst from '../../components/diagrams/CopenhagenCloudburst.astro';
 import { categoryLabel } from '../../lib/labels.mjs';
 import { studyPart } from '../../lib/parts.mjs';
 import { PART_ICONS } from '../../lib/part-icons.mjs';
@@ -89,6 +90,8 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
       <div><dt class="meta">Challenges</dt><dd>{themes.map((t) => categoryLabel(t)).join(', ')}</dd></div>
       <div><dt class="meta">Relevant tools</dt><dd>{toolsUsed.length}</dd></div>
     </dl>
+
+    {study.id === 'copenhagen-denmark' && <CopenhagenCloudburst />}
 
     <div class="body">
       <article>
@@ -233,6 +236,11 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
     const map = L.map('mini-map', { zoomControl: false, dragging: false, scrollWheelZoom: false })
       .setView([lat, lng], 9);
     let layer = tiles(document.documentElement.classList.contains('dark')).addTo(map);
+    // Offline copies (such as design mockups) can't load map tiles; a bundled
+    // outline of the land stands in when one is provided.
+    if (window.UCT_LAND) {
+      L.geoJSON(window.UCT_LAND, { interactive: false, style: { stroke: false, fillColor: '#DDE5DF', fillOpacity: 1 } }).addTo(map);
+    }
     document.addEventListener('themechange', (e) => {
       map.removeLayer(layer);
       layer = tiles(e.detail.dark).addTo(map);
