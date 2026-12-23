@@ -17,7 +17,7 @@ const maxCount = Math.max(1, ...Object.values(categoryCounts));
       <div class="entry">
         <span class="figure-stat">{m.value}</span>
         <span class="entry-label">{m.label}</span>
-        <span class="meta">Source: {m.source}</span>
+        <span class="meta">Source: {m.url ? <a href={m.url} rel="noopener">{m.source}</a> : m.source}</span>
       </div>
     ))}
   </div>

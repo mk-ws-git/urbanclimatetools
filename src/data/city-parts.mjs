@@ -30,8 +30,7 @@ export const CITY_PARTS = [
   },
   {
     id: 'parks',
-    name: 'Parks and Public Spaces',
-    short: 'Parks and Squares',
+    name: 'Parks and Squares',
     lede: 'Squares, schoolyards and parks that cool a neighbourhood on hot days and hold water when it pours.',
     helps: ['Heat', 'Flooding', 'Nature'],
     pos: [55.84, 72.99],
@@ -55,8 +54,7 @@ export const CITY_PARTS = [
   },
   {
     id: 'city',
-    name: 'The Whole City',
-    short: 'Whole City',
+    name: 'Whole City',
     lede: 'Plans, maps, data and the people in charge: the work that decides where everything else goes.',
     helps: ['Heat', 'Flooding', 'Water supply', 'Planning'],
     pos: [27.4, 16.93],
