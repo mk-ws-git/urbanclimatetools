@@ -6,6 +6,7 @@ tags: [coastal, flooding, nature-based solutions, living shorelines, vulnerabili
 license: Free-to-use
 homepage: "https://coastalresilience.org/"
 difficulty: intermediate
+startWith: place
 lastUpdated: "2025"
 featured: false
 published: "2026-10-30"

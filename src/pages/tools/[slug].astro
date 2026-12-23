@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CityFilter from '../../components/CityFilter.astro';
-import { categoryLabel, licenseSummary, difficultyLabel } from '../../lib/labels.mjs';
+import { categoryLabel, licenseSummary, difficultyLabel, startWithLabel } from '../../lib/labels.mjs';
 import { toolPart } from '../../lib/parts.mjs';
 
 export async function getStaticPaths() {
@@ -14,7 +14,7 @@ const { tool } = Astro.props;
 const { Content } = await render(tool);
 const {
   title, tagline, category, tags, license, language, homepage, github,
-  difficulty, lastUpdated, dataInputs, outputs, ogImage,
+  difficulty, startWith, lastUpdated, dataInputs, outputs, ogImage,
 } = tool.data;
 
 // Related tools: same category, not this one
@@ -51,6 +51,7 @@ const resolvedOg = ogImage ?? `/og/tools-${tool.id}.png`;
       <div><dt class="meta">Cost</dt><dd>{licenseSummary(license)}</dd></div>
       <div><dt class="meta">Licence</dt><dd>{license}</dd></div>
       <div><dt class="meta">Level</dt><dd>{difficultyLabel(difficulty)}</dd></div>
+      {startWith && <div><dt class="meta">Start with</dt><dd><a href={`/tools?start=${startWith}`} class="sheet-link">{startWithLabel(startWith)}</a></dd></div>}
       {language && <div><dt class="meta">Built with</dt><dd>{language}</dd></div>}
       <div><dt class="meta">Entry updated</dt><dd>{String(lastUpdated)}</dd></div>
     </dl>

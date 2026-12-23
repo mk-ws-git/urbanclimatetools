@@ -6,6 +6,7 @@ tags: [resilience, global, financing, case studies]
 license: Free-to-use
 homepage: "https://www.unep.org/topics/cities"
 difficulty: beginner
+startWith: place
 lastUpdated: "2024"
 featured: false
 dataInputs: ["City context", "Resilience theme of interest"]

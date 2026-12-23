@@ -6,6 +6,7 @@ tags: [heat-island, europe, modelling, adaptation]
 license: Free-to-use
 homepage: "https://climate-adapt.eea.europa.eu/en/knowledge/tools/urban-adaptation"
 difficulty: intermediate
+startWith: place
 lastUpdated: "2024"
 featured: true
 dataInputs: ["Select a city or use the open dataset in GIS"]

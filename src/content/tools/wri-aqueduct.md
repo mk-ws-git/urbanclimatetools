@@ -6,6 +6,7 @@ tags: [water, flood, drought, water-stress, risk, data]
 license: CC-BY-4.0
 homepage: "https://www.wri.org/aqueduct"
 difficulty: intermediate
+startWith: place
 lastUpdated: "2023"
 featured: false
 dataInputs: ["Location or region of interest", "Optional: facility / asset coordinates"]

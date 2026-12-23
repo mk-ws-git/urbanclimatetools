@@ -6,6 +6,7 @@ tags: [emissions, planning, cost-benefit, scenarios, policy]
 license: Free-to-use
 homepage: "https://www.worldbank.org/curb"
 difficulty: intermediate
+startWith: city
 lastUpdated: "2023"
 featured: false
 dataInputs: ["City baseline energy and emissions data", "Local costs and policy assumptions"]

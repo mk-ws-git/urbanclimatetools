@@ -6,6 +6,7 @@ tags: [green-infrastructure, stormwater, policy, local-government]
 license: Free-to-use
 homepage: "https://www.georgetownclimate.org/adaptation/toolkits/green-infrastructure-toolkit.html"
 difficulty: beginner
+startWith: place
 lastUpdated: "2024"
 featured: false
 dataInputs: ["Local policy and regulatory context"]

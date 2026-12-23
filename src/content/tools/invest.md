@@ -8,6 +8,7 @@ license: Open-Source
 homepage: "https://naturalcapitalalliance.stanford.edu"
 github: "https://github.com/natcap/invest"
 difficulty: advanced
+startWith: city
 lastUpdated: "2024"
 featured: false
 dataInputs: ["Land-cover and land-use maps", "Biophysical and climate parameters", "Optional economic valuation tables"]

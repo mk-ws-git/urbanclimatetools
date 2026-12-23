@@ -6,6 +6,7 @@ tags: [climate risk, visualization, sea level, analytics]
 license: Free-to-use
 homepage: "https://www.climatecentral.org"
 difficulty: beginner
+startWith: place
 lastUpdated: "2024"
 featured: true
 dataInputs: ["Location", "Hazard of interest", "Time horizon"]

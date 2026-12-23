@@ -6,6 +6,7 @@ tags: [flood, forecasting, early warning, AI, rivers, global]
 license: Free-to-use
 homepage: "https://sites.research.google/floods/"
 difficulty: beginner
+startWith: place
 lastUpdated: "2026"
 featured: false
 published: "2026-10-30"

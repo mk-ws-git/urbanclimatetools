@@ -6,6 +6,7 @@ tags: [climate data, projections, ERA5, reanalysis]
 license: Free-to-use
 homepage: "https://climate.copernicus.eu"
 difficulty: intermediate
+startWith: place
 lastUpdated: "2024"
 featured: true
 dataInputs: ["Variable of interest", "Region / bounding box", "Time period", "Scenario (RCP/SSP)"]

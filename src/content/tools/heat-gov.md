@@ -6,6 +6,7 @@ tags: [heat, health, mapping, united-states]
 license: Free-to-use
 homepage: "https://www.heat.gov/"
 difficulty: beginner
+startWith: place
 lastUpdated: "2024"
 featured: false
 dataInputs: ["Community of interest"]

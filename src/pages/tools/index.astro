@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { categoryLabel, licenseSummary, difficultyLabel } from '../../lib/labels.mjs';
+import { categoryLabel, licenseSummary, difficultyLabel, START_WITH } from '../../lib/labels.mjs';
 import { PARTS, toolPart, partById } from '../../lib/parts.mjs';
 import { PART_ICONS } from '../../lib/part-icons.mjs';
 import { CHALLENGE_ICONS } from '../../lib/challenge-icons.mjs';
@@ -19,6 +19,11 @@ const catCount = Object.fromEntries(groups.map((g) => [g.id, g.tools.length]));
 const levelCount = (d: string) => allTools.filter((t) => t.data.difficulty === d).length;
 const openLicensed = allTools.filter((t) => t.data.license !== 'Free-to-use').length;
 const difficulties = ['beginner', 'intermediate', 'advanced'];
+const starts = Object.keys(START_WITH);
+const startCount = (s: string) => allTools.filter((t) => t.data.startWith === s).length;
+for (const t of allTools) {
+  if (!t.data.startWith) console.warn(`[tools] ${t.id} has no startWith; it only shows under "Anything" in the picker.`);
+}
 ---
 
 <BaseLayout title="Tools" description={`${allTools.length} free urban climate tools for heat, flooding, coasts, green infrastructure, climate data and planning.`}>
@@ -29,7 +34,7 @@ const difficulties = ['beginner', 'intermediate', 'advanced'];
       <h1>Find the right tool.</h1>
       <p class="lede">
         {allTools.length} tools, all free to use; {openLicensed} carry an open licence.
-        Pick the problem in front of you and how hands-on you want to get.
+        <span class="lede-more">Pick the problem in front of you, how hands-on you want to get and what you have to start with.</span>
       </p>
     </header>
 
@@ -45,6 +50,8 @@ const difficulties = ['beginner', 'intermediate', 'advanced'];
         ))}
       </div>
 
+      <div class="asks">
+      <div class="ask">
       <p class="q">How hands-on?</p>
       <div class="levels" role="group" aria-label="Level">
         <button type="button" class="level" data-level="all" aria-pressed="true">Any Level</button>
@@ -53,6 +60,21 @@ const difficulties = ['beginner', 'intermediate', 'advanced'];
             {difficultyLabel(d)} <span class="level-n">{levelCount(d)}</span>
           </button>
         ))}
+      </div>
+
+      </div>
+      <div class="ask">
+      <p class="q">What do you have to start with?</p>
+      <div class="levels starts" role="group" aria-label="Starting point">
+        <button type="button" class="start" data-start="all" aria-pressed="true">Anything</button>
+        {starts.map((k) => (
+          <button type="button" class="start" data-start={k} aria-pressed="false" title={START_WITH[k].hint}>
+            {START_WITH[k].label} <span class="level-n">{startCount(k)}</span>
+          </button>
+        ))}
+      </div>
+      <p class="start-hint" id="start-hint" aria-live="polite"></p>
+      </div>
       </div>
 
       <div class="result">
@@ -78,6 +100,7 @@ const difficulties = ['beginner', 'intermediate', 'advanced'];
             data-part={toolPart(tool).id}
             data-cat={tool.data.category}
             data-difficulty={tool.data.difficulty}
+            data-start={tool.data.startWith ?? ''}
             data-title={tool.data.title.toLowerCase()}
             data-tags={`${tool.data.tags.join(' ')} ${tool.data.tagline}`.toLowerCase()}
           >
@@ -86,7 +109,7 @@ const difficulties = ['beginner', 'intermediate', 'advanced'];
               <span class="row-sub block">{tool.data.tagline}</span>
             </span>
             <span class="row-part"><span class="pin" set:html={PART_ICONS[toolPart(tool).id]} /> {toolPart(tool).short}</span>
-            <span class="meta">{difficultyLabel(tool.data.difficulty)} · {licenseSummary(tool.data.license)}</span>
+            <span class="meta row-meta"><span>{difficultyLabel(tool.data.difficulty)}</span> · <span>{licenseSummary(tool.data.license)}</span></span>
           </a>
         ))}
       </section>
@@ -105,7 +128,6 @@ const difficulties = ['beginner', 'intermediate', 'advanced'];
   .picker { padding: 1.5rem 0 1rem; border-top: 1px solid var(--rule); }
   .q { margin: 0.5rem 0 0.75rem; font-weight: 600; font-size: 1.0625rem; }
   .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.625rem; margin-bottom: 1.5rem; }
-  @media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .tile {
     display: flex;
     flex-direction: column;
@@ -150,14 +172,79 @@ const difficulties = ['beginner', 'intermediate', 'advanced'];
     cursor: pointer;
   }
   .level:first-child { border-left: 0; }
+  .start {
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 0;
+    border-left: 1px solid var(--rule);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+  .start:first-child { border-left: 0; }
+  .starts { margin-bottom: 0; }
   .level-n { font-size: 0.8125rem; color: var(--ink-3); }
-  .level[aria-pressed='true'] { background: var(--pin); color: #fff; }
-  .level[aria-pressed='true'] .level-n { color: rgb(255 255 255 / 0.8); }
-  @media (max-width: 520px) {
-    .levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; border-radius: 6px; }
-    .level { border-left: 0; border-top: 1px solid var(--rule); }
-    .level:nth-child(even) { border-left: 1px solid var(--rule); }
-    .level:nth-child(-n+2) { border-top: 0; }
+  .level[aria-pressed='true'], .start[aria-pressed='true'] { background: var(--pin); color: #fff; }
+  .level[aria-pressed='true'] .level-n, .start[aria-pressed='true'] .level-n { color: rgb(255 255 255 / 0.8); }
+  @media (min-width: 900px) { .asks { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 3rem; } }
+  .start-hint { min-height: 1.25rem; margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--ink-2); }
+  .q + .levels { margin-bottom: 1.25rem; }
+  .q + .levels.starts { margin-bottom: 0; }
+  .row-meta > span { white-space: nowrap; }
+
+  /* Phone: one compact, swipeable row per question so tools show on the first screen. */
+  @media (max-width: 640px) {
+    .page-head { padding: 1.5rem 0 1rem; }
+    .page-head h1 { margin-top: 0.5rem; font-size: 2rem; }
+    .page-head .lede { margin-top: 0.5rem; font-size: 1rem; }
+    .lede-more { display: none; }
+    .picker { padding: 0.75rem 0 0.5rem; }
+    .q { margin: 0.625rem 0 0.375rem; font-size: 0.875rem; color: var(--ink-2); }
+    .tiles, .levels {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0.5rem;
+      margin: 0 calc(-1 * var(--gutter, 1rem));
+      padding: 0 var(--gutter, 1rem) 0.25rem;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: var(--gutter, 1rem);
+      scrollbar-width: none;
+      border: 0;
+      border-radius: 0;
+      -webkit-overflow-scrolling: touch;
+    }
+    .tiles::-webkit-scrollbar, .levels::-webkit-scrollbar { display: none; }
+    .tiles { margin-bottom: 0; }
+    .tile {
+      flex: 0 0 auto;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 44px;
+      padding: 0.375rem 0.875rem 0.375rem 0.375rem;
+      border-radius: 999px;
+      scroll-snap-align: start;
+      white-space: nowrap;
+    }
+    .tile-icon { width: 32px; height: 32px; padding: 6px; margin: 0; }
+    .tile-name { font-size: 0.9375rem; }
+    .tile-n { display: none; }
+    .level, .start {
+      flex: 0 0 auto;
+      min-height: 40px;
+      padding: 0 0.875rem;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      white-space: nowrap;
+      scroll-snap-align: start;
+    }
+    .level:first-child, .start:first-child { border-left: 1px solid var(--rule); }
+    .level[aria-pressed='true'], .start[aria-pressed='true'] { border-color: var(--pin); }
+    .q + .levels { margin-bottom: 0; }
+    .start-hint { margin-top: 0.25rem; font-size: 0.8125rem; }
+    .start-hint:empty { display: none; }
   }
 
   .result { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
@@ -167,16 +254,25 @@ const difficulties = ['beginner', 'intermediate', 'advanced'];
   .part-filter { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.875rem 0 0.375rem; border: 1px solid var(--pin); border-radius: 999px; background: var(--bg); color: var(--ink); cursor: pointer; }
   .part-filter[hidden] { display: none; }
   .part-filter .pin { width: 26px; height: 26px; border-width: 1.5px; box-shadow: none; }
-  @media (max-width: 640px) { .result .input { max-width: none; flex-basis: 100%; margin-left: 0; } }
 
   .row-part { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.8125rem; color: var(--ink-2); }
   .row-part :global(.pin) { width: 20px; height: 20px; border-width: 1.5px; box-shadow: none; }
   .tool-group[hidden], .tool-item[hidden] { display: none; }
-  .tool-group:first-of-type .group-head { margin-top: 2rem; }
+  .tool-group.is-first .group-head { margin-top: 2rem; }
   .no-results { padding: 4rem 0; color: var(--ink-2); }
+
+  /* Phone: count and search share one line (after the base .result rules so these win). */
+  @media (max-width: 640px) {
+    .result { margin-top: 0.75rem; padding-top: 0.75rem; flex-wrap: nowrap; gap: 0.75rem; }
+    .result-n { flex: 0 0 auto; font-size: 0.9375rem; }
+    .result-n strong { font-size: 1.375rem; }
+    .result .input { flex: 1 1 auto; min-width: 0; max-width: none; margin-left: 0; }
+    .result:has(.part-filter:not([hidden])) { flex-wrap: wrap; }
+    .tool-group.is-first .group-head { margin-top: 1rem; }
+  }
 </style>
 
-<script define:vars={{ partNames: Object.fromEntries(PARTS.map((p) => [p.id, p.short])), partIcons: PART_ICONS }}>
+<script define:vars={{ partNames: Object.fromEntries(PARTS.map((p) => [p.id, p.short])), partIcons: PART_ICONS, startHints: Object.fromEntries(starts.map((k) => [k, START_WITH[k].hint])) }}>
   const searchEl = document.getElementById('tool-search');
   const countEl = document.getElementById('tool-count');
   const wordEl = document.getElementById('tool-count-word');
@@ -185,11 +281,14 @@ const difficulties = ['beginner', 'intermediate', 'advanced'];
   const groups = Array.from(document.querySelectorAll('.tool-group'));
   const tiles = Array.from(document.querySelectorAll('.tile'));
   const levels = Array.from(document.querySelectorAll('.level'));
+  const startBtns = Array.from(document.querySelectorAll('.start'));
+  const startHint = document.getElementById('start-hint');
   const partBtn = document.getElementById('part-filter');
 
   let cat = 'all';
   let level = 'all';
   let part = 'all';
+  let start = 'all';
 
   function apply() {
     const q = searchEl.value.trim().toLowerCase();
@@ -198,6 +297,7 @@ const difficulties = ['beginner', 'intermediate', 'advanced'];
       const show =
         (cat === 'all' || el.dataset.cat === cat) &&
         (level === 'all' || el.dataset.difficulty === level) &&
+        (start === 'all' || el.dataset.start === start) &&
         (part === 'all' || el.dataset.part === part) &&
         (!q || el.dataset.title.includes(q) || el.dataset.tags.includes(q));
       el.hidden = !show;
@@ -209,27 +309,33 @@ const difficulties = ['beginner', 'intermediate', 'advanced'];
       const c = g.querySelector('[data-group-count]');
       if (c) c.textContent = String(n);
     });
+    const firstShown = groups.find((g) => !g.hidden);
+    groups.forEach((g) => g.classList.toggle('is-first', g === firstShown));
     countEl.textContent = String(visible);
     wordEl.textContent = visible === 1 ? 'tool matches' : 'tools match';
     noResultsEl.hidden = visible > 0;
     tiles.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.cat === cat)));
     tiles[0].parentElement.classList.toggle('has-pick', cat !== 'all');
     levels.forEach((l) => l.setAttribute('aria-pressed', String(l.dataset.level === level)));
+    startBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.start === start)));
+    startHint.textContent = start === 'all' ? '' : startHints[start];
     partBtn.hidden = part === 'all';
   }
 
   // Tapping the picked challenge again shows every challenge.
   tiles.forEach((t) => t.addEventListener('click', () => { cat = cat === t.dataset.cat ? 'all' : t.dataset.cat; apply(); }));
   levels.forEach((l) => l.addEventListener('click', () => { level = l.dataset.level; apply(); }));
+  startBtns.forEach((b) => b.addEventListener('click', () => { start = b.dataset.start; apply(); }));
   searchEl.addEventListener('input', apply);
   partBtn.addEventListener('click', () => { part = 'all'; apply(); });
   document.getElementById('reset-filters')?.addEventListener('click', () => {
-    searchEl.value = ''; cat = 'all'; level = 'all'; part = 'all'; apply();
+    searchEl.value = ''; cat = 'all'; level = 'all'; part = 'all'; start = 'all'; apply();
   });
 
   // ?cat= picks a challenge; ?part= (from a tool page's "More Tools" link) narrows to a part of the city.
   const params = new URLSearchParams(window.location.search);
   if (tiles.some((t) => t.dataset.cat === params.get('cat'))) cat = params.get('cat');
+  if (startHints[params.get('start')]) start = params.get('start');
   if (partNames[params.get('part')]) {
     part = params.get('part');
     document.getElementById('part-name').textContent = partNames[part];

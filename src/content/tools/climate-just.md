@@ -6,6 +6,7 @@ tags: [equity, social vulnerability, adaptation, mapping]
 license: Free-to-use
 homepage: "https://www.climatejust.org.uk"
 difficulty: beginner
+startWith: place
 lastUpdated: "2023"
 featured: false
 dataInputs: ["Neighbourhood / area boundary", "Socio-economic indicators"]

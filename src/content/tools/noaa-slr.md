@@ -6,6 +6,7 @@ tags: [sea level rise, coastal vulnerability, flooding, visualization]
 license: Open-Source
 homepage: "https://coast.noaa.gov/slr/"
 difficulty: beginner
+startWith: place
 lastUpdated: "2024"
 featured: true
 dataInputs: ["Location / coastal area of interest", "Sea level rise scenario (0–10 ft)", "Tidal datum"]

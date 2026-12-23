@@ -6,6 +6,7 @@ tags: [adaptation, policy, knowledge-base, europe, planning]
 license: Free-to-use
 homepage: "https://climate-adapt.eea.europa.eu"
 difficulty: beginner
+startWith: place
 lastUpdated: "2024"
 featured: false
 dataInputs: ["Topic, sector, or country of interest"]

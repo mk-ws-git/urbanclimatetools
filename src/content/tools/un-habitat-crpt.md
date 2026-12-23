@@ -6,6 +6,7 @@ tags: [resilience, risk, urban-systems, planning, assessment]
 license: Free-to-use
 homepage: "https://unhabitat.org/guide-to-the-city-resilience-profiling-tool"
 difficulty: intermediate
+startWith: city
 lastUpdated: "2022"
 featured: false
 dataInputs: ["City-wide data across social, economic, and environmental systems", "Hazard and infrastructure information"]
