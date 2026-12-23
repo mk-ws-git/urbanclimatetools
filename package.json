@@ -11,7 +11,7 @@
     "build": "astro build && pagefind --site dist",
     "preview": "astro preview",
     "astro": "astro",
-    "build:full": "node scripts/generate-og.mjs && npm run build"
+    "build:full": "node scripts/generate-og.mjs && node scripts/make-thumbs.mjs && npm run build"
   },
   "dependencies": {
     "@astrojs/mdx": "^6.0.3",
