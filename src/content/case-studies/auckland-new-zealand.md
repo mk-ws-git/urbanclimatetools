@@ -10,9 +10,9 @@ themes: [coastal, flood, planning]
 toolsUsed: ["floodmap-net", "thinkhazard", "copernicus-c3s", "glofas"]
 population: "1.7 million"
 year: 2023
-impact: "The 27 January 2023 floods killed four people after a record 245 to 258 mm of rain in a day; the Crown committed up to $387 million toward Auckland Council's buyouts of 'Category 3' high-risk homes, with close to 1,000 homes eligible by January 2025."
+impact: "After the record January 2023 floods, the Crown committed up to $387 million toward Auckland Council's voluntary buyouts of 'Category 3' high-risk homes; close to 1,000 homes were eligible by January 2025 and the first buyouts were completed in December 2023."
 statValue: "~1,000"
-statLabel: "high-risk homes eligible for buyout by January 2025"
+statLabel: "high-risk homes eligible for a voluntary buyout by January 2025"
 featured: false
 image: "/images/cities/auckland.jpg"
 imageAlt: "Floodwater forming a lake over cricket pitches in Auckland Domain after the 2023 floods"
@@ -34,7 +34,7 @@ On Auckland Anniversary weekend in January 2023, record rainfall caused severe f
 
 ## Challenges
 
-Buyouts are slow, and some insurers said they would no longer insure Category 3 properties. Counts changed over time as categorisation continued, so check Auckland Council for the current numbers.
+Buyouts are slow, and some insurers said they would no longer insure Category 3 properties. Counts have changed as categorisation continued, and Auckland Council publishes the latest figures.
 
 ## Lessons
 

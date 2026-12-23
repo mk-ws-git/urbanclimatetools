@@ -37,7 +37,7 @@ Research groups and the regional government have pushed **nature-based cooling t
 
 ## Lessons
 
-Santiago's value here is the **method**: using heat and canopy mapping to direct limited green-infrastructure budgets to where they close the biggest equity gap, rather than where greening is easiest. The caveat is that much of the evidence is still pilot- and simulation-based — a formal citywide evaluation of measured canopy gain and temperature change is the missing piece, and claims should stay at the study scale until that exists.
+Santiago's value here is the **method**: using heat and canopy mapping to direct limited green-infrastructure budgets to where they close the biggest equity gap, rather than where greening is easiest. The caveat is that much of the evidence is still pilot- and simulation-based — a citywide evaluation of measured canopy gain and temperature change has not yet been done, so the results hold at the scale of the individual studies.
 
 ## Sources
 

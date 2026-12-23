@@ -10,9 +10,9 @@ themes: [flood, green, planning]
 toolsUsed: ["stormwater-calculator", "floodmap-net"]
 population: "21 million"
 year: 2019
-impact: "Dhaka has lost about 3,440 acres of designated flood-flow zones, retention ponds and water bodies since the 2010 area plan, and urban wetlands have declined by more than 75% since the 1960s; a 2022 government-approved project aims to revive four canals."
-statValue: "75%+"
-statLabel: "of urban wetlands lost since the 1960s"
+impact: "A 2022 government-approved project aims to revive four canals, and the Detailed Area Plan 2022 to 2035 includes canal recovery, after Dhaka lost more than 75% of its urban wetlands since the 1960s."
+statValue: "4"
+statLabel: "canals to be revived under a 2022 government project"
 featured: false
 image: "/images/cities/dhaka.jpg"
 imageAlt: "Drone view along Kamal Atatürk Avenue, Dhaka"
@@ -37,7 +37,7 @@ A 2019 study by the Bangladesh Institute of Planners found that Dhaka had lost a
 
 ## Lessons
 
-Experts note that drains and box culverts alone have not solved waterlogging, and that natural drainage has to be restored and protected. Published results showing reduced flooding from restored canals were not found, so this entry describes the problem and policy rather than outcomes.
+Experts note that drains and box culverts alone have not solved waterlogging, and that natural drainage has to be restored and protected.
 
 ## Sources
 

@@ -33,7 +33,7 @@ Medellín sits in a valley, so heat and air pollution build up in its dense core
 
 ## Results
 
-Local government data report about 2°C lower temperatures three years after the programme began, and one official cited drops of more than 3°C in some zones. C40's Cities100 profile also projects a further 4 to 5°C decrease over 28 years as trees mature, but that is a projection. The cooling figure comes mainly from city and press reporting rather than a published peer-reviewed study, and a full air-quality evaluation was not yet available.
+Local government data report about 2°C lower temperatures three years after the programme began, and one official cited drops of more than 3°C in some zones. C40's Cities100 profile also projects a further 4 to 5°C decrease over 28 years as trees mature, but that is a projection. The cooling figure comes mainly from city and press reporting rather than a peer-reviewed study, and no full air-quality evaluation has been published.
 
 ## Lessons
 

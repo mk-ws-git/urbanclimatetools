@@ -10,9 +10,9 @@ themes: [flood, planning, green, data]
 toolsUsed: ["climate-resilience-toolkit", "copernicus-c3s"]
 population: "794,000"
 year: 2012
-impact: "The July 2011 cloudburst caused more than DKK 6 billion in damage; Copenhagen's Cloudburst Management Plan combines sewer upgrades with about 300 surface projects, estimated at DKK 13 billion versus DKK 20 billion for a conventional sewer-only option."
-statValue: "DKK 6bn+"
-statLabel: "damage from the 2011 cloudburst"
+impact: "Copenhagen's Cloudburst Management Plan, drawn up after the 2011 cloudburst caused more than DKK 6 billion in damage, combines sewer upgrades with about 300 surface projects, estimated at DKK 13 billion versus DKK 20 billion for a conventional sewer-only option."
+statValue: "~300"
+statLabel: "surface cloudburst projects in the city's plan"
 featured: true
 image: "/images/cities/copenhagen.jpg"
 imageAlt: "Christiansborg Palace seen from the Marble Bridge, Copenhagen"
@@ -34,7 +34,7 @@ In 2012 Copenhagen adopted a goal of becoming carbon neutral by 2025 and also se
 
 ## Carbon neutrality
 
-Copenhagen's 2025 carbon-neutral target was widely cited as the most ambitious for a capital city. This entry does not give emissions figures because current progress numbers were not verified; check the city's latest climate reporting.
+Copenhagen's 2025 carbon-neutral target was widely cited as the most ambitious for a capital city.
 
 ## Lessons
 

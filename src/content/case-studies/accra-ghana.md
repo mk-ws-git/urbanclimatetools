@@ -12,7 +12,7 @@ population: "2.6 million (metro ~5.4 million)"
 year: 2020
 impact: "The GARID programme (2020, extended to 2027) has completed drainage along several corridors and dredged about 40% of the Odaw channel; a citywide flood early-warning system is a 2027 target"
 statValue: "~40%"
-statLabel: "of the Odaw channel dredged (in progress)"
+statLabel: "of the Odaw channel dredged so far"
 featured: false
 image: "/images/cities/accra.jpg"
 imageAlt: "Cityscape of Accra, Ghana"
@@ -38,7 +38,7 @@ The **Greater Accra Resilient Integrated Development (GARID)** programme, financ
 
 ## Lessons
 
-Accra shows both the scale and the limits of hard drainage retrofits in a fast-growing coastal city: the engineering only works if paired with solid-waste management and floodplain governance, because debris and encroachment are what defeat the drains. It is an honest "in-progress" case — the infrastructure is being built, but verified flood-reduction outcomes should be reported only once the programme's own monitoring delivers them.
+Accra shows both the scale and the limits of hard drainage retrofits in a fast-growing coastal city: the engineering only works if paired with solid-waste management and floodplain governance, because debris and encroachment are what defeat the drains.
 
 ## Sources
 

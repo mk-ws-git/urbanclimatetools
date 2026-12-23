@@ -33,7 +33,7 @@ Tokyo is one of the world's best-documented urban heat islands. In 2001 the Toky
 
 ## Early limits
 
-A 2004 Development Bank of Japan report found that only about 13 hectares of roofs had been greened in fiscal 2002, attributing the slow start partly to high upfront costs. Results for other measures such as cool or water-retaining pavement were not verified for this entry.
+A 2004 Development Bank of Japan report found that only about 13 hectares of roofs had been greened in fiscal 2002, attributing the slow start partly to high upfront costs.
 
 ## Lessons
 

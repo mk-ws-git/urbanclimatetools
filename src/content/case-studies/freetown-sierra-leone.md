@@ -10,9 +10,9 @@ themes: [green, heat, flood]
 toolsUsed: ["i-tree", "global-forest-watch"]
 population: "1.2 million"
 year: 2020
-impact: "On track to plant one million trees by 2024 with an 80%+ survival rate, financed through a tokenised 'pay-to-grow' tracking platform; a 2023 Earthshot Prize finalist."
-statValue: "1M"
-statLabel: "trees being planted by 2024"
+impact: "The campaign to plant one million trees by 2024 reported a survival rate above 80%, financed through a tokenised 'pay-to-grow' tracking platform; a 2023 Earthshot Prize finalist."
+statValue: "80%+"
+statLabel: "survival rate for trees in the million-tree campaign"
 image: "/images/cities/freetown.jpg"
 imageAlt: "Aerial view of Freetown, Sierra Leone, between green hills and the estuary"
 imageCredit: "Photo: David Hond, CC BY 2.0, via Wikimedia Commons"
@@ -32,7 +32,7 @@ Rapid growth stripped Freetown of an estimated 70% of its tree cover, worsening 
 
 ## Results
 
-The city is on course to hit **one million trees by 2024** with a survival rate above **80%**, and the initiative was a **2023 Earthshot Prize finalist**. The tokenised-finance approach is designed to be replicable in other cities.
+The campaign set out to plant **one million trees by 2024** and reported a survival rate above **80%**; it was a **2023 Earthshot Prize finalist**. The tokenised-finance approach is designed to be replicable in other cities.
 
 ## Lessons
 

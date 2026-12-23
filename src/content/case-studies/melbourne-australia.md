@@ -33,7 +33,7 @@ Melbourne's Urban Forest Strategy, launched in 2012, aims to cool the city and s
 
 ## Progress and obstacles
 
-A 2018 council presentation put current cover at 27% against 41% potential cover. Later reporting found canopy cover in many precincts had not progressed far beyond 30%, and analysts have pointed to development pressure and limited space as obstacles. No official recent progress figure was found for this entry.
+A 2018 council presentation put current cover at 27% against 41% potential cover. Later reporting found canopy cover in many precincts had not progressed far beyond 30%, and analysts have pointed to development pressure and limited space as obstacles.
 
 ## Lessons
 

@@ -11,8 +11,8 @@ toolsUsed: ["i-tree", "climate-adapt", "eea-urban-heat-island"]
 population: "3.2 million (participating municipalities)"
 year: 2018
 impact: "About 611,000 trees and shrubs planted across the Milan metropolitan area since the 2018–19 season, roughly a fifth of the 3 million target set for 2030"
-statValue: "3 million"
-statLabel: "new trees targeted by 2030"
+statValue: "611,000"
+statLabel: "trees and shrubs planted since 2018–19 (target 3 million by 2030)"
 featured: false
 image: "/images/cities/milan.jpg"
 imageAlt: "Milan skyline from the Duomo, with the UniCredit Tower and a Bosco Verticale tower covered in trees on the right."
@@ -35,11 +35,11 @@ Planting happens in parks, disused land, road edges and school grounds, and each
 
 - **About 611,000 trees and shrubs** planted in the metropolitan area since the 2018–19 season, according to the project's latest published figures as reported in March 2026 — "just over 20%" of the target.
 - Reaching 3 million by 2030 means planting **more than 400,000 a year**, well above the pace so far; the same report notes that over two million are still to be planted.
-- Project literature projects a **summer cooling of 2–3 °C** in parts of the city once the plan is complete, and the removal of "tons" of fine particulate matter. These are modelled estimates attributed to Politecnico di Milano research; we could not find the underlying study, and no measured cooling or air-quality results have been published.
+- Project literature projects a **summer cooling of 2–3 °C** in parts of the city once the plan is complete, and the removal of "tons" of fine particulate matter. These are modelled estimates attributed to Politecnico di Milano research, and no measured cooling or air-quality results have been published.
 
 ## Lessons
 
-ForestaMi shows how a city can work across administrative borders: over 130 municipalities share one planting target rather than each acting alone. It also shows the delivery gap that large tree-planting targets face — roughly a fifth of the goal after about seven seasons, with the remainder depending on land, funding, and survival of young trees. Treat the cooling and air-quality figures as design intent until measured results are published.
+ForestaMi shows how a city can work across administrative borders: over 130 municipalities share one planting target rather than each acting alone. It also shows the delivery gap that large tree-planting targets face — roughly a fifth of the goal after about seven seasons, with the remainder depending on land, funding, and survival of young trees. The cooling and air-quality figures remain design goals until measured results are published.
 
 ## Sources
 
