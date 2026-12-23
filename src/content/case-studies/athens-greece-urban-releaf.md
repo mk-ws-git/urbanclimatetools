@@ -14,10 +14,10 @@ impact: "Of 86,419 buildings in Urban ReLeaf's open 3-30-300 assessment of Athen
 statValue: "1.9%"
 statLabel: "of Athens buildings have 30% canopy within 500 m"
 published: "2027-01-12"
-image: "/images/cities/athens-urban-releaf.jpg"
-imageAlt: "A tall cypress beside a small Byzantine church, with a modern apartment block behind, in central Athens"
-imageCredit: "Photo: Liza Zhukovska on Unsplash (Unsplash License)"
-imageCreditUrl: "https://unsplash.com/photos/a-large-tree-in-front-of-a-building-sG5oax27aCo"
+image: "/images/cities/athens-urban-releaf-street.jpg"
+imageAlt: "A wide avenue lined with mature trees in Athens, leading to a street with a yellow taxi and a city bus"
+imageCredit: "Photo: Walter Martin on Unsplash (Unsplash License)"
+imageCreditUrl: "https://unsplash.com/photos/a-street-lined-with-trees-and-a-bus-ULU64v8dUKY"
 ---
 
 ## Background

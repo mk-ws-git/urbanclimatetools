@@ -37,4 +37,4 @@ City photographs on case-study pages are from Wikimedia Commons under CC BY or C
 | Doha Qatar | doha.jpg | Zairon | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Doha_Skyline_03.jpg |
 | Paris France | paris.jpg | Shepard4711 | CC BY-SA 2.0 | https://commons.wikimedia.org/wiki/File:Paris_at_night%2C_4_July_2013.jpg |
 | milan | milan.jpg | Daniel Case | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Milan_skyline_with_Unicredit_Tower_and_Bosco_Verticale.jpg |
-| Athens (Urban ReLeaf case study) | athens-urban-releaf.jpg | Liza Zhukovska | Unsplash License (free to use, attribution not required; credited anyway). Cropped to 1280x700. | https://unsplash.com/photos/a-large-tree-in-front-of-a-building-sG5oax27aCo |
+| Athens (Urban ReLeaf case study) | athens-urban-releaf-street.jpg | Walter Martin | Unsplash License (free to use, attribution not required; credited anyway). Cropped to 1280x700. | https://unsplash.com/photos/a-street-lined-with-trees-and-a-bus-ULU64v8dUKY |
