@@ -18,6 +18,49 @@ imageAlt: "Mount Mo and the waters of East Lake in Wuhan"
 imageCredit: "Photo: Zheng Zhou, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Mount_Mo_and_East_Lake%2C_Wuhan.jpg"
 published: "2026-07-22"
+diagram:
+  title: Making the city act like a sponge
+  intro: Wuhan, where the Yangtze and Han rivers meet, became one of China’s first 16 sponge-city pilots in 2015.
+  states:
+  - id: before
+    label: Waterlogged
+    kind: problem
+    status: Summer monsoon
+    caption: Rain was channelled straight into overwhelmed drains, and streets waterlogged.
+    show:
+    - rain
+    - asphalt
+    - flood-street
+    - pipe
+    labels:
+    - at: street
+      text: Waterlogged street
+      tone: water
+  - id: after
+    label: Sponge City
+    kind: goal
+    status: Target, modelled
+    figure: 70%
+    caption: annual rainwater retention targeted in pilot districts, through 389 projects built in 2015 to 2017.
+    show:
+    - rain
+    - green-roof
+    - rain-garden
+    - park-basin
+    - pipe
+    labels:
+    - at: roof
+      text: Green roof
+    spots:
+    - at: verge
+      title: Rain gardens, porous paving
+      text: Water soaks in or is stored instead of rushing to the drains.
+    - at: water
+      title: Restored lakes and wetlands
+      text: They store rain in medium storms.
+    - at: pipe
+      title: Still needs drains
+      text: In July 2016 over 600 mm fell in a week, against a design of about 32 mm a day, so big drains are still needed.
 ---
 
 ## Background

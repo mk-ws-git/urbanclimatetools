@@ -28,3 +28,4 @@ assets/video/
 /*.png
 /analytics-report.md
 /analytics-title.txt
+__pycache__/

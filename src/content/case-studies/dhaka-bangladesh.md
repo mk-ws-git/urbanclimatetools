@@ -19,6 +19,44 @@ imageAlt: "Drone view along Kamal Atatürk Avenue, Dhaka"
 imageCredit: "Photo: Sifat777, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Drone_view_from_Kamal_Atat%C3%BCrk_Avenue.jpg"
 published: "2026-07-22"
+diagram:
+  title: Losing the city’s natural drains
+  intro: Wetlands, canals and ponds once absorbed Dhaka’s monsoon rain. Much of that land has been filled and built on.
+  states:
+  - id: before
+    label: Wetlands
+    kind: past
+    status: 1960s
+    caption: Wetlands and canals soaked up and carried away the monsoon rain.
+    show:
+    - rain
+    - wetland
+    - pipe
+    labels:
+    - at: open
+      text: Wetland absorbs rain
+  - id: after
+    label: Built Over
+    kind: problem
+    status: Today
+    figure: 75%+
+    caption: of urban wetlands lost since the 1960s. A 2019 study counted about 3,440 acres of flood-flow zones, ponds and water bodies lost since 2010.
+    show:
+    - rain
+    - built-over
+    - flood-street
+    - pipe
+    labels:
+    - at: street
+      text: Waterlogging
+      tone: water
+    spots:
+    - at: pipe
+      title: Drains alone fall short
+      text: Experts note that drains and box culverts have not solved waterlogging.
+    - at: far
+      title: Reviving canals
+      text: A 2022 project aims to revive four canals; results showing less flooding were not found.
 ---
 
 ## Background

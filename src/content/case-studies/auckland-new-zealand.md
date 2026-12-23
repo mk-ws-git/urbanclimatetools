@@ -19,6 +19,49 @@ imageAlt: "Floodwater forming a lake over cricket pitches in Auckland Domain aft
 imageCredit: "Photo: Spil030, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Lake_formed_from_floodwaters_on_top_of_cricket_pitches_in_Pukekawa_Auckland_Domain_from_Carlton_Gore_Rd.jpg"
 published: "2026-10-29"
+diagram:
+  title: Moving homes out of harm’s way
+  intro: After record rain in January 2023, Auckland began offering buyouts for the homes at highest risk.
+  states:
+  - id: before
+    label: January 2023
+    kind: past
+    status: Record rainfall
+    caption: About 245 to 258 mm fell in a single day. Four people died in Auckland, and homes in flood paths were badly damaged.
+    show:
+    - rain
+    - river-wide
+    - flood-street
+    - flood-basement
+    - informal-homes
+    labels:
+    - at: basement
+      text: Flooded
+      tone: water
+    spots:
+    - at: open
+      title: Homes in the flood path
+      text: Properties were later sorted into risk categories; Category 3 means a house should be removed or not rebuilt.
+  - id: after
+    label: Voluntary Buyout
+    kind: now
+    status: By January 2025
+    figure: ~1,000
+    caption: Auckland homes eligible for a voluntary buyout, cost-shared between the Crown and the council. About 500 more were still awaiting a category.
+    show:
+    - rain
+    - river-wide
+    - river-banks-green
+    labels:
+    - at: open
+      text: Land left open
+    spots:
+    - at: water
+      title: Room for the river
+      text: Bought-out land is not rebuilt, so floods no longer reach homes there.
+    - at: homes
+      title: Slow and uncertain
+      text: The first four buyouts came in December 2023; some insurers stopped covering Category 3 homes.
 ---
 
 ## Background

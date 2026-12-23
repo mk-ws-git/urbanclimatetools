@@ -19,6 +19,42 @@ imageAlt: "Melbourne city skyline"
 imageCredit: "Photo: Celco85, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Skylinemelbourne2026.jpg"
 published: "2026-07-22"
+diagram:
+  title: Growing the canopy
+  intro: Melbourne’s Urban Forest Strategy (2012) set a numeric target for tree cover over streets and parks.
+  states:
+  - id: before
+    label: 22% Canopy
+    kind: past
+    status: Baseline
+    caption: About 22% of the City of Melbourne’s public realm was covered by tree canopy.
+    show:
+    - sun
+    - heat-haze
+    - street-trees
+    labels:
+    - at: open
+      text: Hot, unshaded areas
+      tone: hot
+  - id: after
+    label: 40% Canopy
+    kind: goal
+    status: Target for 2040
+    figure: 40%
+    caption: public-realm canopy target, needing at least 3,000 trees a year. Many precincts had not got far beyond 30%.
+    show:
+    - sun
+    - cool-air
+    - street-trees
+    - forest
+    - data
+    spots:
+    - at: far
+      title: Mapping the gaps
+      text: Canopy maps find the hottest, least-shaded areas to plant first.
+    - at: verge
+      title: Trees with email
+      text: The city gave trees email addresses so residents could report problems, and people wrote to them.
 ---
 
 ## Background

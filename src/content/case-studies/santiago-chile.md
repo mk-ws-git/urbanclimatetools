@@ -19,6 +19,45 @@ imageAlt: "Santiago, Chile, with the Andes rising behind the city"
 imageCredit: "Photo: Álvaro Orozco, CC BY 3.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Atardecer_En_Santiago_%28258224103%29.jpeg"
 published: "2026-10-29"
+diagram:
+  title: Greening the hottest neighbourhoods first
+  intro: In Santiago, wealthy eastern communes have plenty of trees; dense southern ones have little.
+  states:
+  - id: before
+    label: Little Green
+    kind: problem
+    status: Southern communes
+    caption: The urban heat island falls hardest on residents with the least green space and the least ability to cope.
+    show:
+    - sun
+    - heat-haze
+    - asphalt
+    - built-over
+    labels:
+    - at: street
+      text: Hot, few trees
+      tone: hot
+  - id: after
+    label: Parks Targeted
+    kind: now
+    status: Stgo+ plan, from 2018
+    figure: ~1 °C
+    caption: local cooling measured around urban parks in southern communes, strongest under dense, tall tree canopy.
+    show:
+    - sun
+    - cool-air
+    - park
+    - green-roof
+    labels:
+    - at: roof
+      text: Green roof
+    spots:
+    - at: open
+      title: Vacant lots to parks
+      text: Stgo+ sets out 10 strategies and 37 actions, prioritised by heat and canopy mapping.
+    - at: roof
+      title: Simulated, not measured
+      text: Green-roof cooling comes from simulations; a citywide evaluation is still missing.
 ---
 
 ## Background

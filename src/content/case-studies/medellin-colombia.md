@@ -19,6 +19,44 @@ imageAlt: "El Poblado neighbourhood in Medellín"
 imageCredit: "Photo: Daniel-1-1, CC BY 3.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:El_Poblado_Medell%C3%ADn.jpg"
 published: "2026-07-22"
+diagram:
+  title: Green corridors through a hot valley
+  intro: 'From 2016 Medellín turned roads and waterways into green corridors: many small sites instead of one big park.'
+  states:
+  - id: before
+    label: Hot Corridor
+    kind: problem
+    status: Before 2016
+    caption: Heat and air pollution build up in the dense valley core.
+    show:
+    - sun
+    - heat-haze
+    - cars
+    - asphalt
+    labels:
+    - at: street
+      text: Heat builds up
+      tone: hot
+  - id: after
+    label: Green Corridor
+    kind: now
+    status: Three years in
+    figure: ~2 °C
+    caption: lower temperatures reported by the city three years after the programme began. This comes from city reporting, not a peer-reviewed study.
+    show:
+    - sun
+    - cool-air
+    - cars
+    - street-trees
+    - rain-garden
+    - park
+    labels:
+    - at: open
+      text: Native planting
+    spots:
+    - at: verge
+      title: 30+ corridors
+      text: About 65 hectares along roads and waterways, starting with about 12,500 trees and palms.
 ---
 
 ## Background

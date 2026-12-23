@@ -19,6 +19,43 @@ imageAlt: "View of Paris from the Montparnasse Tower."
 imageCredit: "Photo: Shepard4711, CC BY-SA 2.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Paris_at_night%2C_4_July_2013.jpg"
 published: "2026-10-29"
+diagram:
+  title: Schoolyards as cool islands
+  intro: Schoolyards are among the largest public open spaces in dense Paris, and most are sealed asphalt.
+  states:
+  - id: before
+    label: Asphalt Yard
+    kind: problem
+    status: Typical schoolyard
+    caption: Sealed asphalt heats up sharply in summer, and yards sit empty outside school hours.
+    show:
+    - sun
+    - heat-haze
+    - schoolyard-asphalt
+    labels:
+    - at: open
+      text: Hot asphalt
+      tone: hot
+  - id: after
+    label: OASIS Yard
+    kind: now
+    status: ~75 yards by 2022
+    figure: ~700
+    caption: schoolyards to become cool islands by 2050, after 10 EU-funded pilots and about 75 greened by 2022.
+    show:
+    - sun
+    - cool-air
+    - schoolyard-green
+    labels:
+    - at: open
+      text: Trees, water, soil
+    spots:
+    - at: far
+      title: Pupils help design
+      text: Asphalt comes out; trees, shade, water and permeable ground go in.
+    - at: homes
+      title: Open to neighbours
+      text: Opening yards out of hours needs staffing and governance as much as design.
 ---
 
 ## Background

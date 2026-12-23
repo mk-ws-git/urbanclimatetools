@@ -19,6 +19,43 @@ imageAlt: "Milan skyline from the Duomo, with the UniCredit Tower and a Bosco Ve
 imageCredit: "Photo: Daniel Case, CC BY-SA 3.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Milan_skyline_with_Unicredit_Tower_and_Bosco_Verticale.jpg"
 published: "2026-11-02"
+diagram:
+  title: One tree for every resident
+  intro: ForestaMi aims to plant 3 million new trees across the Metropolitan City of Milan by 2030.
+  states:
+  - id: before
+    label: Today
+    kind: now
+    status: Reported March 2026
+    figure: ~611,000
+    caption: trees and shrubs planted since 2018 to 2019, just over 20% of the target.
+    show:
+    - sun
+    - heat-haze
+    - saplings
+    - street-trees
+    labels:
+    - at: open
+      text: Parks, verges, schools
+    spots:
+    - at: far
+      title: 130+ municipalities
+      text: Over 130 municipalities share one planting target instead of each acting alone.
+  - id: after
+    label: 2030 Target
+    kind: goal
+    status: Goal, modelled effects
+    figure: 3 million
+    caption: new trees by 2030, needing more than 400,000 a year. Project literature projects 2 to 3 °C summer cooling, but no measured results are published.
+    show:
+    - sun
+    - cool-air
+    - forest
+    - street-trees
+    spots:
+    - at: verge
+      title: The delivery gap
+      text: Over two million trees are still to be planted, depending on land, funding and survival.
 ---
 
 ## Background

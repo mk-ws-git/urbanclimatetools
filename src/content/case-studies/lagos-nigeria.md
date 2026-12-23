@@ -17,6 +17,38 @@ imageAlt: "Tafa Balewa Square in Onikan, Lagos"
 imageCredit: "Photo: Koutchika Lihouenou Gaspard, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Tafa_Balewa_Square_%28Onikan%29_in_Lagos._Nigeria.jpg"
 published: "2026-07-22"
+diagram:
+  title: A shoreline in retreat
+  intro: Lagos sits on a low coastal plain and barrier islands, and its Atlantic shore has been retreating for a century.
+  states:
+  - id: before
+    label: Eroding Coast
+    kind: problem
+    status: A century of retreat
+    caption: Project material blames breakwaters built at the Port of Lagos in 1908 to 1912 for blocking the sand that fed the beach.
+    show:
+    - sea
+    - erosion
+    labels:
+    - at: open
+      text: Shore washing away
+      tone: water
+  - id: after
+    label: Wall & Mangroves
+    kind: now
+    status: Ongoing
+    caption: Eko Atlantic reclaims land behind a seawall, while the state calls mangrove planting a priority to slow waves and erosion. Verified results were not found.
+    show:
+    - sea
+    - sea-wall
+    - mangroves
+    labels:
+    - at: far
+      text: Mangroves
+    spots:
+    - at: verge
+      title: Engineering vs nature
+      text: Large engineering projects and nature-based approaches can conflict, so independent assessment matters.
 ---
 
 ## Background

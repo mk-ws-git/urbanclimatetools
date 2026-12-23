@@ -19,6 +19,44 @@ imageAlt: "Camps Bay beach and mountains, Cape Town"
 imageCredit: "Photo: Der Berzerker from Washington, DC, USA, CC BY-SA 2.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Camps_bay_%2853460319478%29_%28cropped%29.jpg"
 published: "2026-07-22"
+diagram:
+  title: Avoiding Day Zero
+  intro: After three years of drought, Cape Town came close to turning off most taps.
+  states:
+  - id: before
+    label: Day Zero Looms
+    kind: past
+    status: January 2018
+    caption: Dam levels fell below 30%, and the projected Day Zero moved forward to 12 April.
+    show:
+    - sun
+    - reservoir-low
+    - tap
+    labels:
+    - at: water
+      text: Dams below 30%
+      tone: water
+  - id: after
+    label: Water Cut in Half
+    kind: now
+    status: By March 2018
+    figure: 50%+
+    caption: cut in citywide daily use, to about 500 million litres a day, through restrictions, pricing and a big public campaign. Rains from June 2018 refilled the dams.
+    show:
+    - rain
+    - reservoir
+    - tap-limited
+    - data
+    labels:
+    - at: homes
+      text: 50 L a person
+    spots:
+    - at: homes
+      title: 50 litres a day
+      text: Residents were limited to 87 litres a day, then 50 litres from 1 February 2018.
+    - at: far
+      title: Visible dam data
+      text: Clear messaging and public dam levels changed behaviour faster than new supply could be built.
 ---
 
 ## Background

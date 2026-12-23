@@ -19,6 +19,45 @@ imageAlt: "Kigali, Rwanda, as viewed by Hodoyoshi-1 satellite."
 imageCredit: "Photo: Axelspace Corporation, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Kigali%2C_Rwanda_%28satellite_view%29.jpg"
 published: "2026-10-29"
+diagram:
+  title: Turning a swamp back into a sponge
+  intro: Kigali treats its valley wetlands as flood infrastructure to protect and rebuild.
+  states:
+  - id: before
+    label: Degraded Wetland
+    kind: problem
+    status: Before restoration
+    caption: Farming, dumping and informal settlement degraded the wetlands that once absorbed heavy rain, and floods grew more frequent.
+    show:
+    - rain
+    - informal-homes
+    - flood-street
+    labels:
+    - at: street
+      text: More frequent floods
+      tone: water
+  - id: after
+    label: Eco-Park
+    kind: now
+    status: Opened 2022
+    figure: 121 ha
+    caption: of wetland restored at Nyandungu for roughly US$5 million, now catching stormwater, filtering pollution and serving as public green space.
+    show:
+    - rain
+    - wetland
+    - forest
+    - people
+    labels:
+    - at: water
+      text: Restored wetland
+      tone: water
+    spots:
+    - at: open
+      title: Trails and forest
+      text: Ponds, a riverine forest, walking trails and recreation areas.
+    - at: homes
+      title: The social cost
+      text: The 2050 plan could affect more than 14,000 farming households, so livelihoods matter as much as engineering.
 ---
 
 ## Background

@@ -19,6 +19,46 @@ imageAlt: "Cheonggyecheon stream with flowers and bridge, at sunrise, near Cheon
 imageCredit: "Photo: Basile Morin, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Cheonggyecheon_stream_with_flowers_and_bridge_at_sunrise_near_Cheonggye_Plaza_in_Seoul.jpg"
 published: "2026-10-29"
+diagram:
+  title: Taking down a highway to free a stream
+  intro: The Cheonggyecheon stream was buried under an elevated expressway carrying some 168,000 vehicles a day.
+  states:
+  - id: before
+    label: Expressway
+    kind: past
+    status: Before 2003
+    caption: The ageing highway sat on top of the stream; the district was hot, polluted and congested.
+    show:
+    - sun
+    - heat-haze
+    - expressway
+    - river-culvert
+    labels:
+    - at: ground
+      text: Stream buried
+  - id: after
+    label: Restored Stream
+    kind: now
+    status: Reopened 2005
+    figure: 3.3–5.9 °C
+    caption: cooler along the 5.8 km restored corridor than on a parallel road a few blocks away.
+    show:
+    - sun
+    - cool-air
+    - river-wide
+    - river-banks-green
+    - people
+    labels:
+    - at: water
+      text: Stream, 200-year flood
+      tone: water
+    spots:
+    - at: open
+      title: Biodiversity
+      text: Recorded plant species rose from 62 to 308 between 2003 and 2008.
+    - at: far
+      title: Not free nature
+      text: The stream relies on pumped, supplemented flow; critics call it an engineered park.
 ---
 
 ## Background

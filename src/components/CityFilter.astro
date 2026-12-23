@@ -144,13 +144,9 @@ const part = partById(active);
   .chips {
     display: flex;
     gap: 0.5rem;
+    flex-wrap: wrap;
     margin-top: 0.75rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-bottom: 2px;
   }
-  .chips::-webkit-scrollbar { display: none; }
-  @media (min-width: 900px) { .chips { flex-wrap: wrap; overflow: visible; } }
   .chip {
     flex: none;
     display: inline-flex;

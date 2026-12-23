@@ -18,6 +18,40 @@ imageAlt: "Planted green roof on the podium of Toronto City Hall"
 imageCredit: "Photo: GreenRoofGardener, CC BY-SA 3.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Toronto_City_Hall_Podium_green_roof_by_LiveRoof%2C_July_2010.jpg"
 published: "2026-07-22"
+diagram:
+  title: North America’s first green-roof law
+  intro: In 2009 Toronto required green roofs on large new buildings to cut runoff and heat.
+  states:
+  - id: before
+    label: Bare Roof
+    kind: problem
+    status: Before 2009
+    caption: Rain ran off roofs into the drains, and roofs added to the urban heat island.
+    show:
+    - rain
+    - pipe
+    - flood-street
+    labels:
+    - at: street
+      text: Runoff
+      tone: water
+  - id: after
+    label: Green Roof
+    kind: now
+    status: Bylaw from 2009
+    figure: 1,200+
+    caption: green roofs built, about 111,400 m², under the mandate and the Eco-Roof grants for existing buildings.
+    show:
+    - rain
+    - green-roof
+    - pipe
+    labels:
+    - at: roof
+      text: 20–60% of roof
+    spots:
+    - at: homes
+      title: Repealed in 2025
+      text: The Province of Ontario repealed the bylaw, a reminder that results need legal foundations.
 ---
 
 ## Background

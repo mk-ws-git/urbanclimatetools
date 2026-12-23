@@ -19,6 +19,40 @@ imageAlt: "Skyscrapers of Shinjuku, Tokyo"
 imageCredit: "Photo: Morio, CC BY-SA 3.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg"
 published: "2026-07-22"
+diagram:
+  title: Green roofs by law
+  intro: Since 2001 Tokyo has required rooftop greening on large new buildings.
+  states:
+  - id: before
+    label: Bare Roof
+    kind: problem
+    status: Heat island
+    caption: Tokyo is one of the world’s best-documented urban heat islands. Bare roofs soak up the sun.
+    show:
+    - sun
+    - heat-haze
+    - hot-roof
+    - hot-inside
+  - id: after
+    label: Green Roof
+    kind: now
+    status: Required since 2001
+    figure: 180 ha
+    caption: of green roofs on more than 5,700 buildings, C40 reports. New private buildings over 1,000 m² must green 20% of usable roof.
+    show:
+    - sun
+    - green-roof
+    - cool-inside
+    labels:
+    - at: roof
+      text: 20% greened
+    spots:
+    - at: homes
+      title: 1 to 3 °C cooler ceilings
+      text: A 2004 study found lightweight green roofs could lower ceiling temperatures by 1 to 3 °C.
+    - at: street
+      title: Slow start
+      text: Only about 13 hectares were greened in fiscal 2002, partly because of high upfront costs.
 ---
 
 ## Background

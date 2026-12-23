@@ -18,6 +18,46 @@ imageAlt: "Retention pond and lawns at Chulalongkorn University Centenary Park i
 imageCredit: "Photo: BunBn, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Cu-centenary-park-2017.jpg"
 published: "2026-07-22"
+diagram:
+  title: A park built to flood
+  intro: Chulalongkorn Centenary Park (2017) was designed to show that a public park can also be flood infrastructure.
+  states:
+  - id: before
+    label: Ordinary City
+    kind: problem
+    status: Low-lying and sinking
+    caption: Bangkok is low-lying, subsiding and increasingly flood-prone as monsoon rains intensify. Rain runs off into the streets.
+    show:
+    - rain
+    - asphalt
+    - flood-street
+    - pipe
+    - built-over
+    labels:
+    - at: street
+      text: Runoff floods streets
+      tone: water
+  - id: after
+    label: Flood Park
+    kind: now
+    status: Opened 2017
+    figure: ~1M gal
+    caption: of water the 45,000 m² park can hold in heavy rain, cutting runoff into surrounding streets.
+    show:
+    - rain
+    - park-basin
+    - underground-tank
+    - pipe
+    labels:
+    - at: open
+      text: Tilted to collect water
+    spots:
+    - at: water
+      title: Wetlands and ponds
+      text: Retention ponds and wetlands collect, slow and clean the stormwater.
+    - at: ground
+      title: Underground tanks
+      text: Harvested rain can irrigate the park for up to a month.
 ---
 
 ## Background
