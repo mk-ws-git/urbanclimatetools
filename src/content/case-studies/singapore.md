@@ -36,6 +36,13 @@ diagram:
     - at: street
       text: Urban heat
       tone: hot
+    spots:
+    - at: roof
+      title: Hard roofs
+      text: Bare roofs and walls soak up the tropical sun.
+    - at: open
+      title: Little room to plant
+      text: In a dense city, land for new parks is scarce.
   - id: after
     label: Skyrise Greenery
     kind: goal
@@ -52,12 +59,15 @@ diagram:
     - at: roof
       text: Rooftop greenery
     spots:
-    - at: verge
+    - at: homes
       title: Vertical greenery
-      text: 'Walls count too: the 2009 incentive covers vertical greenery.'
+      text: 'Walls count too: the 2009 scheme covers vertical greenery.'
     - at: open
       title: Up to 1.6 °C cooler
-      text: NParks found high tree cover (around 80%) can cool air by up to 1.6 °C at 6 pm.
+      text: NParks found high tree cover (around 80%) can cool the air by up to 1.6 °C at 6 pm.
+    - at: far
+      title: Cool paint pilots
+      text: Early trials suggest cool coatings can lower nearby temperatures by up to 2 °C.
 ---
 
 ## Background

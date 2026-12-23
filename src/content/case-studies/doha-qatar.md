@@ -27,7 +27,7 @@ diagram:
     label: Air Conditioning
     kind: now
     status: Today
-    caption: Air conditioning uses about 80% of Qatar’s electricity. It cools indoors but adds energy demand and waste heat. Shaded, cooled park routes let people walk outdoors in summer.
+    caption: Air conditioning uses roughly 80% of Qatar’s electricity. It cools indoors but adds energy demand and waste heat.
     show:
     - sun
     - heat-haze
@@ -38,9 +38,15 @@ diagram:
       text: Waste heat
       tone: hot
     spots:
+    - at: homes
+      title: Compressors
+      text: Each unit pumps heat back out into the street.
     - at: open
       title: Cooled park routes
-      text: The public works authority Ashghal built shaded, actively cooled walking and jogging routes in parks.
+      text: The public works authority Ashghal built shaded, cooled walking and jogging routes in parks.
+    - at: far
+      title: District cooling
+      text: Large districts are cooled from central plants rather than building by building.
   - id: green
     label: Nature-Based
     kind: goal
@@ -58,9 +64,15 @@ diagram:
     - at: roof
       text: Green roof
     spots:
+    - at: roof
+      title: Green roofs and facades
+      text: Intensive planting on buildings is part of the modelled strategy.
+    - at: street
+      title: Street trees and a park
+      text: Trees and a new park add shade and cooler air.
     - at: verge
       title: A model, not a result
-      text: These gains are modelled rather than measured on the ground.
+      text: These gains come from simulations. Built pilots are the next step.
 ---
 
 ## Background

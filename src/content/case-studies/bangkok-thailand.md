@@ -23,10 +23,10 @@ diagram:
   intro: Chulalongkorn Centenary Park (2017) was designed to show that a public park can also be flood infrastructure.
   states:
   - id: before
-    label: Ordinary City
+    label: Ordinary Street
     kind: problem
     status: Low-lying and sinking
-    caption: Bangkok is low-lying, subsiding and increasingly flood-prone as monsoon rains intensify. Rain runs off into the streets.
+    caption: Bangkok is low-lying, subsiding and increasingly flood-prone as monsoon rains intensify. On hard ground, rain runs off into the streets.
     show:
     - rain
     - asphalt
@@ -37,6 +37,13 @@ diagram:
     - at: street
       text: Runoff floods streets
       tone: water
+    spots:
+    - at: verge
+      title: Hard surfaces
+      text: Sealed ground lets no water soak in.
+    - at: pipe
+      title: Drains fill fast
+      text: Heavy monsoon rain arrives faster than the drains can take it.
   - id: after
     label: Flood Park
     kind: now
@@ -45,19 +52,26 @@ diagram:
     caption: of water the 45,000 m² park can hold in heavy rain, cutting runoff into surrounding streets.
     show:
     - rain
+    - green-roof
     - park-basin
+    - wetland
     - underground-tank
-    - pipe
     labels:
     - at: open
-      text: Tilted to collect water
+      text: Park tilted 3°
     spots:
+    - at: open
+      title: A tilted park
+      text: The whole site slopes at three degrees, so gravity moves rain across it.
     - at: water
       title: Wetlands and ponds
       text: Retention ponds and wetlands collect, slow and clean the stormwater.
-    - at: ground
+    - at: deep
       title: Underground tanks
-      text: Harvested rain can irrigate the park for up to a month.
+      text: Stored rain can irrigate the park for up to a month.
+    - at: roof
+      title: Sloped green roof
+      text: A green roof catches and slows rain before it reaches the ground.
 ---
 
 ## Background

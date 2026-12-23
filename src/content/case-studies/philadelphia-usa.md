@@ -39,6 +39,9 @@ diagram:
       text: Untreated overflow
     spots:
     - at: pipe
+      title: One pipe for both
+      text: Stormwater and sewage share the same pipes.
+    - at: far
       title: The grey option
       text: Much larger storage tunnels would have cost far more and done nothing else for the city.
   - id: after
@@ -61,10 +64,13 @@ diagram:
     spots:
     - at: verge
       title: Greened acres
-      text: Progress is counted in acres whose first inch of runoff is managed. The 2016 targets were surpassed.
+      text: Progress counts acres whose first inch of runoff is managed. The 2016 targets were surpassed.
+    - at: roof
+      title: Green roofs
+      text: Part of a mix of thousands of small green installations.
     - at: street
-      title: Thousands of small assets
-      text: Each one has to be inspected and maintained for decades.
+      title: Decades of upkeep
+      text: Every small asset has to be inspected and maintained.
 ---
 
 ## Background

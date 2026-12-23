@@ -26,7 +26,7 @@ diagram:
     label: Trees Lost
     kind: past
     status: '2017'
-    caption: Floods and landslides killed around 1,000 people. Lost tree cover left hillsides bare.
+    caption: Floods and landslides killed around 1,000 people. Lost tree cover left the hillsides bare.
     show:
     - rain
     - stumps
@@ -35,12 +35,19 @@ diagram:
     labels:
     - at: open
       text: Bare slopes
+    spots:
+    - at: open
+      title: Bare hillsides
+      text: Without roots to hold the soil, slopes give way in heavy rain.
+    - at: street
+      title: Flooding
+      text: Water and mud run down into the streets.
   - id: after
     label: Treetown
     kind: now
-    status: Launched 2020
-    figure: 1M
-    caption: trees on course to be planted by 2024, with survival above 80%.
+    status: '#FreetownTheTreetown, since 2020'
+    figure: 80%+
+    caption: survival reported for the trees planted, in a campaign that set out to plant one million trees by 2024.
     show:
     - rain
     - saplings
@@ -50,12 +57,15 @@ diagram:
     - at: open
       text: Geotagged trees
     spots:
-    - at: verge
+    - at: open
       title: Pay to grow
       text: Community tree guardians are paid as trees survive and grow, not just when planted.
     - at: far
       title: Digital tracking
       text: Each tree is geotagged, and impact tokens channel results-based finance to growers.
+    - at: sky
+      title: Earthshot finalist
+      text: The campaign was a 2023 Earthshot Prize finalist.
 ---
 
 ## Background

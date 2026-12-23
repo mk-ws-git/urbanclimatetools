@@ -20,7 +20,7 @@ imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Athens_panorama_from_Ac
 published: "2026-07-22"
 diagram:
   title: Treating heat like a storm
-  intro: Athens appointed Europe’s first Chief Heat Officer in 2021 to coordinate the city’s response to extreme heat.
+  intro: Athens is one of Europe’s hottest capitals. In 2021 it appointed Europe’s first Chief Heat Officer to coordinate the city’s response.
   states:
   - id: before
     label: Silent Killer
@@ -36,32 +36,41 @@ diagram:
     - at: street
       text: Unnamed heatwave
       tone: hot
+    spots:
+    - at: sky
+      title: No ranking
+      text: Heatwaves had no names or categories to signal how dangerous they were.
+    - at: homes
+      title: Hot homes
+      text: People faced the heat indoors without a clear warning.
   - id: after
     label: Named & Ranked
     kind: now
     status: Since 2021
     figure: 1st
-    caption: Chief Heat Officer in Europe, Eleni Myrivili, who led a heat categorisation system and a pilot to name heatwaves.
+    caption: Chief Heat Officer in Europe, Eleni Myrivili. The city ranks heatwaves by threat level and piloted naming them.
     show:
     - sun
     - heat-haze
     - officer
     - alert
-    - street-trees
     - park
     labels:
     - at: open
-      text: Pocket parks, trees
+      text: Pocket parks
     spots:
     - at: sky
       title: Heatwave categories
-      text: Heatwaves are ranked by threat level, like hurricane categories, using heat, humidity and health data.
+      text: Heatwaves are ranked like hurricane categories, using heat, humidity and health data by neighbourhood.
     - at: verge
       title: A lead officer
-      text: A dedicated officer coordinates the citywide response; the role is now copied worldwide.
+      text: One officer coordinates the citywide response, a role now copied worldwide.
     - at: ground
       title: Hadrian Aqueduct
-      text: The ancient aqueduct is being restored to supply non-potable water for irrigation and cooling.
+      text: The Roman aqueduct is back in use for non-potable water, starting with buildings and homes in Halandri.
+    - at: open
+      title: Cooler public spaces
+      text: Pocket parks and guidelines for cooler public spaces.
 ---
 
 ## Background

@@ -36,6 +36,13 @@ diagram:
     labels:
     - at: ground
       text: Stream buried
+    spots:
+    - at: street
+      title: 168,000 vehicles a day
+      text: The elevated road ran right through downtown.
+    - at: ground
+      title: A hidden stream
+      text: The watercourse ran under the road, out of sight.
   - id: after
     label: Restored Stream
     kind: now
@@ -50,9 +57,12 @@ diagram:
     - people
     labels:
     - at: water
-      text: Stream, 200-year flood
+      text: Stream
       tone: water
     spots:
+    - at: water
+      title: Built for a 200-year storm
+      text: The channel was engineered to carry a 200-year flood.
     - at: open
       title: Biodiversity
       text: Recorded plant species rose from 62 to 308 between 2003 and 2008.

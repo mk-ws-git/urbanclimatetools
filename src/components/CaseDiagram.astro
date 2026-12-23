@@ -34,10 +34,10 @@ const spots = states.flatMap((s) => (s.spots ?? []).map((sp, i) => ({ ...sp, sta
 const labels = states.flatMap((s) => (s.labels ?? []).map((l) => {
   const hasSpot = (s.spots ?? []).some((sp) => sp.at === l.at);
   const [ax, y] = ANCHORS[l.at];
-  // Keep the whole label inside the drawing (about 11 units per character at 21px).
-  const half = (l.text.length * 11) / 2 + 8;
+  // Keep the whole label inside the drawing (about 14.5 units per character at the 26px phone size).
+  const half = (l.text.length * 14.5) / 2 + 8;
   const x = Math.min(Math.max(ax, half), 800 - half);
-  return { ...l, state: s.id, x, y: hasSpot ? y + 40 : y };
+  return { ...l, state: s.id, x, y: hasSpot ? y + 48 : y };
 }));
 const maxBar = Math.max(...(diagram.compare?.bars.map((b) => b.value) ?? [1]));
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -56,59 +56,79 @@ const pad = (n: number) => String(n).padStart(2, '0');
     ))}
   </div>
 
-  <div class="dg-figure">
-    <svg viewBox="0 0 800 340" role="img" aria-label={`Cross-section of a street: ${diagram.title}`}>
-      <defs>
-        <marker id="dk-arrow-hot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="mk-hot" /></marker>
-        <marker id="dk-arrow-water" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="mk-water" /></marker>
-        <marker id="dk-arrow-dirty" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="mk-dirty" /></marker>
-      </defs>
-      <!-- base: ground, homes, street, verge -->
-      <rect class="soil" x="0" y="200" width="800" height="140" />
-      <rect class="bld" x="20" y="50" width="150" height="150" />
-      <g class="win">{[0, 1, 2].map((r) => [0, 1, 2].map((c) => <rect x={38 + c * 45} y={68 + r * 42} width="24" height="22" />))}</g>
-      <rect class="basement" x="30" y="200" width="130" height="52" />
-      <rect class="pave" x="170" y="190" width="40" height="10" />
-      <rect class="road" x="210" y="194" width="180" height="6" />
-      <rect class="lawn" x="390" y="194" width="100" height="6" />
-      <line class="groundline" x1="490" y1="200" x2="800" y2="200" />
+  <div class="dg-stage">
+    <div class="dg-figure">
+      <svg viewBox="0 0 800 340" role="img" aria-label={`Cross-section of a street: ${diagram.title}`}>
+        <defs>
+          <marker id="dk-arrow-hot" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="mk-hot" /></marker>
+          <marker id="dk-arrow-water" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="mk-water" /></marker>
+          <marker id="dk-arrow-dirty" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" class="mk-dirty" /></marker>
+        </defs>
+        <!-- base: ground, homes, street, verge -->
+        <rect class="soil" x="0" y="200" width="800" height="140" />
+        <rect class="bld" x="20" y="50" width="150" height="150" />
+        <g class="win">{[0, 1, 2].map((r) => [0, 1, 2].map((c) => <rect x={38 + c * 45} y={68 + r * 42} width="24" height="22" />))}</g>
+        <rect class="basement" x="30" y="200" width="130" height="52" />
+        <rect class="pave" x="170" y="190" width="40" height="10" />
+        <rect class="road" x="210" y="194" width="180" height="6" />
+        <rect class="lawn" x="390" y="194" width="100" height="6" />
+        <line class="groundline" x1="490" y1="200" x2="800" y2="200" />
 
-      {layers.map(([name, on]) => (
-        <g class={`f f-${name}`} data-on={on.join(' ')} set:html={FEATURES[name as keyof typeof FEATURES]} />
+        {layers.map(([name, on]) => (
+          <g class={`f f-${name}`} data-on={on.join(' ')} set:html={FEATURES[name as keyof typeof FEATURES]} />
+        ))}
+
+        {labels.map((l) => (
+          <text class={`lbl ${l.tone ? `lbl-${l.tone}` : ''}`} data-on={l.state} x={l.x} y={l.y}>{l.text}</text>
+        ))}
+
+        {spots.map((s) => {
+          const [x, y] = ANCHORS[s.at];
+          return (
+            <g class="spot" data-on={s.state} data-spot={`${s.state}-${s.n}`} tabindex="0" role="button" aria-label={`${s.n}: ${s.title}`} transform={`translate(${x} ${y})`}>
+              <circle class="hit" r="34" />
+              <circle class="dot" r="22" />
+              <text y="7">{pad(s.n)}</text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+
+    <div class="dg-read" aria-live="polite">
+      {states.map((s, i) => (
+        <div class="dg-state" data-for={s.id} hidden={i !== 0}>
+          {s.status && <p class={`dg-status dg-status-${s.kind ?? 'now'}`}>{s.status}</p>}
+          {s.figure && <p class="figure-stat">{s.figure}</p>}
+          <p class="dg-caption">{s.caption}</p>
+          {(s.spots ?? []).length > 0 && (
+            <>
+              <p class="dg-list-h meta">In the picture</p>
+              <ol class="dg-list">
+                {(s.spots ?? []).map((sp, j) => (
+                  <li>
+                    <button type="button" class="dg-item" data-spot={`${s.id}-${j + 1}`} aria-expanded="false">
+                      <span class="chip-num">{pad(j + 1)}</span><span>{sp.title}</span>
+                    </button>
+                    <p class="dg-item-text" hidden>{sp.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+          {i < states.length - 1 && (
+            <button type="button" class="dg-next" data-go={states[i + 1].id}>
+              {states.length === 2 ? 'See after' : `See option ${i + 2}`}: {states[i + 1].label} <span aria-hidden="true">→</span>
+            </button>
+          )}
+          {i === states.length - 1 && states.length > 1 && (
+            <button type="button" class="dg-next" data-go={states[0].id}>
+              <span aria-hidden="true">←</span> Back to {states.length === 2 ? 'before' : 'option 1'}: {states[0].label}
+            </button>
+          )}
+        </div>
       ))}
-
-      {labels.map((l) => (
-        <text class={`lbl ${l.tone ? `lbl-${l.tone}` : ''}`} data-on={l.state} x={l.x} y={l.y}>{l.text}</text>
-      ))}
-
-      {spots.map((s) => {
-        const [x, y] = ANCHORS[s.at];
-        return (
-          <g class="spot" data-on={s.state} data-spot={`${s.state}-${s.n}`} tabindex="0" role="button" aria-label={`${s.n}: ${s.title}`} transform={`translate(${x} ${y})`}>
-            <circle class="hit" r="34" />
-            <circle class="dot" r="22" />
-            <text y="7">{pad(s.n)}</text>
-          </g>
-        );
-      })}
-    </svg>
-  </div>
-
-  <div class="dg-read" aria-live="polite">
-    {states.map((s, i) => (
-      <div class="dg-state" data-for={s.id} hidden={i !== 0}>
-        {s.status && <p class={`dg-status dg-status-${s.kind ?? 'now'}`}>{s.status}</p>}
-        {s.figure && <p class="figure-stat">{s.figure}</p>}
-        <p class="dg-caption">{s.caption}</p>
-      </div>
-    ))}
-    {spots.map((s) => (
-      <div class="dg-spot" data-for={`${s.state}-${s.n}`} hidden>
-        <p class="dg-spot-title"><span class="chip-num">{pad(s.n)}</span> {s.title}</p>
-        <p>{s.text}</p>
-      </div>
-    ))}
-    {spots.length > 0 && <p class="dg-hint" data-states={states.filter((s) => (s.spots ?? []).length).map((s) => s.id).join(' ')}>Tap the numbers to see what each part does.</p>}
+    </div>
   </div>
 
   {diagram.compare && (
@@ -126,7 +146,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 </section>
 
 <style>
-  .dg { margin: 3rem 0; padding-top: 1.25rem; border-top: 2px solid var(--ink); }
+  .dg { max-width: 72rem; margin: 3rem 0; padding-top: 1.25rem; border-top: 2px solid var(--ink); }
   .dg h2 { margin: 0.25rem 0 0.5rem; font-size: 1.5rem; }
   .dg-intro { margin-bottom: 1rem; color: var(--ink-2); max-width: 40rem; }
   .dg-tabs { display: grid; border: 1px solid var(--ink-3); border-radius: 4px; overflow: hidden; }
@@ -138,7 +158,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .dg-figure svg { display: block; width: 100%; height: auto; }
   @media (max-width: 640px) { .dg-figure { margin-inline: -1rem; border-radius: 0; border-inline: 0; } }
 
-  .dg-read { min-height: 7.5rem; padding: 1rem 0 0.5rem; }
+  .dg-read { padding: 1rem 0 0.5rem; }
   .dg-status { display: inline-block; margin-bottom: 0.5rem; padding: 0.125rem 0.5rem; border-radius: 999px; font-size: 0.8125rem; font-weight: 600; }
   .dg-status-problem, .dg-status-past { background: color-mix(in srgb, var(--water) 15%, transparent); color: var(--water); }
   .dg-status-rejected { background: var(--rule); color: var(--ink-2); }
@@ -146,12 +166,22 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .dg-status-goal { background: transparent; color: var(--green); border: 1px dashed var(--green); }
   .dg-state .figure-stat { font-size: 2.25rem; }
   .dg-caption { margin-top: 0.375rem; color: var(--ink-2); max-width: 40rem; }
-  .dg-spot { padding: 0.75rem 0.875rem; border-left: 3px solid var(--accent-solid); background: var(--surface); }
-  .dg-spot p { margin: 0; color: var(--ink-2); }
-  .dg-spot .dg-spot-title { color: var(--ink); font-weight: 600; margin-bottom: 0.25rem; }
+  .dg-list-h { margin-top: 1.25rem; }
+  .dg-list { list-style: none; margin: 0.375rem 0 0; padding: 0; border-top: 1px solid var(--rule); }
+  .dg-list li { border-bottom: 1px solid var(--rule); }
+  .dg-item { display: flex; gap: 0.625rem; align-items: baseline; width: 100%; min-height: 44px; padding: 0.625rem 0; background: none; color: var(--ink); font: inherit; font-weight: 600; text-align: left; cursor: pointer; }
+  .dg-item::after { content: '+'; margin-left: auto; font-family: var(--font-mono); color: var(--ink-3); }
+  .dg-item[aria-expanded='true']::after { content: '−'; }
+  .dg-item:hover span:last-of-type, .dg-item.hl span:last-of-type { text-decoration: underline; text-underline-offset: 3px; }
+  .dg-item-text { margin: -0.25rem 0 0.75rem 1.75rem; color: var(--ink-2); }
+  .dg-next { margin-top: 1rem; padding: 0.5rem 0; background: none; color: var(--green); font: inherit; font-weight: 600; cursor: pointer; }
+  .dg-next:hover { text-decoration: underline; text-underline-offset: 3px; }
   .chip-num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
-  .dg-hint { margin-top: 0.75rem; font-size: 0.875rem; color: var(--ink-3); }
-  .dg-read:has(.dg-spot:not([hidden])) .dg-state { display: none; }
+  @media (min-width: 900px) {
+    .dg-stage { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.75rem; align-items: start; }
+    .dg-read { padding-top: 0.75rem; }
+    .dg-state .figure-stat { font-size: 2rem; }
+  }
 
   .dg-bars { display: grid; gap: 0.625rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
   .dg-bar { display: grid; grid-template-columns: 8rem 1fr; gap: 0.25rem 0.75rem; align-items: center; opacity: 0.45; transition: opacity 0.3s; }
@@ -234,7 +264,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   @keyframes dg-flow { to { stroke-dashoffset: -14; } }
   @media (prefers-reduced-motion: reduce) { .dg svg :global(.drop), .dg svg :global(.arrow-water), .dg svg :global(.arrow-dirty) { animation: none; } .dg svg :global(.drop) { transform: translateY(80px); } }
 
-  .dg svg :global(.lbl) { font: 600 21px var(--font-sans); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 6px; stroke-linejoin: round; }
+  .dg svg :global(.lbl) { font: 600 20px var(--font-sans); fill: var(--ink); text-anchor: middle; paint-order: stroke; stroke: var(--surface); stroke-width: 6px; stroke-linejoin: round; }
+  @media (max-width: 640px) { .dg svg :global(.lbl) { font-size: 26px; stroke-width: 7px; } }
   .dg svg :global(.lbl-water) { fill: var(--ax-water-line); }
   .dg svg :global(.lbl-hot) { fill: var(--accent); }
   .dg svg :global(.spot) { cursor: pointer; outline: none; }
@@ -242,31 +273,51 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .dg svg :global(.spot .dot) { fill: var(--accent-solid); stroke: var(--surface); stroke-width: 3; }
   .dg svg :global(.spot text) { font: 600 18px var(--font-mono); text-anchor: middle; fill: var(--on-accent); }
   .dg svg :global(.spot.sel .dot) { fill: var(--ink); }
+  .dg svg :global(.spot.hl .dot) { stroke: var(--ink); }
   .dg svg :global(.spot.sel text) { fill: var(--surface); }
 </style>
 
 <script>
   document.querySelectorAll<HTMLElement>('.dg').forEach((root) => {
-    const read = root.querySelector('.dg-read')!;
     const show = (sel: string | null) => {
-      read.querySelectorAll<HTMLElement>('.dg-spot').forEach((el) => (el.hidden = el.dataset.for !== sel));
+      root.querySelectorAll<HTMLElement>('.dg-item').forEach((b) => {
+        const on = b.dataset.spot === sel;
+        b.setAttribute('aria-expanded', String(on));
+        (b.nextElementSibling as HTMLElement).hidden = !on;
+      });
       root.querySelectorAll('.spot').forEach((el) => el.classList.toggle('sel', el.getAttribute('data-spot') === sel));
+    };
+    const hl = (sel: string | null) => {
+      root.querySelectorAll('.spot').forEach((el) => el.classList.toggle('hl', el.getAttribute('data-spot') === sel));
+      root.querySelectorAll<HTMLElement>('.dg-item').forEach((b) => b.classList.toggle('hl', b.dataset.spot === sel));
     };
     const go = (state: string) => {
       root.dataset.state = state;
       root.querySelectorAll('.dg-tab').forEach((t) => t.setAttribute('aria-selected', String((t as HTMLElement).dataset.go === state)));
-      root.querySelectorAll<SVGElement>('[data-on]').forEach((el) => el.classList.toggle('on', (el.getAttribute('data-on') ?? '').split(' ').includes(state)));
-      read.querySelectorAll<HTMLElement>('.dg-state').forEach((el) => (el.hidden = el.dataset.for !== state));
+      root.querySelectorAll<SVGElement>('svg [data-on]').forEach((el) => el.classList.toggle('on', (el.getAttribute('data-on') ?? '').split(' ').includes(state)));
+      root.querySelectorAll<HTMLElement>('.dg-state').forEach((el) => (el.hidden = el.dataset.for !== state));
       root.querySelectorAll('.dg-bar').forEach((el) => el.classList.toggle('on', (el as HTMLElement).dataset.for === state));
-      const hint = root.querySelector<HTMLElement>('.dg-hint');
-      if (hint) hint.hidden = !(hint.dataset.states ?? '').split(' ').includes(state);
       show(null);
     };
-    root.querySelectorAll<HTMLElement>('.dg-tab').forEach((t) => t.addEventListener('click', () => go(t.dataset.go!)));
+    const toggle = (id: string | null) => {
+      const cur = root.querySelector('.spot.sel')?.getAttribute('data-spot') ?? null;
+      show(cur === id ? null : id);
+    };
+    root.querySelectorAll<HTMLElement>('.dg-tab, .dg-next').forEach((t) => t.addEventListener('click', () => {
+      go(t.dataset.go!);
+      if (t.classList.contains('dg-next')) root.querySelector<HTMLElement>(`.dg-tab[data-go="${t.dataset.go}"]`)?.focus({ preventScroll: true });
+    }));
+    root.querySelectorAll<HTMLElement>('.dg-item').forEach((b) => {
+      b.addEventListener('click', () => toggle(b.dataset.spot!));
+      b.addEventListener('mouseenter', () => hl(b.dataset.spot!));
+      b.addEventListener('mouseleave', () => hl(null));
+    });
     root.querySelectorAll<SVGGElement>('.spot').forEach((s) => {
-      const pick = () => show(s.classList.contains('sel') ? null : s.getAttribute('data-spot'));
-      s.addEventListener('click', pick);
-      s.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+      const id = s.getAttribute('data-spot');
+      s.addEventListener('click', () => toggle(id));
+      s.addEventListener('mouseenter', () => hl(id));
+      s.addEventListener('mouseleave', () => hl(null));
+      s.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(id); } });
     });
     go(root.dataset.state!);
   });

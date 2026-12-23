@@ -28,7 +28,7 @@ diagram:
     kind: problem
     status: The cause
     figure: 3.5 cm
-    caption: average sinking a year (BRIN estimate), with parts of the city down up to 4 metres over four decades. Piped water reaches only a little over a quarter of households.
+    caption: average sinking a year (BRIN estimate), with parts of the city down by up to 4 metres in four decades.
     show:
     - sea
     - well
@@ -41,12 +41,15 @@ diagram:
     spots:
     - at: ground
       title: Groundwater pumping
-      text: Households, offices and industry pump groundwater; limits cover small areas and enforcement is lax.
+      text: Households, offices and industry pump groundwater, and limits are lax.
+    - at: homes
+      title: Few piped connections
+      text: Piped water reaches only a little over a quarter of households.
   - id: response
     label: Sea Wall
     kind: now
-    status: Planned, status unconfirmed
-    caption: A giant sea wall is planned along the north coast, with costs estimated as high as $60 billion. Critics say it does not stop the sinking.
+    status: Planned, first stage 21 km
+    caption: A giant sea wall is planned, starting with about 21 km of Jakarta’s north coast. Wider cost estimates run as high as $60 billion.
     show:
     - sea-high
     - sea-wall
@@ -56,6 +59,9 @@ diagram:
     - at: far
       text: Sea wall
     spots:
+    - at: far
+      title: Holds back the sea
+      text: The wall blocks the sea but does not stop the land sinking.
     - at: homes
       title: Piped water by 2030
       text: The city says piped water will reach everyone by 2030, cutting the need for groundwater.

@@ -37,12 +37,19 @@ diagram:
     - at: street
       text: Heat builds up
       tone: hot
+    spots:
+    - at: street
+      title: Hard streets
+      text: Roads and pavements soak up the sun.
+    - at: sky
+      title: A valley traps air
+      text: The valley shape holds heat and pollution over the centre.
   - id: after
     label: Green Corridor
     kind: now
-    status: Three years in
+    status: City reporting
     figure: ~2 °C
-    caption: lower temperatures reported by the city three years after the programme began. This comes from city reporting, not a peer-reviewed study.
+    caption: lower temperatures reported by local government three years in. This is city reporting, not a peer-reviewed study.
     show:
     - sun
     - cool-air
@@ -54,9 +61,15 @@ diagram:
     - at: open
       text: Native planting
     spots:
-    - at: verge
+    - at: street
       title: 30+ corridors
-      text: About 65 hectares along roads and waterways, starting with about 12,500 trees and palms.
+      text: About 65 hectares along roads and waterways.
+    - at: verge
+      title: 12,500 trees and palms
+      text: The first planting, in layers of native species for shade and habitat.
+    - at: far
+      title: More is projected
+      text: C40 projects a further 4 to 5 °C as trees mature, but that is a projection.
 ---
 
 ## Background

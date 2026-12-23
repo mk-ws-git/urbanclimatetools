@@ -21,32 +21,38 @@ imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Accra_11_%28117437945%2
 published: "2026-10-29"
 diagram:
   title: Unblocking the Odaw channel
-  intro: Much of Accra drains through the Odaw river to the sea. Silt, waste and building on the floodplain have choked it.
+  intro: Much of Accra drains through the Odaw river to the sea at Korle Lagoon. Silt, waste and building on the floodplain have choked it.
   states:
   - id: before
     label: Choked Channel
     kind: problem
     status: Floods most rainy seasons
-    caption: The Odaw channel is heavily silted and full of solid waste, so heavy rain backs up into the streets. In June 2015 flooding and a fuel-station fire killed more than 150 people.
+    caption: The Odaw channel is heavily silted and full of solid waste, so heavy rain backs up into the streets. The June 2015 flood and fuel-station fire killed more than 150 people.
     show:
     - rain
     - river-silted
+    - informal-homes
     - flood-street
     - pipe
     labels:
     - at: street
       text: Flooded street
       tone: water
+    - at: water
+      text: Silted channel
     spots:
     - at: water
       title: Silt and waste
-      text: Debris and encroachment on the floodplain are what defeat the drains.
+      text: Uncollected waste and silt block the channel, so it cannot carry the rain away.
+    - at: open
+      title: Homes on the floodplain
+      text: Informal settlement has spread onto the floodplain, in the path of the water.
   - id: after
     label: Dredged Channel
     kind: now
-    status: In progress, to end of 2027
+    status: In progress, extended to end of 2027
     figure: ~40%
-    caption: of the Odaw channel dredged so far under the World Bank-financed GARID programme, alongside new drains and waste equipment for 17 local assemblies.
+    caption: of the Odaw channel reported dredged under the World Bank-financed GARID programme, which also builds drains and supplies waste equipment.
     show:
     - rain
     - river-wide
@@ -57,12 +63,18 @@ diagram:
       text: Wider, cleared channel
       tone: water
     spots:
+    - at: water
+      title: Dredging and widening
+      text: Dredging resumed in late 2025 after a pause to clear spoil from the banks.
+    - at: street
+      title: New drains
+      text: Primary and secondary drains are being built along flood-prone corridors, some already finished.
+    - at: far
+      title: Waste trucks for 17 areas
+      text: Compactor trucks and equipment went to 17 local assemblies, because waste is what blocks the drains.
     - at: sky
-      title: Early warning
-      text: A citywide flood early-warning system is a 2027 target.
-    - at: open
-      title: Not yet measured
-      text: Independent evaluation of flood-damage reduction is not yet available.
+      title: Early warning still to come
+      text: A citywide flood early-warning system is a 2027 target, and flood-damage cuts are not yet measured.
 ---
 
 ## Background

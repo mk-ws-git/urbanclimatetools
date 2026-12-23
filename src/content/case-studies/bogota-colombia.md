@@ -38,7 +38,10 @@ diagram:
     spots:
     - at: street
       title: Motorways next to homes
-      text: Recent projects plant trees as a buffer between motorways and homes.
+      text: Busy roads run close to homes, with little green between them.
+    - at: far
+      title: Citywide
+      text: Across Bogotá there is about half a tree for every three people.
   - id: after
     label: Planting Plan
     kind: now
@@ -49,13 +52,20 @@ diagram:
     - cars
     - street-trees
     - forest
+    - saplings
     labels:
     - at: open
       text: Native urban forest
     spots:
+    - at: street
+      title: A green buffer
+      text: Projects in Bosa plant trees between motorways and homes.
+    - at: open
+      title: 21 urban forests
+      text: Native species on about 452 hectares of potential sites.
     - at: verge
       title: Who gets the trees
-      text: Tracking survival and cooling by locality shows whether planting reduces inequality; those results were not found.
+      text: Tracking survival and cooling by locality shows whether planting reduces inequality.
 ---
 
 ## Background

@@ -41,12 +41,15 @@ diagram:
     - at: far
       title: 130+ municipalities
       text: Over 130 municipalities share one planting target instead of each acting alone.
+    - at: open
+      title: Where trees go
+      text: Parks, disused land, road edges and school grounds.
   - id: after
     label: 2030 Target
     kind: goal
-    status: Goal, modelled effects
+    status: Goal, effects modelled
     figure: 3 million
-    caption: new trees by 2030, needing more than 400,000 a year. Project literature projects 2 to 3 °C summer cooling, but no measured results are published.
+    caption: new trees by 2030, needing more than 400,000 a year. Project literature projects 2 to 3 °C summer cooling, not yet measured.
     show:
     - sun
     - cool-air
@@ -56,6 +59,9 @@ diagram:
     - at: verge
       title: The delivery gap
       text: Over two million trees are still to be planted, depending on land, funding and survival.
+    - at: sky
+      title: Cooling is a design goal
+      text: No measured cooling or air-quality results have been published.
 ---
 
 ## Background

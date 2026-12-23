@@ -42,11 +42,14 @@ diagram:
     - at: street
       title: Outside the flood map
       text: Nearly 65% of the flooded area lay outside FEMA’s 100-year flood zone.
+    - at: homes
+      title: Power out
+      text: Nearly 2 million people lost power.
   - id: after
     label: Flood Wall & Park
     kind: now
     status: ESCR, broke ground 2020
-    caption: The East Side Coastal Resiliency project combines flood walls with a rebuilt, raised East River Park, protecting more than 110,000 people.
+    caption: The East Side Coastal Resiliency project combines flood walls with a rebuilt, raised East River Park, covering more than 110,000 New Yorkers.
     show:
     - sea
     - flood-wall-park
@@ -55,8 +58,14 @@ diagram:
       text: Raised park
     spots:
     - at: open
-      title: Cost and design changes
-      text: A 2018 redesign raised the whole park; later figures cite $1.45 billion.
+      title: Raised park
+      text: A 2018 redesign raised the whole park; a later figure of $1.45 billion has been cited.
+    - at: far
+      title: Part of the Big U
+      text: Rebuild by Design awarded $335 million in 2014 for the first phase.
+    - at: homes
+      title: 28,000 public housing residents
+      text: They are among the people the project covers.
 ---
 
 ## Background
