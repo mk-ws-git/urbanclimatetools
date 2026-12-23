@@ -6,6 +6,7 @@ tags: [heat, health, forecast, early-warning, gis, united-states]
 license: Free-to-use
 homepage: "https://www.wpc.ncep.noaa.gov/heatrisk/"
 difficulty: beginner
+startWith: place
 lastUpdated: "2026"
 featured: false
 published: "2027-01-26"
