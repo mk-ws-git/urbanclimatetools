@@ -11,8 +11,8 @@ toolsUsed: ["eea-urban-heat-island", "i-tree", "climate-adapt"]
 population: "2.1 million"
 year: 2018
 impact: "10 pilot schoolyards greened under the EU-funded OASIS project (2018–2021); ~75 transformed by 2022, on the way to converting the city's roughly 700 schoolyards into cool islands by 2050"
-statValue: "~700"
-statLabel: "schoolyards to become cool islands by 2050"
+statValue: "~75"
+statLabel: "schoolyards greened by 2022 (goal: all ~700 by 2050)"
 featured: false
 image: "/images/cities/paris.jpg"
 imageAlt: "View of Paris from the Montparnasse Tower."

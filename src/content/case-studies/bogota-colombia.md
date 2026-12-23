@@ -74,7 +74,7 @@ A Bogotá Chamber of Commerce analysis found that trees are distributed very une
 
 ## Lessons
 
-Planting targets are only a starting point. Tracking who gets the trees, and measuring survival and cooling results, is what shows whether a greening programme actually reduces inequality. Published locality-level temperature results were not found.
+Planting targets are only a starting point. Tracking who gets the trees, and measuring survival and cooling results, is what shows whether a greening programme actually reduces inequality.
 
 ## Sources
 

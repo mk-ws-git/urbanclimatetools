@@ -73,7 +73,7 @@ Much of Rotterdam lies below sea level, so managing water is a core design task.
 
 ## Lessons
 
-Combining storage with public space lets a city justify the investment through everyday use. Figures such as capacity vary between sources, so check the designers' and the city's own documentation when citing them.
+Combining storage with public space lets a city justify the investment through everyday use.
 
 ## Sources
 

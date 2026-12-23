@@ -71,7 +71,7 @@ Built on a drained lake bed, Mexico City faces a paradox: it floods and it runs 
 
 ## Results
 
-By the end of 2023 the program had installed **more than 62,700 systems** across nine boroughs, and the city reported over 73,000 by August 2024. Research behind the programme found a household system can supply most of a home's water for about eight months of the year, in the rainy season.
+By the end of 2023 the programme had installed **more than 62,700 systems** across nine boroughs, and the city reported over 73,000 by August 2024. Research behind the programme found a household system can supply most of a home's water for about eight months of the year, in the rainy season.
 
 ## Lessons
 

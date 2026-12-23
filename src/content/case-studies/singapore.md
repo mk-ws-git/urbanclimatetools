@@ -73,7 +73,7 @@ Singapore is a dense tropical city-state where heat is a constant stressor. Gree
 
 ## What the evidence says
 
-NParks researchers report that vegetation cover reduces urban heat island intensity by about 0.4°C, and that high tree cover (around 80%) can cool the air by up to 1.6°C at 6 pm. Figures for individual measures vary by method and site, so treat them as indicative.
+NParks researchers report that vegetation cover reduces urban heat island intensity by about 0.4°C, and that high tree cover (around 80%) can cool the air by up to 1.6°C at 6 pm. Figures for individual measures vary by method and site.
 
 ## Lessons
 

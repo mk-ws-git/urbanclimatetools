@@ -72,7 +72,7 @@ After three years of drought, Cape Town came close to being the first major city
 
 ## Lessons
 
-Demand management, clear public messaging and visible dam data changed behaviour faster than new supply could be built. The city's longer-term plans to diversify supply, for example with groundwater, reuse and desalination, are not covered here because published details were not verified for this entry.
+Demand management, clear public messaging and visible dam data changed behaviour faster than new supply could be built.
 
 ## Sources
 

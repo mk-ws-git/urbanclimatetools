@@ -69,7 +69,7 @@ Amsterdam's adaptation strategy aims to reduce the impacts of flooding, drought 
 ## Approach
 
 - **RESILIO:** a collaboration of the municipality, the water authority Waternet and housing corporations that installed about 10,000 m² of smart blue-green roofs on housing association and private homes (2018 to 2022)
-- **Subsidies:** summaries report support of up to 50% of cost, with a per-m² cap and a minimum area of 30 m²; this comes from a secondary source, so check current municipal rules
+- **Subsidies:** support of up to 50% of the cost has been reported, with a per-m² cap and a minimum roof area of 30 m²; the municipality publishes the current terms
 
 ## What limits uptake
 

@@ -76,7 +76,7 @@ The flagship is **Nyandungu Eco-Park**: over about three years a degraded valley
 
 ## Lessons
 
-Kigali reframes wetlands as flood infrastructure — cheaper and more multifunctional than hard drainage. The hard part is social, not technical: restoration displaces farming and informal livelihoods (the 2050 plan could affect more than 14,000 farming households), so a credible livelihood-transition plan is as important as the engineering. Outcomes at the newer sites like Gikondo are still being realised and should be tracked against completion, not announcement.
+Kigali reframes wetlands as flood infrastructure — cheaper and more multifunctional than hard drainage. The hard part is social, not technical: restoration displaces farming and informal livelihoods (the 2050 plan could affect more than 14,000 farming households), so a credible livelihood-transition plan is as important as the engineering. Results at newer sites such as Gikondo will only be known once the work there is finished.
 
 ## Sources
 

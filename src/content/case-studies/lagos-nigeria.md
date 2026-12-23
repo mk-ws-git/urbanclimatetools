@@ -61,9 +61,9 @@ Lagos sits on a low-lying coastal plain and barrier islands, and its Atlantic sh
 - **Mangroves:** the state's environment commissioner has called mangrove afforestation a priority for slowing wave action and erosion, with restoration ongoing
 - **Reclamation:** the Eko Atlantic development reclaims land from the sea behind a protective seawall, which supporters see as shoreline protection and critics link to wider environmental concerns
 
-## Open questions
+## What is not yet known
 
-Published, independently verified figures on mangrove area restored, flood early-warning coverage or lives protected were not found. Anyone using this case should check current state reporting.
+Independently verified figures on mangrove area restored, flood early-warning coverage or lives protected are not yet publicly available.
 
 ## Lessons
 

@@ -11,8 +11,8 @@ toolsUsed: ["floodmap-net", "thinkhazard", "copernicus-c3s", "glofas"]
 population: "About 10 million"
 year: 2024
 impact: "Jakarta is sinking by about 3.5 cm a year on average (BRIN), and has sunk by as much as 4 metres in places over four decades, leaving roughly 40% of the city below sea level; groundwater pumping is the main driver."
-statValue: "3.5 cm"
-statLabel: "average sinking per year (BRIN estimate)"
+statValue: "2030"
+statLabel: "target for piped water across the whole city, to cut groundwater pumping"
 featured: false
 image: "/images/cities/jakarta.jpg"
 imageAlt: "People wade through flooded streets in Jakarta, with a monument and office buildings behind"
@@ -63,7 +63,7 @@ diagram:
 
 ## Background
 
-Jakarta sits on a low, river-crossed coastal plain. Indonesia's national research agency BRIN estimates the land is sinking by about 3.5 centimetres a year on average, and parts of the city have dropped by up to 4 metres over the past four decades. Other estimates give wider ranges by neighbourhood, so treat any single figure as indicative.
+Jakarta sits on a low, river-crossed coastal plain. Indonesia's national research agency BRIN estimates the land is sinking by about 3.5 centimetres a year on average, and parts of the city have dropped by up to 4 metres over the past four decades. Other estimates vary widely by neighbourhood.
 
 ## The cause
 
@@ -75,7 +75,6 @@ Experts identify massive groundwater extraction by households, offices and indus
 - **Scaled up:** the president has since pushed a much larger plan for a sea wall along Java's northern coast, with an initial stage on about 21 km of Jakarta's north coast; wider cost estimates run as high as $60 billion
 - **Water supply:** the city has said that by 2030 piped water will reach the whole city, which would reduce the need for groundwater
 
-Current construction status was not confirmed in the sources used for this entry.
 
 ## Lessons
 
