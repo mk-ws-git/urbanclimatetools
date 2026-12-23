@@ -19,6 +19,55 @@ imageAlt: "Melbourne city skyline"
 imageCredit: "Photo: Celco85, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Skylinemelbourne2026.jpg"
 published: "2026-07-22"
+diagram:
+  title: Growing the canopy
+  intro: Melbourne’s Urban Forest Strategy (2012) set a numeric target for tree cover over its streets and parks.
+  states:
+  - id: before
+    label: 22% Canopy
+    kind: past
+    status: Baseline
+    caption: About 22% of the City of Melbourne’s public realm was covered by tree canopy. A 2018 council presentation put it at 27%.
+    show:
+    - sun
+    - heat-haze
+    - street-trees
+    labels:
+    - at: open
+      text: Hot, unshaded areas
+      tone: hot
+    spots:
+    - at: open
+      title: Gaps in the shade
+      text: Streets and parks with few trees get the hottest.
+    - at: far
+      title: Mapping the gaps
+      text: Canopy maps find the hottest, least-shaded areas to plant first.
+  - id: after
+    label: 40% Canopy
+    kind: goal
+    status: Target for 2040
+    figure: 40%
+    caption: public-realm canopy target, needing at least 3,000 new trees a year. Many precincts had not got far beyond 30%.
+    show:
+    - sun
+    - cool-air
+    - street-trees
+    - forest
+    - data
+    labels:
+    - at: open
+      text: Fuller canopy
+    spots:
+    - at: street
+      title: 3,000 trees a year
+      text: Modelling suggests at least this many are needed to reach the target.
+    - at: verge
+      title: Trees with email
+      text: Trees got email addresses so residents could report problems, and people wrote to them.
+    - at: far
+      title: Competing for space
+      text: Development pressure and limited space slow canopy growth.
 ---
 
 ## Background
@@ -33,7 +82,7 @@ Melbourne's Urban Forest Strategy, launched in 2012, aims to cool the city and s
 
 ## Progress and obstacles
 
-A 2018 council presentation put current cover at 27% against 41% potential cover. Later reporting found canopy cover in many precincts had not progressed far beyond 30%, and analysts have pointed to development pressure and limited space as obstacles. No official recent progress figure was found for this entry.
+A 2018 council presentation put current cover at 27% against 41% potential cover. Later reporting found canopy cover in many precincts had not progressed far beyond 30%, and analysts have pointed to development pressure and limited space as obstacles.
 
 ## Lessons
 

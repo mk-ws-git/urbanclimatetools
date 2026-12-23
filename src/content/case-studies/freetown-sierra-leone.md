@@ -10,14 +10,62 @@ themes: [green, heat, flood]
 toolsUsed: ["i-tree", "global-forest-watch"]
 population: "1.2 million"
 year: 2020
-impact: "On track to plant one million trees by 2024 with an 80%+ survival rate, financed through a tokenised 'pay-to-grow' tracking platform; a 2023 Earthshot Prize finalist."
-statValue: "1M"
-statLabel: "trees being planted by 2024"
+impact: "The campaign to plant one million trees by 2024 reported a survival rate above 80%, financed through a tokenised 'pay-to-grow' tracking platform; a 2023 Earthshot Prize finalist."
+statValue: "80%+"
+statLabel: "survival rate for trees in the million-tree campaign"
 image: "/images/cities/freetown.jpg"
 imageAlt: "Aerial view of Freetown, Sierra Leone, between green hills and the estuary"
 imageCredit: "Photo: David Hond, CC BY 2.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Freetown-aerialview.jpg"
 published: "2026-07-22"
+diagram:
+  title: Paying for trees that survive
+  intro: Freetown lost an estimated 70% of its tree cover, worsening heat, landslides and floods.
+  states:
+  - id: before
+    label: Trees Lost
+    kind: past
+    status: '2017'
+    caption: Floods and landslides killed around 1,000 people. Lost tree cover left the hillsides bare.
+    show:
+    - rain
+    - stumps
+    - landslide
+    - flood-street
+    labels:
+    - at: open
+      text: Bare slopes
+    spots:
+    - at: open
+      title: Bare hillsides
+      text: Without roots to hold the soil, slopes give way in heavy rain.
+    - at: street
+      title: Flooding
+      text: Water and mud run down into the streets.
+  - id: after
+    label: Treetown
+    kind: now
+    status: '#FreetownTheTreetown, since 2020'
+    figure: 80%+
+    caption: survival reported for the trees planted, in a campaign that set out to plant one million trees by 2024.
+    show:
+    - rain
+    - saplings
+    - tree-tags
+    - data
+    labels:
+    - at: open
+      text: Geotagged trees
+    spots:
+    - at: open
+      title: Pay to grow
+      text: Community tree guardians are paid as trees survive and grow, not just when planted.
+    - at: far
+      title: Digital tracking
+      text: Each tree is geotagged, and impact tokens channel results-based finance to growers.
+    - at: sky
+      title: Earthshot finalist
+      text: The campaign was a 2023 Earthshot Prize finalist.
 ---
 
 ## Background
@@ -32,8 +80,14 @@ Rapid growth stripped Freetown of an estimated 70% of its tree cover, worsening 
 
 ## Results
 
-The city is on course to hit **one million trees by 2024** with a survival rate above **80%**, and the initiative was a **2023 Earthshot Prize finalist**. The tokenised-finance approach is designed to be replicable in other cities.
+The campaign set out to plant **one million trees by 2024** and reported a survival rate above **80%**; it was a **2023 Earthshot Prize finalist**. The tokenised-finance approach is designed to be replicable in other cities.
 
 ## Lessons
 
 Tying payment to tree *survival* — verified digitally — aligns incentives and unlocks climate finance, turning reforestation into a measurable, self-sustaining programme.
+
+## Sources
+
+- [The Earthshot Prize: Freetown the Treetown, 2023 finalist](https://earthshotprize.org/winners-finalists/freetown-the-treetown/)
+- [World Bank blog: #FreetownTheTreetown campaign using digital tools to encourage tree cultivation](https://blogs.worldbank.org/en/sustainablecities/freetownthetreetown-campaign-using-digital-tools-encourage-tree-cultivation)
+- [Bloomberg Cities: Freetown, 2021 Global Mayors Challenge winner](https://bloombergcities.jhu.edu/mayors-challenge/2022/freetown-sierra-leone)

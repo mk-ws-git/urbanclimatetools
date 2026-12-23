@@ -19,6 +19,55 @@ imageAlt: "Marina Bay and the Singapore skyline at dusk"
 imageCredit: "Photo: Benh LIEU SONG (Flickr), CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Singapore_Marina_Bay_Dusk_2018-02-27.jpg"
 published: "2026-07-22"
+diagram:
+  title: Greenery up the buildings
+  intro: In dense, tropical Singapore, rooftops and walls are space for plants.
+  states:
+  - id: before
+    label: Bare Buildings
+    kind: problem
+    status: Constant heat
+    caption: Heat is a constant stressor in the dense city-state.
+    show:
+    - sun
+    - heat-haze
+    - hot-roof
+    labels:
+    - at: street
+      text: Urban heat
+      tone: hot
+    spots:
+    - at: roof
+      title: Hard roofs
+      text: Bare roofs and walls soak up the tropical sun.
+    - at: open
+      title: Little room to plant
+      text: In a dense city, land for new parks is scarce.
+  - id: after
+    label: Skyrise Greenery
+    kind: goal
+    status: Target for 2030
+    figure: 200 ha
+    caption: of skyrise greenery targeted by NParks, with a scheme co-funding up to 50% of rooftop and vertical greenery on existing buildings.
+    show:
+    - sun
+    - cool-air
+    - green-roof
+    - green-facade
+    - park
+    labels:
+    - at: roof
+      text: Rooftop greenery
+    spots:
+    - at: homes
+      title: Vertical greenery
+      text: 'Walls count too: the 2009 scheme covers vertical greenery.'
+    - at: open
+      title: Up to 1.6 °C cooler
+      text: NParks found high tree cover (around 80%) can cool the air by up to 1.6 °C at 6 pm.
+    - at: far
+      title: Cool paint pilots
+      text: Early trials suggest cool coatings can lower nearby temperatures by up to 2 °C.
 ---
 
 ## Background
@@ -34,7 +83,7 @@ Singapore is a dense tropical city-state where heat is a constant stressor. Gree
 
 ## What the evidence says
 
-NParks researchers report that vegetation cover reduces urban heat island intensity by about 0.4°C, and that high tree cover (around 80%) can cool the air by up to 1.6°C at 6 pm. Figures for individual measures vary by method and site, so treat them as indicative.
+NParks researchers report that vegetation cover reduces urban heat island intensity by about 0.4°C, and that high tree cover (around 80%) can cool the air by up to 1.6°C at 6 pm. Figures for individual measures vary by method and site.
 
 ## Lessons
 

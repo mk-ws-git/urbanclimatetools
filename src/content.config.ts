@@ -1,5 +1,30 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { FEATURES, ANCHORS } from './lib/diagram-kit.mjs';
+
+// Case study diagrams: see docs/DIAGRAMS.md. Every feature and anchor must come
+// from the shared kit, so the build rejects anything drawn outside the set.
+const featureEnum = z.enum(Object.keys(FEATURES) as [string, ...string[]]);
+const anchorEnum = z.enum(Object.keys(ANCHORS) as [string, ...string[]]);
+const diagramSchema = z.object({
+  title: z.string(),
+  intro: z.string().optional(),
+  states: z.array(z.object({
+    id: z.string(),
+    label: z.string().max(22),
+    status: z.string().optional(),
+    kind: z.enum(['problem', 'past', 'rejected', 'chosen', 'now', 'goal']).optional(),
+    figure: z.string().optional(),
+    caption: z.string(),
+    show: z.array(featureEnum).min(1),
+    labels: z.array(z.object({ at: anchorEnum, text: z.string().max(24), tone: z.enum(['water', 'hot']).optional() })).max(4).default([]),
+    spots: z.array(z.object({ at: anchorEnum, title: z.string().max(40), text: z.string().max(160) })).min(2).max(4),
+  })).min(2).max(3),
+  compare: z.object({
+    bars: z.array(z.object({ state: z.string(), label: z.string(), value: z.number(), display: z.string().optional(), note: z.string().optional() })),
+    source: z.string().optional(),
+  }).optional(),
+});
 
 const categoryEnum = z.enum(['heat', 'flood', 'coastal', 'green', 'data', 'planning']);
 const licenseEnum  = z.enum(['MIT', 'Apache-2.0', 'GPL-3.0', 'BSD-2-Clause', 'CC-BY-4.0', 'Free-to-use', 'Open-Source']);
@@ -51,6 +76,7 @@ const caseStudies = defineCollection({
     imageAlt:   z.string().optional(),
     imageCredit: z.string().optional(),
     imageCreditUrl: z.string().url().optional(),
+    diagram:    diagramSchema.optional(),
   }),
 });
 

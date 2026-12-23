@@ -1,0 +1,61 @@
+---
+// A row of buttons, one per part of the city, each with its map icon.
+// Picking one announces a `partchange` event ({ detail: partId | 'all' }), the
+// same event the city drawing filter sends.
+import { PARTS } from '../lib/parts.mjs';
+import { PART_ICONS } from '../lib/part-icons.mjs';
+
+interface Props { counts?: Record<string, number>; total?: number; }
+const { counts = {}, total } = Astro.props;
+---
+
+<div class="part-chips" role="group" aria-label="Part of the city" data-part-chips>
+  <button type="button" class="pchip" aria-pressed="true" data-part="all">
+    All {total !== undefined && <span class="pchip-count">{total}</span>}
+  </button>
+  {PARTS.map((p) => (
+    <button type="button" class="pchip" aria-pressed="false" data-part={p.id}>
+      <span class="pin" set:html={PART_ICONS[p.id]} /> {p.short}
+      {counts[p.id] !== undefined && <span class="pchip-count">{counts[p.id]}</span>}
+    </button>
+  ))}
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-part-chips]').forEach((root) => {
+    root.querySelectorAll<HTMLButtonElement>('[data-part]').forEach((b) => b.addEventListener('click', () => {
+      root.querySelectorAll('[data-part]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      root.dispatchEvent(new CustomEvent('partchange', { detail: b.dataset.part, bubbles: true }));
+    }));
+  });
+</script>
+
+<style>
+  .part-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .pchip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 0.875rem 0 0.5rem;
+    border: 1px solid var(--ink-3);
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .pchip[data-part='all'] { padding-left: 0.875rem; }
+  .pchip :global(.pin) { width: 26px; height: 26px; border-width: 1.5px; box-shadow: none; }
+  .pchip:hover { border-color: var(--pin); }
+  .pchip-count { font-size: 0.8125rem; color: var(--ink-3); }
+  .pchip[aria-pressed='true'] { border-color: var(--pin); background: var(--pin); color: #fff; }
+  .pchip[aria-pressed='true'] .pchip-count { color: rgb(255 255 255 / 0.8); }
+  .pchip[aria-pressed='true'] :global(.pin) { border-color: #fff; }
+</style>

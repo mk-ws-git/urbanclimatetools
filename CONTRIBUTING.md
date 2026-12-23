@@ -68,6 +68,7 @@ imageCredit: "Photographer / source (if applicable)"
 ### Notes
 - **`toolsUsed`** entries must be existing tool slugs, or the build will flag a broken reference.
 - **Images** go in `public/images/cities/<name>.jpg` and are referenced from frontmatter (`image:`). If you omit `image`, the page renders a branded gradient hero — fine for a first draft. Record attribution in [`docs/IMAGE-CREDITS.md`](docs/IMAGE-CREDITS.md).
+- **Diagram**: add a `diagram:` block so the page gets its tappable "How it works" drawing. Follow [`docs/DIAGRAMS.md`](docs/DIAGRAMS.md): pick features from the shared kit, use only figures already on the page, and mark targets or models as `goal`. The build warns if a case study has none.
 - **Verify facts and URLs** against primary sources (city reports, peer-reviewed literature) before submitting.
 
 ## Submitting changes

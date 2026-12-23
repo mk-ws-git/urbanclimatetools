@@ -19,6 +19,54 @@ imageAlt: "Camps Bay beach and mountains, Cape Town"
 imageCredit: "Photo: Der Berzerker from Washington, DC, USA, CC BY-SA 2.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Camps_bay_%2853460319478%29_%28cropped%29.jpg"
 published: "2026-07-22"
+diagram:
+  title: Avoiding Day Zero
+  intro: After three years of drought, Cape Town came close to turning off most of its taps.
+  states:
+  - id: before
+    label: Day Zero Looms
+    kind: past
+    status: January 2018
+    caption: Dam levels fell below 30%, and the projected Day Zero moved forward from 21 April to 12 April.
+    show:
+    - sun
+    - reservoir-low
+    - tap
+    labels:
+    - at: water
+      text: Dams below 30%
+      tone: water
+    spots:
+    - at: water
+      title: Falling dams
+      text: Day Zero was the date dams would be too low to supply most taps.
+    - at: homes
+      title: Normal use
+      text: Homes were still using far more water than the dams could support.
+  - id: after
+    label: Water Cut in Half
+    kind: now
+    status: By March 2018
+    figure: 50%+
+    caption: cut in citywide daily use, to roughly 500 million litres a day, through restrictions, pricing and a large public campaign.
+    show:
+    - rain
+    - reservoir
+    - tap-limited
+    - data
+    labels:
+    - at: homes
+      text: 50 L a person
+    spots:
+    - at: homes
+      title: 50 litres a day
+      text: Use was limited to 87 litres a person, then 50 litres from 1 February 2018.
+    - at: far
+      title: Dam levels in public
+      text: Clear messages and visible dam data changed behaviour faster than new supply could be built.
+    - at: water
+      title: Rain refilled the dams
+      text: Strong rains from June 2018 helped the dams recover, and Day Zero was called off.
 ---
 
 ## Background
@@ -34,7 +82,7 @@ After three years of drought, Cape Town came close to being the first major city
 
 ## Lessons
 
-Demand management, clear public messaging and visible dam data changed behaviour faster than new supply could be built. The city's longer-term plans to diversify supply, for example with groundwater, reuse and desalination, are not covered here because published details were not verified for this entry.
+Demand management, clear public messaging and visible dam data changed behaviour faster than new supply could be built.
 
 ## Sources
 

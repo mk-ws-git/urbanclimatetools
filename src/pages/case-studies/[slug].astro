@@ -1,7 +1,11 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CityFilter from '../../components/CityFilter.astro';
+import CaseDiagram from '../../components/CaseDiagram.astro';
 import { categoryLabel } from '../../lib/labels.mjs';
+import { studyPart } from '../../lib/parts.mjs';
+import { PART_ICONS } from '../../lib/part-icons.mjs';
 
 export async function getStaticPaths() {
   const studies = await getCollection('case-studies');
@@ -9,6 +13,9 @@ export async function getStaticPaths() {
 }
 
 const { study } = Astro.props;
+if (!study.data.diagram) {
+  console.warn(`Case study "${study.id}" has no diagram; add one following docs/DIAGRAMS.md`);
+}
 const { Content } = await render(study);
 const {
   city, country, continent, title, tagline, themes, toolsUsed,
@@ -18,6 +25,7 @@ const {
 // Hero photo comes from frontmatter (single source of truth).
 const photo = image;
 const hasStat = Boolean(statValue && statLabel);
+const part = studyPart(study);
 
 const allStudies = await getCollection('case-studies');
 const related = allStudies
@@ -36,11 +44,22 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
   <div class="page">
 
     <nav class="crumbs" aria-label="Breadcrumb" data-pagefind-ignore>
-      <a href="/">Home</a><span>/</span><a href="/case-studies">Case studies</a><span>/</span><span>{city}</span>
+      <a href="/">Home</a><span>/</span><a href="/case-studies">Case Studies</a><span>/</span><span>{city}</span>
     </nav>
 
+    {photo && (
+      <figure class="hero-photo">
+        <img src={photo} alt={imageAlt ?? `${city} cityscape`} loading="eager" />
+        {imageCredit && (
+          <figcaption class="meta">
+            {imageCreditUrl ? <a href={imageCreditUrl} target="_blank" rel="noreferrer">{imageCredit}</a> : imageCredit}
+          </figcaption>
+        )}
+      </figure>
+    )}
+
     <header class="page-head head">
-      <p class="section-label">{city}, {country} · {themes.map((t) => categoryLabel(t)).join(' · ')}</p>
+      <p class="section-label">{city}, {country}</p>
       <h1 class="wide">{title}</h1>
       <p class="lede">{tagline}</p>
     </header>
@@ -57,24 +76,17 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
           <p class="lead-label">{impact}</p>
         )}
       </div>
-      {photo && (
-        <figure class="lead-photo">
-          <img src={photo} alt={imageAlt ?? `${city} cityscape`} loading="eager" />
-          {imageCredit && (
-            <figcaption class="meta">
-              {imageCreditUrl ? <a href={imageCreditUrl} target="_blank" rel="noreferrer">{imageCredit}</a> : imageCredit}
-            </figcaption>
-          )}
-        </figure>
-      )}
     </section>
 
     <dl class="sheet">
       <div><dt class="meta">Population</dt><dd>{population}</dd></div>
       <div><dt class="meta">Since</dt><dd>{String(year)}</dd></div>
       <div><dt class="meta">Region</dt><dd>{continent}</dd></div>
+      <div><dt class="meta">Challenges</dt><dd>{themes.map((t) => categoryLabel(t)).join(', ')}</dd></div>
       <div><dt class="meta">Relevant tools</dt><dd>{toolsUsed.length}</dd></div>
     </dl>
+
+    {study.data.diagram && <CaseDiagram diagram={study.data.diagram} />}
 
     <div class="body">
       <article>
@@ -118,6 +130,15 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
           <h2>Related case studies</h2>
           <a href="/case-studies" class="text-link">See all</a>
         </div>
+        <div class="more-grid">
+        <div class="more-part">
+          <CityFilter
+            mode="locator"
+            active={part.id}
+            moreHref={`/case-studies?part=${part.id}`}
+            moreLabel={`More Case Studies: ${part.short}`}
+          />
+        </div>
         <div class="entry-grid">
           {related.map((s) => (
             <a href={`/case-studies/${s.id}`} class="entry">
@@ -128,6 +149,7 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
             </a>
           ))}
         </div>
+        </div>
       </section>
     )}
 
@@ -137,26 +159,37 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
 <style>
   .head { padding-top: 2rem; }
 
-  .lead {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    gap: 2rem 4rem;
-    padding-bottom: 3rem;
-  }
-  .lead-stat { flex: 1 1 20rem; min-width: 0; }
-  .big { margin-top: 0.75rem; font-size: clamp(4rem, 11vw, 8.5rem); overflow-wrap: anywhere; }
-  .lead-label { margin-top: 0.75rem; max-width: 26rem; font-size: 1.25rem; color: var(--ink-2); }
-  .lead-photo { flex: 1 1 24rem; min-width: 0; max-width: 34rem; margin: 0; }
-  .lead-photo img {
+  .hero-photo { margin: 1.5rem 0 0; }
+  .hero-photo img {
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
+    max-height: 24rem;
     object-fit: cover;
     border-radius: 4px;
-    filter: grayscale(1) contrast(1.05);
   }
-  .lead-photo figcaption { margin-top: 0.5rem; }
-  .lead-photo a { text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 640px) {
+    .hero-photo { margin-inline: -1rem; }
+    .hero-photo img { aspect-ratio: 4 / 3; border-radius: 0; }
+    .hero-photo figcaption { padding-inline: 1rem; }
+  }
+  .hero-photo figcaption { margin-top: 0.5rem; }
+  .hero-photo a { text-decoration: underline; text-underline-offset: 3px; }
+
+  .lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem 4rem;
+    align-items: center;
+    padding-bottom: 3rem;
+  }
+  .more-grid { display: grid; gap: 2.5rem; }
+  .more-part { max-width: 26rem; }
+  @media (min-width: 900px) {
+    .more-grid { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 4rem; align-items: start; }
+    .more-grid .entry-grid { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+  }
+  .big { margin-top: 0.75rem; font-size: clamp(4rem, 11vw, 8.5rem); overflow-wrap: anywhere; }
+  .lead-label { margin-top: 0.75rem; max-width: 26rem; font-size: 1.25rem; color: var(--ink-2); }
 
   .body {
     display: flex;
@@ -198,7 +231,7 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
 <!-- Mini map -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script define:vars={{ lat: study.data.lat, lng: study.data.lng, city }}>
+<script define:vars={{ lat: study.data.lat, lng: study.data.lng, city, pinIcon: PART_ICONS[part.id] }}>
   window.addEventListener('load', () => {
     const L = window.L;
     if (!L) return;
@@ -211,12 +244,17 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
     const map = L.map('mini-map', { zoomControl: false, dragging: false, scrollWheelZoom: false })
       .setView([lat, lng], 9);
     let layer = tiles(document.documentElement.classList.contains('dark')).addTo(map);
+    // Offline copies (such as design mockups) can't load map tiles; a bundled
+    // outline of the land stands in when one is provided.
+    if (window.UCT_LAND) {
+      L.geoJSON(window.UCT_LAND, { interactive: false, style: { stroke: false, fillColor: '#DDE5DF', fillOpacity: 1 } }).addTo(map);
+    }
     document.addEventListener('themechange', (e) => {
       map.removeLayer(layer);
       layer = tiles(e.detail.dark).addTo(map);
       layer.bringToBack();
     });
-    L.circleMarker([lat, lng], { radius: 8, color: '#0F1714', fillColor: '#F2A65A', fillOpacity: 1, weight: 2 })
-      .addTo(map).bindPopup(city);
+    const icon = L.divIcon({ className: 'uct-pin', html: `<span class="pin">${pinIcon}</span>`, iconSize: [28, 28], iconAnchor: [14, 14], popupAnchor: [0, -14] });
+    L.marker([lat, lng], { icon, title: city, alt: city }).addTo(map).bindPopup(city);
   });
 </script>

@@ -10,15 +10,62 @@ themes: [coastal, flood, planning]
 toolsUsed: ["noaa-slr", "climate-resilience-toolkit", "stormwater-calculator", "fema-flood-hazard-layer", "noaa-digital-coast"]
 population: "8.8 million"
 year: 2013
-impact: "Hurricane Sandy (2012) flooded about 51 square miles, 17% of New York City, and caused 43 deaths in the city; the East Side Coastal Resiliency project, begun in 2020, will protect more than 110,000 residents including 28,000 in public housing."
-statValue: "17%"
-statLabel: "of the city's land flooded by Hurricane Sandy"
+impact: "After Hurricane Sandy flooded 17% of the city in 2012, Rebuild by Design awarded $335 million for Lower Manhattan protection; the East Side Coastal Resiliency project, begun in 2020, covers more than 110,000 residents including 28,000 in public housing."
+statValue: "110,000+"
+statLabel: "residents covered by the East Side flood protection"
 featured: false
 image: "/images/cities/new-york.jpg"
 imageAlt: "Flooded FDR Drive in Manhattan's Lower East Side after Hurricane Sandy, with public housing towers beside it"
 imageCredit: "Photo: Beth Carey, CC BY 2.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Flooding_on_FDR_Drive%2C_following_Hurricane_Sandy.jpg"
 published: "2026-10-29"
+diagram:
+  title: Walling off Lower Manhattan
+  intro: Hurricane Sandy flooded about 17% of New York City’s land in October 2012.
+  states:
+  - id: before
+    label: Hurricane Sandy
+    kind: past
+    status: October 2012
+    figure: 17%
+    caption: of the city’s land flooded. Sandy caused 43 deaths in the city and about $19 billion in damage and lost activity.
+    show:
+    - rain
+    - sea-high
+    - flood-street
+    - flood-basement
+    labels:
+    - at: basement
+      text: Flooded
+      tone: water
+    spots:
+    - at: street
+      title: Outside the flood map
+      text: Nearly 65% of the flooded area lay outside FEMA’s 100-year flood zone.
+    - at: homes
+      title: Power out
+      text: Nearly 2 million people lost power.
+  - id: after
+    label: Flood Wall & Park
+    kind: now
+    status: ESCR, broke ground 2020
+    caption: The East Side Coastal Resiliency project combines flood walls with a rebuilt, raised East River Park, covering more than 110,000 New Yorkers.
+    show:
+    - sea
+    - flood-wall-park
+    labels:
+    - at: open
+      text: Raised park
+    spots:
+    - at: open
+      title: Raised park
+      text: A 2018 redesign raised the whole park; a later figure of $1.45 billion has been cited.
+    - at: far
+      title: Part of the Big U
+      text: Rebuild by Design awarded $335 million in 2014 for the first phase.
+    - at: homes
+      title: 28,000 public housing residents
+      text: They are among the people the project covers.
 ---
 
 ## Background
@@ -33,7 +80,7 @@ Hurricane Sandy struck in October 2012. The city's 2013 report found that about 
 
 ## Challenges
 
-Costs and design changed along the way. Early reporting put the project near $760 million; a 2018 redesign that raised the entire East River Park added about $690 million, and a later figure of $1.45 billion has been cited. The redesign also drew community concern about closing and rebuilding the park. Check current city figures for the latest costs and schedule.
+Costs and design changed along the way. Early reporting put the project near $760 million; a 2018 redesign that raised the entire East River Park added about $690 million, and a later figure of $1.45 billion has been cited. The redesign also drew community concern about closing and rebuilding the park.
 
 ## Lessons
 

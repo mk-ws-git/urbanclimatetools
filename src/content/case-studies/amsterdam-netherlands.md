@@ -19,6 +19,56 @@ imageAlt: "Aerial view of Amsterdam's concentric canals"
 imageCredit: "Photo: Andrés Barrios, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Imagen_de_los_canales_conc%C3%A9ntricos_en_%C3%81msterdam.png"
 published: "2026-07-22"
+diagram:
+  title: Roofs that hold the rain
+  intro: Rooftops are a large, mostly unused surface, so Amsterdam uses them against flooding, drought and heat.
+  states:
+  - id: before
+    label: Bare Roof
+    kind: problem
+    status: Most roofs today
+    caption: Around 60% of Amsterdam’s roof area is suitable for greening, yet only about 4% is used. Rain runs straight off into the drains.
+    show:
+    - rain
+    - pipe
+    - flood-street
+    labels:
+    - at: roof
+      text: Bare roof
+    - at: street
+      text: Runoff
+      tone: water
+    spots:
+    - at: roof
+      title: Unused space
+      text: A nationwide survey found most of the city’s roof area could be greened right away.
+    - at: pipe
+      title: Straight to the sewer
+      text: Rain from bare roofs goes into the drains all at once in a storm.
+  - id: after
+    label: Blue-Green Roof
+    kind: now
+    status: RESILIO, 2018 to 2022
+    figure: 10,000 m²
+    caption: of smart blue-green roofs installed on housing association and private homes by the city, the water authority Waternet and housing corporations.
+    show:
+    - rain
+    - blue-roof
+    - pipe
+    labels:
+    - at: roof
+      text: Water held on roof
+      tone: water
+    spots:
+    - at: roof
+      title: Stores rain on the roof
+      text: Blue-green roofs hold rainwater on the roof instead of sending it straight to the drains.
+    - at: homes
+      title: Subsidies
+      text: Support of up to 50% of the cost has been reported, for roofs of at least 30 m².
+    - at: far
+      title: What limits uptake
+      text: Inconsistent subsidies make housing associations reluctant to commit.
 ---
 
 ## Background
@@ -28,7 +78,7 @@ Amsterdam's adaptation strategy aims to reduce the impacts of flooding, drought 
 ## Approach
 
 - **RESILIO:** a collaboration of the municipality, the water authority Waternet and housing corporations that installed about 10,000 m² of smart blue-green roofs on housing association and private homes (2018 to 2022)
-- **Subsidies:** summaries report support of up to 50% of cost, with a per-m² cap and a minimum area of 30 m²; this comes from a secondary source, so check current municipal rules
+- **Subsidies:** support of up to 50% of the cost has been reported, with a per-m² cap and a minimum roof area of 30 m²; the municipality publishes the current terms
 
 ## What limits uptake
 

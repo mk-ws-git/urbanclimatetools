@@ -20,6 +20,7 @@ const slugify = (s) =>
 
 function published(e) {
   const dir = path.join(ROOT, 'src/content', e.type === 'tool' ? 'tools' : 'case-studies');
+  if (e.slug) return fs.existsSync(path.join(dir, `${e.slug}.md`));
   const base = slugify(e.title.split(' or ')[0].replace(/\(.*\)/, ''));
   try {
     return fs.readdirSync(dir).some((f) => f.replace(/\.md$/, '').startsWith(base));
@@ -68,7 +69,7 @@ ${rows}
 ### How to action an item
 1. In Claude Code, in this repo, run \`/draft-next-entry\` — it researches, writes the entry, finds a Commons photo, builds, and opens a **pull request**.
 2. Review the PR (every figure against its source, tone, photo credit).
-3. **Merge the PR to approve & publish** (Cloudflare deploys \`main\`).
+3. **Label the PR \`publish:YYYY-MM-DD\` to approve.** \`scheduled-publish.yml\` merges it that morning and deploys (or merge by hand).
 
 Nudges are posted as comments below at 7, 3 and 1 days before each due date. Change a date in \`content/calendar.json\` to reschedule.
 

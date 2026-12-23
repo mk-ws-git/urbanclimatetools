@@ -18,6 +18,56 @@ image: "/images/cities/kigali.jpg"
 imageAlt: "Kigali, Rwanda, as viewed by Hodoyoshi-1 satellite."
 imageCredit: "Photo: Axelspace Corporation, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Kigali%2C_Rwanda_%28satellite_view%29.jpg"
+published: "2026-10-29"
+diagram:
+  title: Turning a swamp back into a sponge
+  intro: Kigali treats its valley wetlands as flood infrastructure to protect and rebuild.
+  states:
+  - id: before
+    label: Degraded Wetland
+    kind: problem
+    status: Before restoration
+    caption: Farming, dumping and informal settlement degraded the wetlands that once absorbed heavy rain, and floods grew more frequent.
+    show:
+    - rain
+    - informal-homes
+    - flood-street
+    labels:
+    - at: street
+      text: More frequent floods
+      tone: water
+    spots:
+    - at: open
+      title: Wetland lost
+      text: Building and farming on the valley floor removed its natural sponge.
+    - at: street
+      title: Deadlier floods
+      text: Floods grew more frequent and deadly as the wetlands were lost.
+  - id: after
+    label: Eco-Park
+    kind: now
+    status: Nyandungu, opened 2022
+    figure: 121 ha
+    caption: of wetland restored at Nyandungu for roughly US$5 million, now catching stormwater, filtering pollution and serving as public green space.
+    show:
+    - rain
+    - wetland
+    - forest
+    - people
+    labels:
+    - at: water
+      text: Restored wetland
+      tone: water
+    spots:
+    - at: water
+      title: Catches stormwater
+      text: Ponds and wetland hold and filter rain.
+    - at: open
+      title: Trails and forest
+      text: A riverine forest, walking trails and recreation areas.
+    - at: homes
+      title: The social cost
+      text: The 2050 plan could affect more than 14,000 farming households.
 ---
 
 ## Background
@@ -36,6 +86,9 @@ The flagship is **Nyandungu Eco-Park**: over about three years a degraded valley
 
 ## Lessons
 
-Kigali reframes wetlands as flood infrastructure — cheaper and more multifunctional than hard drainage. The hard part is social, not technical: restoration displaces farming and informal livelihoods (the 2050 plan could affect more than 14,000 farming households), so a credible livelihood-transition plan is as important as the engineering. Outcomes at the newer sites like Gikondo are still being realised and should be tracked against completion, not announcement.
+Kigali reframes wetlands as flood infrastructure — cheaper and more multifunctional than hard drainage. The hard part is social, not technical: restoration displaces farming and informal livelihoods (the 2050 plan could affect more than 14,000 farming households), so a credible livelihood-transition plan is as important as the engineering. Results at newer sites such as Gikondo will only be known once the work there is finished.
 
-**Sources:** [TheCityFix — Breathing new life into 5 Kigali wetlands](https://thecityfix.com/blog/breathing-new-life-into-5-kigali-wetlands-to-enhance-climate-resilience-and-quality-of-life/); [Mother Jones — A flood-plagued African city reengineers its wetlands](https://www.motherjones.com/politics/2026/01/flood-protection-kigali-rwands-wetlands-restoration-project-deforestation/).
+## Sources
+
+- [TheCityFix — Breathing new life into 5 Kigali wetlands](https://thecityfix.com/blog/breathing-new-life-into-5-kigali-wetlands-to-enhance-climate-resilience-and-quality-of-life/)
+- [Mother Jones — A flood-plagued African city reengineers its wetlands](https://www.motherjones.com/politics/2026/01/flood-protection-kigali-rwands-wetlands-restoration-project-deforestation/)
