@@ -13,6 +13,11 @@ export async function getCatalogStats() {
 
   const continents = new Set(studies.map((s) => s.data.continent));
   const countries = new Set(studies.map((s) => s.data.country));
+  // A city can have more than one case study (e.g. two Athens pieces), so
+  // count each city once, keyed by city + country.
+  const cities = new Set(
+    studies.map((s) => `${s.data.city.trim().toLowerCase()}|${s.data.country.trim().toLowerCase()}`),
+  );
 
   const categoryCounts: Record<string, number> = {};
   for (const t of tools) {
@@ -22,6 +27,7 @@ export async function getCatalogStats() {
   return {
     toolCount: tools.length,
     caseStudyCount: studies.length,
+    cityCount: cities.size,
     continentCount: continents.size,
     countryCount: countries.size,
     categoryCounts,
