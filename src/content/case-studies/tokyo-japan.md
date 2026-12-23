@@ -19,6 +19,54 @@ imageAlt: "Skyscrapers of Shinjuku, Tokyo"
 imageCredit: "Photo: Morio, CC BY-SA 3.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Skyscrapers_of_Shinjuku_2009_January.jpg"
 published: "2026-07-22"
+diagram:
+  title: Green roofs by law
+  intro: Since 2001 Tokyo has required rooftop greening on large new buildings.
+  states:
+  - id: before
+    label: Bare Roof
+    kind: problem
+    status: Heat island
+    caption: Tokyo is one of the world’s best-documented urban heat islands. Bare roofs soak up the sun.
+    show:
+    - sun
+    - heat-haze
+    - hot-roof
+    - hot-inside
+    labels:
+    - at: roof
+      text: Bare roof
+      tone: hot
+    spots:
+    - at: homes
+      title: Hot top floors
+      text: Heat passes through the roof into the rooms below.
+    - at: street
+      title: A hot city
+      text: Roofs add to the heat that builds up across the city.
+  - id: after
+    label: Green Roof
+    kind: now
+    status: Required since 2001
+    figure: 180 ha
+    caption: of green roofs on more than 5,700 buildings, C40 reports. New private buildings over 1,000 m² must green 20% of usable roof.
+    show:
+    - sun
+    - green-roof
+    - cool-inside
+    labels:
+    - at: roof
+      text: 20% greened
+    spots:
+    - at: homes
+      title: 1 to 3 °C cooler ceilings
+      text: A 2004 study found lightweight green roofs could lower ceiling temperatures by 1 to 3 °C.
+    - at: roof
+      title: Stricter since 2009
+      text: Public buildings over 250 m² are covered too.
+    - at: street
+      title: Slow start
+      text: Only about 13 hectares were greened in fiscal 2002, partly because of high upfront costs.
 ---
 
 ## Background
@@ -33,7 +81,7 @@ Tokyo is one of the world's best-documented urban heat islands. In 2001 the Toky
 
 ## Early limits
 
-A 2004 Development Bank of Japan report found that only about 13 hectares of roofs had been greened in fiscal 2002, attributing the slow start partly to high upfront costs. Results for other measures such as cool or water-retaining pavement were not verified for this entry.
+A 2004 Development Bank of Japan report found that only about 13 hectares of roofs had been greened in fiscal 2002, attributing the slow start partly to high upfront costs.
 
 ## Lessons
 

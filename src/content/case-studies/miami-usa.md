@@ -19,6 +19,54 @@ imageAlt: "Brickell skyline in Miami, Florida"
 imageCredit: "Photo: Phillip Pessar, CC BY 2.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Brickell_Miami_Florida_Skyline_31_August_2023.jpg"
 published: "2026-07-22"
+diagram:
+  title: When the sea comes up through the ground
+  intro: Miami sits on porous limestone, so seawater rises through the ground and floods streets on sunny days.
+  states:
+  - id: before
+    label: King Tide
+    kind: problem
+    status: Sunny-day flooding
+    caption: At high tide, seawater backs up through drains and the porous ground into the streets.
+    show:
+    - sun
+    - sea-high
+    - flood-street
+    - pipe
+    labels:
+    - at: street
+      text: Sunny-day flood
+      tone: water
+    spots:
+    - at: pipe
+      title: Through the drains
+      text: Seawater pushes up the drains at high tide.
+    - at: ground
+      title: Porous limestone
+      text: Seawalls alone cannot stop water rising through the ground.
+  - id: after
+    label: Valves & Pumps
+    kind: now
+    status: Miami Forever Bond, 2017
+    figure: $192M
+    caption: of the $400 million bond set aside for sea-level rise and flood prevention, starting with low-cost fixes.
+    show:
+    - sun
+    - sea
+    - pipe
+    - backflow-valve
+    - pump
+    - raised-road
+    spots:
+    - at: ground
+      title: Backflow valves
+      text: Tidal valves stop seawater pushing up through the drains.
+    - at: street
+      title: Raised roads
+      text: Miami Beach raises roads and adds pumps, which can push water onto neighbouring lots.
+    - at: far
+      title: $3.8 billion plan
+      text: The stormwater master plan calls for about $3.8 billion over four decades.
 ---
 
 ## Background

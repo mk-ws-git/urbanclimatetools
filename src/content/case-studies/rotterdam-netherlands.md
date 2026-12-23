@@ -19,6 +19,52 @@ imageAlt: "View over Rotterdam from the roof of the Maassilo"
 imageCredit: "Photo: Rob Oo, CC BY 2.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:A_view_of_Rotterdam%2C_taken_from_the_roof_of_the_Maassilo%2C_Rotterdam%2C_The_Netherlands.jpg"
 published: "2026-07-22"
+diagram:
+  title: A square that becomes a pond
+  intro: Benthemplein water square (2013) stores stormwater in public space instead of hiding it underground.
+  states:
+  - id: dry
+    label: Dry Day
+    kind: now
+    status: Most days
+    caption: The three sunken basins are places to play basketball, skate and gather.
+    show:
+    - sun
+    - people
+    - water-square-dry
+    - pipe
+    labels:
+    - at: open
+      text: Sunken basins
+    spots:
+    - at: open
+      title: A sports square
+      text: Basins double as courts and seating in dry weather.
+    - at: far
+      title: €4.5 million
+      text: Everyday use helps justify the cost of the storage.
+  - id: wet
+    label: Heavy Rain
+    kind: now
+    status: In a storm
+    figure: 1.7M L
+    caption: of stormwater the 9,000 m² square can hold (some sources say up to 2 million litres), keeping it out of the sewers.
+    show:
+    - rain
+    - water-square
+    - water-steered
+    - pipe
+    labels:
+    - at: water
+      text: Basins fill
+      tone: water
+    spots:
+    - at: street
+      title: Water led in
+      text: Rain from the surrounding streets is directed into the basins.
+    - at: water
+      title: Held until the storm passes
+      text: Water stays in the square instead of overloading the sewers.
 ---
 
 ## Background
@@ -35,7 +81,7 @@ Much of Rotterdam lies below sea level, so managing water is a core design task.
 
 ## Lessons
 
-Combining storage with public space lets a city justify the investment through everyday use. Figures such as capacity vary between sources, so check the designers' and the city's own documentation when citing them.
+Combining storage with public space lets a city justify the investment through everyday use.
 
 ## Sources
 

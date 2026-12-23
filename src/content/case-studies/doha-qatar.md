@@ -18,6 +18,61 @@ image: "/images/cities/doha.jpg"
 imageAlt: "Skyline, Doha, Qatar"
 imageCredit: "Photo: Zairon, CC BY 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Doha_Skyline_03.jpg"
+published: "2026-10-29"
+diagram:
+  title: Cooling with machines or with nature
+  intro: Summer in Doha regularly passes 45 °C. The city relies on mechanical cooling and is testing nature-based options.
+  states:
+  - id: now
+    label: Air Conditioning
+    kind: now
+    status: Today
+    caption: Air conditioning uses roughly 80% of Qatar’s electricity. It cools indoors but adds energy demand and waste heat.
+    show:
+    - sun
+    - heat-haze
+    - ac-units
+    - cooled-path
+    labels:
+    - at: street
+      text: Waste heat
+      tone: hot
+    spots:
+    - at: homes
+      title: Compressors
+      text: Each unit pumps heat back out into the street.
+    - at: open
+      title: Cooled park routes
+      text: The public works authority Ashghal built shaded, cooled walking and jogging routes in parks.
+    - at: far
+      title: District cooling
+      text: Large districts are cooled from central plants rather than building by building.
+  - id: green
+    label: Nature-Based
+    kind: goal
+    status: Modelled, not yet measured
+    figure: '>4 °C'
+    caption: lower peak air temperature in HBKU modelling of green roofs and facades, street trees and a park, plus over 20% lower building cooling demand.
+    show:
+    - sun
+    - green-roof
+    - green-facade
+    - street-trees
+    - park
+    - cool-air
+    labels:
+    - at: roof
+      text: Green roof
+    spots:
+    - at: roof
+      title: Green roofs and facades
+      text: Intensive planting on buildings is part of the modelled strategy.
+    - at: street
+      title: Street trees and a park
+      text: Trees and a new park add shade and cooler air.
+    - at: verge
+      title: A model, not a result
+      text: These gains come from simulations. Built pilots are the next step.
 ---
 
 ## Background
@@ -35,6 +90,9 @@ Two tracks run in parallel. First, **engineered outdoor cooling and shading**: t
 
 ## Lessons
 
-Doha is the Gulf test of an uncomfortable trade-off: mechanical and district cooling deliver reliable relief today but entrench energy demand and waste heat, while the nature-based gains are so far **modelled rather than measured** on the ground. The honest read is that extreme-heat adaptation here is real but early — the modelling sets a target (significant cooling and energy savings are physically achievable), and the next step is built pilots that verify those numbers outdoors.
+Doha is the Gulf test of an uncomfortable trade-off: mechanical and district cooling deliver reliable relief today but entrench energy demand and waste heat, while the nature-based gains are so far **modelled rather than measured** on the ground. Extreme-heat adaptation here is real but early: the modelling shows that significant cooling and energy savings are physically achievable, and built pilots are the next step to confirm those numbers outdoors.
 
-**Sources:** [HBKU — Sustainable urban cooling in Doha](https://www.hbku.edu.qa/en/news/sustainable-urban-cooling-in-doha); [Gulf Times — With shaded routes, walking in Doha gets cooler in summer](https://www.gulf-times.com/article/729858/qatar/with-shaded-routes-walking-in-doha-gets-cooler-in-summer).
+## Sources
+
+- [HBKU — Sustainable urban cooling in Doha](https://www.hbku.edu.qa/en/news/sustainable-urban-cooling-in-doha)
+- [Gulf Times — With shaded routes, walking in Doha gets cooler in summer](https://www.gulf-times.com/article/729858/qatar/with-shaded-routes-walking-in-doha-gets-cooler-in-summer)

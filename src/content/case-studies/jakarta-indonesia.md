@@ -11,19 +11,65 @@ toolsUsed: ["floodmap-net", "thinkhazard", "copernicus-c3s", "glofas"]
 population: "About 10 million"
 year: 2024
 impact: "Jakarta is sinking by about 3.5 cm a year on average (BRIN), and has sunk by as much as 4 metres in places over four decades, leaving roughly 40% of the city below sea level; groundwater pumping is the main driver."
-statValue: "3.5 cm"
-statLabel: "average sinking per year (BRIN estimate)"
+statValue: "2030"
+statLabel: "target for piped water across the whole city, to cut groundwater pumping"
 featured: false
 image: "/images/cities/jakarta.jpg"
 imageAlt: "People wade through flooded streets in Jakarta, with a monument and office buildings behind"
 imageCredit: "Photo: VOA Indonesian Service, Public domain, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:VOA_People_walk_through_Jakarta%27s_flooded_streets.jpg"
 published: "2026-10-29"
+diagram:
+  title: A sinking city behind a sea wall
+  intro: Jakarta’s land is sinking, mainly because so much groundwater is pumped out.
+  states:
+  - id: cause
+    label: Pumping Water
+    kind: problem
+    status: The cause
+    figure: 3.5 cm
+    caption: average sinking a year (BRIN estimate), with parts of the city down by up to 4 metres in four decades.
+    show:
+    - sea
+    - well
+    - aquifer-low
+    - sinking
+    labels:
+    - at: open
+      text: Ground sinking
+      tone: hot
+    spots:
+    - at: ground
+      title: Groundwater pumping
+      text: Households, offices and industry pump groundwater, and limits are lax.
+    - at: homes
+      title: Few piped connections
+      text: Piped water reaches only a little over a quarter of households.
+  - id: response
+    label: Sea Wall
+    kind: now
+    status: Planned, first stage 21 km
+    caption: A giant sea wall is planned, starting with about 21 km of Jakarta’s north coast. Wider cost estimates run as high as $60 billion.
+    show:
+    - sea-high
+    - sea-wall
+    - well
+    - sinking
+    labels:
+    - at: far
+      text: Sea wall
+    spots:
+    - at: far
+      title: Holds back the sea
+      text: The wall blocks the sea but does not stop the land sinking.
+    - at: homes
+      title: Piped water by 2030
+      text: The city says piped water will reach everyone by 2030, cutting the need for groundwater.
 ---
 
 ## Background
 
-Jakarta sits on a low, river-crossed coastal plain. Indonesia's national research agency BRIN estimates the land is sinking by about 3.5 centimetres a year on average, and parts of the city have dropped by up to 4 metres over the past four decades. Other estimates give wider ranges by neighbourhood, so treat any single figure as indicative.
+Jakarta sits on a low, river-crossed coastal plain. Indonesia's national research agency BRIN estimates the land is sinking by about 3.5 centimetres a year on average, and parts of the city have dropped by up to 4 metres over the past four decades. Other estimates vary widely by neighbourhood.
 
 ## The cause
 
@@ -35,7 +81,6 @@ Experts identify massive groundwater extraction by households, offices and indus
 - **Scaled up:** the president has since pushed a much larger plan for a sea wall along Java's northern coast, with an initial stage on about 21 km of Jakarta's north coast; wider cost estimates run as high as $60 billion
 - **Water supply:** the city has said that by 2030 piped water will reach the whole city, which would reduce the need for groundwater
 
-Current construction status was not confirmed in the sources used for this entry.
 
 ## Lessons
 

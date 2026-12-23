@@ -18,6 +18,57 @@ image: "/images/cities/seoul.jpg"
 imageAlt: "Cheonggyecheon stream with flowers and bridge, at sunrise, near Cheonggye Plaza in Seoul, "
 imageCredit: "Photo: Basile Morin, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Cheonggyecheon_stream_with_flowers_and_bridge_at_sunrise_near_Cheonggye_Plaza_in_Seoul.jpg"
+published: "2026-10-29"
+diagram:
+  title: Taking down a highway to free a stream
+  intro: The Cheonggyecheon stream was buried under an elevated expressway carrying some 168,000 vehicles a day.
+  states:
+  - id: before
+    label: Expressway
+    kind: past
+    status: Before 2003
+    caption: The ageing highway sat on top of the stream; the district was hot, polluted and congested.
+    show:
+    - sun
+    - heat-haze
+    - expressway
+    - river-culvert
+    labels:
+    - at: ground
+      text: Stream buried
+    spots:
+    - at: street
+      title: 168,000 vehicles a day
+      text: The elevated road ran right through downtown.
+    - at: ground
+      title: A hidden stream
+      text: The watercourse ran under the road, out of sight.
+  - id: after
+    label: Restored Stream
+    kind: now
+    status: Reopened 2005
+    figure: 3.3–5.9 °C
+    caption: cooler along the 5.8 km restored corridor than on a parallel road a few blocks away.
+    show:
+    - sun
+    - cool-air
+    - river-wide
+    - river-banks-green
+    - people
+    labels:
+    - at: water
+      text: Stream
+      tone: water
+    spots:
+    - at: water
+      title: Built for a 200-year storm
+      text: The channel was engineered to carry a 200-year flood.
+    - at: open
+      title: Biodiversity
+      text: Recorded plant species rose from 62 to 308 between 2003 and 2008.
+    - at: far
+      title: Not free nature
+      text: The stream relies on pumped, supplemented flow; critics call it an engineered park.
 ---
 
 ## Background
@@ -39,4 +90,7 @@ Beginning in 2003, the city demolished the expressway and restored a **5.8 km st
 
 Cheonggyecheon shows that removing car infrastructure can deliver measurable cooling, biodiversity and amenity gains at once — but it is not "free nature": the stream relies on supplemented flow, and critics note the restored channel is an engineered park rather than a fully natural river. The decisive ingredient was sustained political will to take road space back.
 
-**Sources:** [Landscape Performance Series — Cheonggyecheon Stream Restoration](https://landscapeperformance.org/node/382); [UNA City — Cheonggyecheon stream restoration project](https://una.city/nbs/seoul/cheonggyecheon-stream-restoration-project).
+## Sources
+
+- [Landscape Performance Series — Cheonggyecheon Stream Restoration](https://landscapeperformance.org/node/382)
+- [UNA City — Cheonggyecheon stream restoration project](https://una.city/nbs/seoul/cheonggyecheon-stream-restoration-project)

@@ -2,17 +2,21 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { categoryLabel, licenseSummary, difficultyLabel } from '../../lib/labels.mjs';
+import { PARTS, toolPart, partById } from '../../lib/parts.mjs';
+import { PART_ICONS } from '../../lib/part-icons.mjs';
+import { CHALLENGE_ICONS } from '../../lib/challenge-icons.mjs';
 
 const allTools = (await getCollection('tools')).sort((a, b) => a.data.title.localeCompare(b.data.title));
 
-const categoryOrder = ['heat', 'flood', 'coastal', 'green', 'data', 'planning'];
-const groups = categoryOrder.map((cat, i) => ({
-  cat,
+const categories = ['heat', 'flood', 'coastal', 'green', 'data', 'planning'];
+const groups = categories.map((cat, i) => ({
+  id: cat,
   num: String(i + 1).padStart(2, '0'),
-  label: categoryLabel(cat),
+  name: categoryLabel(cat),
   tools: allTools.filter((t) => t.data.category === cat),
 }));
-
+const catCount = Object.fromEntries(groups.map((g) => [g.id, g.tools.length]));
+const levelCount = (d: string) => allTools.filter((t) => t.data.difficulty === d).length;
 const openLicensed = allTools.filter((t) => t.data.license !== 'Free-to-use').length;
 const difficulties = ['beginner', 'intermediate', 'advanced'];
 ---
@@ -22,41 +26,56 @@ const difficulties = ['beginner', 'intermediate', 'advanced'];
 
     <header class="page-head">
       <p class="section-label">The index</p>
-      <h1>Tools, sorted by the problem in front of you.</h1>
+      <h1>Find the right tool.</h1>
       <p class="lede">
         {allTools.length} tools, all free to use; {openLicensed} carry an open licence.
-        Each entry says what you need to bring and what you get back.
+        Pick the problem in front of you and how hands-on you want to get.
       </p>
     </header>
 
-    <div class="controls">
-      <div class="tabs" role="group" aria-label="Filter by challenge">
-        <button type="button" class="tab" data-filter-cat="all" aria-pressed="true">All</button>
-        {groups.map((g) => (
-          <button type="button" class="tab" data-filter-cat={g.cat} aria-pressed="false">{g.label}</button>
+    <section class="picker" aria-label="Find a tool">
+      <p class="q">What's the problem?</p>
+      <div class="tiles" role="group" aria-label="Challenge">
+        {categories.map((c) => (
+          <button type="button" class="tile" data-cat={c} aria-pressed="false">
+            <span class="tile-icon" set:html={CHALLENGE_ICONS[c]} />
+            <span class="tile-name">{categoryLabel(c)}</span>
+            <span class="tile-n">{catCount[c]} tools</span>
+          </button>
         ))}
       </div>
-      <div class="fields">
-        <input id="tool-search" type="search" placeholder="Search tools" class="input" aria-label="Search tools" />
-        <select id="filter-difficulty" class="input" aria-label="Filter by difficulty">
-          <option value="all">Any level</option>
-          {difficulties.map((d) => <option value={d}>{difficultyLabel(d)}</option>)}
-        </select>
-        <p class="meta" id="tool-count" aria-live="polite">{allTools.length} tools</p>
+
+      <p class="q">How hands-on?</p>
+      <div class="levels" role="group" aria-label="Level">
+        <button type="button" class="level" data-level="all" aria-pressed="true">Any Level</button>
+        {difficulties.map((d) => (
+          <button type="button" class="level" data-level={d} aria-pressed="false">
+            {difficultyLabel(d)} <span class="level-n">{levelCount(d)}</span>
+          </button>
+        ))}
       </div>
-    </div>
+
+      <div class="result">
+        <p class="result-n" aria-live="polite"><strong id="tool-count">{allTools.length}</strong> <span id="tool-count-word">tools match</span></p>
+        <input id="tool-search" type="search" placeholder="Search tools" class="input" aria-label="Search tools" />
+        <button type="button" class="part-filter" id="part-filter" hidden>
+          <span class="pin" id="part-pin"></span> <span id="part-name"></span> <span aria-hidden="true">×</span>
+        </button>
+      </div>
+    </section>
 
     {groups.map((g) => (
-      <section class="tool-group" data-group={g.cat}>
+      <section class="tool-group" data-group={g.id}>
         <div class="group-head">
           <span class="meta">{g.num}</span>
-          <h2>{g.label}</h2>
+          <h2>{g.name}</h2>
           <span class="meta"><span data-group-count>{g.tools.length}</span> tools</span>
         </div>
         {g.tools.map((tool) => (
           <a
             href={`/tools/${tool.id}`}
             class="row tool-item"
+            data-part={toolPart(tool).id}
             data-cat={tool.data.category}
             data-difficulty={tool.data.difficulty}
             data-title={tool.data.title.toLowerCase()}
@@ -66,8 +85,8 @@ const difficulties = ['beginner', 'intermediate', 'advanced'];
               <span class="row-title">{tool.data.title}</span>
               <span class="row-sub block">{tool.data.tagline}</span>
             </span>
-            <span class="meta">{difficultyLabel(tool.data.difficulty)}</span>
-            <span class="meta">{licenseSummary(tool.data.license)}</span>
+            <span class="row-part"><span class="pin" set:html={PART_ICONS[toolPart(tool).id]} /> {toolPart(tool).short}</span>
+            <span class="meta">{difficultyLabel(tool.data.difficulty)} · {licenseSummary(tool.data.license)}</span>
           </a>
         ))}
       </section>
@@ -75,91 +94,146 @@ const difficulties = ['beginner', 'intermediate', 'advanced'];
 
     <p id="no-results" class="no-results" hidden>
       Nothing matches those filters.
-      <button type="button" class="text-link" id="reset-filters">Clear filters</button>
+      <button type="button" class="text-link" id="reset-filters">Clear Filters</button>
     </p>
 
   </div>
 </BaseLayout>
 
 <style>
-  .controls {
-    position: sticky;
-    top: 3.5rem;
-    z-index: 10;
-    background: var(--bg);
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    padding: 0.25rem 0 0.75rem;
-  }
-  .fields {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1rem;
-    margin-top: 0.5rem;
-  }
-  .fields .input { width: auto; flex: 0 1 14rem; min-height: 2.75rem; }
-  .fields .meta { margin-left: auto; }
-  .tool-group[hidden], .tool-item[hidden] { display: none; }
-  .tool-group:first-of-type .group-head { margin-top: 2.5rem; }
-  .no-results { padding: 4rem 0; color: var(--ink-2); }
   .page { padding-bottom: 6rem; }
-  @media (max-width: 640px) {
-    .controls { position: static; }
+  .picker { padding: 1.5rem 0 1rem; border-top: 1px solid var(--rule); }
+  .q { margin: 0.5rem 0 0.75rem; font-weight: 600; font-size: 1.0625rem; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: 0.625rem; margin-bottom: 1.5rem; }
+  @media (max-width: 640px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    padding: 0.875rem;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
   }
+  .tile:hover { border-color: var(--pin); }
+  .tile-icon {
+    display: inline-flex;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    margin-bottom: 0.25rem;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--pin) 14%, transparent);
+    color: var(--pin);
+  }
+  .tile-icon :global(svg) { width: 100%; height: 100%; }
+  .tile-name { font-weight: 600; font-size: 0.9375rem; line-height: 1.25; }
+  .tile-n { font-size: 0.8125rem; color: var(--ink-3); }
+  .tile[aria-pressed='true'] { border-color: var(--pin); background: color-mix(in srgb, var(--pin) 10%, var(--surface)); box-shadow: inset 0 0 0 1px var(--pin); }
+  .tile[aria-pressed='true'] .tile-icon { background: var(--pin); color: #fff; }
+  .tiles.has-pick .tile:not([aria-pressed='true']) { opacity: 0.55; }
+
+  .levels { display: inline-flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--ink-3); border-radius: 999px; overflow: hidden; }
+  .level {
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 0;
+    border-left: 1px solid var(--rule);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+  .level:first-child { border-left: 0; }
+  .level-n { font-size: 0.8125rem; color: var(--ink-3); }
+  .level[aria-pressed='true'] { background: var(--pin); color: #fff; }
+  .level[aria-pressed='true'] .level-n { color: rgb(255 255 255 / 0.8); }
+  @media (max-width: 520px) {
+    .levels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; border-radius: 6px; }
+    .level { border-left: 0; border-top: 1px solid var(--rule); }
+    .level:nth-child(even) { border-left: 1px solid var(--rule); }
+    .level:nth-child(-n+2) { border-top: 0; }
+  }
+
+  .result { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  .result-n { font-size: 1.125rem; }
+  .result-n strong { font-family: var(--font-display); font-size: 1.75rem; color: var(--green); letter-spacing: -0.02em; }
+  .result .input { width: auto; flex: 1 1 12rem; max-width: 18rem; min-height: 2.75rem; font-size: 1rem; margin-left: auto; }
+  .part-filter { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 0.875rem 0 0.375rem; border: 1px solid var(--pin); border-radius: 999px; background: var(--bg); color: var(--ink); cursor: pointer; }
+  .part-filter[hidden] { display: none; }
+  .part-filter .pin { width: 26px; height: 26px; border-width: 1.5px; box-shadow: none; }
+  @media (max-width: 640px) { .result .input { max-width: none; flex-basis: 100%; margin-left: 0; } }
+
+  .row-part { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.8125rem; color: var(--ink-2); }
+  .row-part :global(.pin) { width: 20px; height: 20px; border-width: 1.5px; box-shadow: none; }
+  .tool-group[hidden], .tool-item[hidden] { display: none; }
+  .tool-group:first-of-type .group-head { margin-top: 2rem; }
+  .no-results { padding: 4rem 0; color: var(--ink-2); }
 </style>
 
-<script>
-  const searchEl = document.getElementById('tool-search') as HTMLInputElement;
-  const diffEl = document.getElementById('filter-difficulty') as HTMLSelectElement;
-  const countEl = document.getElementById('tool-count')!;
-  const noResultsEl = document.getElementById('no-results')!;
-  const items = Array.from(document.querySelectorAll<HTMLElement>('.tool-item'));
-  const groups = Array.from(document.querySelectorAll<HTMLElement>('.tool-group'));
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter-cat]'));
+<script define:vars={{ partNames: Object.fromEntries(PARTS.map((p) => [p.id, p.short])), partIcons: PART_ICONS }}>
+  const searchEl = document.getElementById('tool-search');
+  const countEl = document.getElementById('tool-count');
+  const wordEl = document.getElementById('tool-count-word');
+  const noResultsEl = document.getElementById('no-results');
+  const items = Array.from(document.querySelectorAll('.tool-item'));
+  const groups = Array.from(document.querySelectorAll('.tool-group'));
+  const tiles = Array.from(document.querySelectorAll('.tile'));
+  const levels = Array.from(document.querySelectorAll('.level'));
+  const partBtn = document.getElementById('part-filter');
 
-  let activeCat = 'all';
+  let cat = 'all';
+  let level = 'all';
+  let part = 'all';
 
-  function applyFilters() {
+  function apply() {
     const q = searchEl.value.trim().toLowerCase();
-    const diff = diffEl.value;
     let visible = 0;
-
     items.forEach((el) => {
       const show =
-        (activeCat === 'all' || el.dataset.cat === activeCat) &&
-        (diff === 'all' || el.dataset.difficulty === diff) &&
-        (!q || el.dataset.title!.includes(q) || el.dataset.tags!.includes(q));
+        (cat === 'all' || el.dataset.cat === cat) &&
+        (level === 'all' || el.dataset.difficulty === level) &&
+        (part === 'all' || el.dataset.part === part) &&
+        (!q || el.dataset.title.includes(q) || el.dataset.tags.includes(q));
       el.hidden = !show;
       if (show) visible++;
     });
-
     groups.forEach((g) => {
       const n = g.querySelectorAll('.tool-item:not([hidden])').length;
       g.hidden = n === 0;
       const c = g.querySelector('[data-group-count]');
       if (c) c.textContent = String(n);
     });
-
-    countEl.textContent = `${visible} tool${visible !== 1 ? 's' : ''}`;
+    countEl.textContent = String(visible);
+    wordEl.textContent = visible === 1 ? 'tool matches' : 'tools match';
     noResultsEl.hidden = visible > 0;
+    tiles.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.cat === cat)));
+    tiles[0].parentElement.classList.toggle('has-pick', cat !== 'all');
+    levels.forEach((l) => l.setAttribute('aria-pressed', String(l.dataset.level === level)));
+    partBtn.hidden = part === 'all';
   }
 
-  function setCat(cat: string) {
-    activeCat = tabs.some((t) => t.dataset.filterCat === cat) ? cat : 'all';
-    tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.filterCat === activeCat)));
-    applyFilters();
-  }
-
-  tabs.forEach((t) => t.addEventListener('click', () => setCat(t.dataset.filterCat!)));
-  searchEl.addEventListener('input', applyFilters);
-  diffEl.addEventListener('change', applyFilters);
+  // Tapping the picked challenge again shows every challenge.
+  tiles.forEach((t) => t.addEventListener('click', () => { cat = cat === t.dataset.cat ? 'all' : t.dataset.cat; apply(); }));
+  levels.forEach((l) => l.addEventListener('click', () => { level = l.dataset.level; apply(); }));
+  searchEl.addEventListener('input', apply);
+  partBtn.addEventListener('click', () => { part = 'all'; apply(); });
   document.getElementById('reset-filters')?.addEventListener('click', () => {
-    searchEl.value = '';
-    diffEl.value = 'all';
-    setCat('all');
+    searchEl.value = ''; cat = 'all'; level = 'all'; part = 'all'; apply();
   });
 
-  // Init from ?cat= URL param
-  setCat(new URLSearchParams(window.location.search).get('cat') ?? 'all');
+  // ?cat= picks a challenge; ?part= (from a tool page's "More Tools" link) narrows to a part of the city.
+  const params = new URLSearchParams(window.location.search);
+  if (tiles.some((t) => t.dataset.cat === params.get('cat'))) cat = params.get('cat');
+  if (partNames[params.get('part')]) {
+    part = params.get('part');
+    document.getElementById('part-name').textContent = partNames[part];
+    document.getElementById('part-pin').innerHTML = partIcons[part];
+  }
+  apply();
 </script>

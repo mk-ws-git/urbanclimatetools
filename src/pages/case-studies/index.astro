@@ -2,15 +2,21 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CaseStudyMap from '../../components/CaseStudyMap.astro';
+import PartChips from '../../components/PartChips.astro';
 import { categoryLabel } from '../../lib/labels.mjs';
+import { PARTS, studyPart } from '../../lib/parts.mjs';
+import { PART_ICONS } from '../../lib/part-icons.mjs';
+import { getCatalogStats } from '../../lib/catalog';
 
 const allStudies = (await getCollection('case-studies')).sort((a, b) => a.data.city.localeCompare(b.data.city));
 
 const continents = ['Africa', 'Asia', 'Europe', 'North America', 'South America', 'Oceania']
   .filter((c) => allStudies.some((s) => s.data.continent === c));
 const themes = ['heat', 'flood', 'coastal', 'green', 'data', 'planning'];
-const countryCount = new Set(allStudies.map((s) => s.data.country)).size;
+const { cityCount, countryCount } = await getCatalogStats();
 const slug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
+const thumb = (src: string) => src.replace(/\/images\/cities\/(.+)\.\w+$/, '/images/cities/thumbs/$1.webp');
+const counts = Object.fromEntries(PARTS.map((p) => [p.id, allStudies.filter((s) => studyPart(s).id === p.id).length]));
 ---
 
 <BaseLayout title="Case Studies" description={`Explore ${allStudies.length} case studies showing how cities around the world have adapted to heat, flooding and sea-level rise.`}>
@@ -20,28 +26,27 @@ const slug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
       <p class="section-label">The evidence</p>
       <h1>What cities have actually done.</h1>
       <p class="lede">
-        {allStudies.length} cities in {countryCount} countries. Each entry leads with one sourced figure,
-        then the project, the lessons and the tools that apply.
+        {cityCount} cities in {countryCount} countries. Each pin shows the part of the city
+        the project changed: its buildings, streets, parks, rivers and coasts, or the whole city.
       </p>
     </header>
 
-    <CaseStudyMap studies={allStudies} />
+    <div class="map-hero">
+      <CaseStudyMap studies={allStudies} showKey={false} />
+      <PartChips counts={counts} total={allStudies.length} />
+    </div>
 
     <div class="controls">
-      <div class="tabs" role="group" aria-label="Filter by continent">
-        <button type="button" class="tab" data-filter-continent="all" aria-pressed="true">Everywhere</button>
-        {continents.map((c) => (
-          <button type="button" class="tab" data-filter-continent={slug(c)} aria-pressed="false">{c}</button>
-        ))}
-      </div>
-      <div class="fields">
-        <input id="cs-search" type="search" placeholder="Search cities" class="input" aria-label="Search case studies by city, country or title" />
-        <select id="filter-theme" class="input" aria-label="Filter by theme">
-          <option value="all">Any challenge</option>
-          {themes.map((t) => <option value={t}>{categoryLabel(t)}</option>)}
-        </select>
-        <p class="meta" id="cs-count" aria-live="polite">{allStudies.length} case studies</p>
-      </div>
+      <input id="cs-search" type="search" placeholder="Search cities" class="input" aria-label="Search case studies by city, country or title" />
+      <select id="filter-theme" class="input" aria-label="Filter by challenge">
+        <option value="all">Any challenge</option>
+        {themes.map((t) => <option value={t}>{categoryLabel(t)}</option>)}
+      </select>
+      <select id="filter-continent" class="input" aria-label="Filter by region">
+        <option value="all">Everywhere</option>
+        {continents.map((c) => <option value={slug(c)}>{c}</option>)}
+      </select>
+      <p class="meta" id="cs-count" aria-live="polite">{allStudies.length} case studies</p>
     </div>
 
     <div class="entry-grid" id="cs-grid">
@@ -49,59 +54,97 @@ const slug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
         <a
           href={`/case-studies/${s.id}`}
           class="entry cs-item"
+          data-part={studyPart(s).id}
           data-continent={slug(s.data.continent)}
           data-themes={s.data.themes.join(' ')}
           data-text={`${s.data.city} ${s.data.country} ${s.data.title}`.toLowerCase()}
         >
-          <span class="meta">{s.data.city}, {s.data.country}</span>
-          {s.data.statValue && <span class="figure-stat">{s.data.statValue}</span>}
-          {s.data.statLabel && <span class="entry-label">{s.data.statLabel}</span>}
-          <span class="entry-title">{s.data.title}</span>
-          <span class="meta themes">{s.data.themes.map((t) => categoryLabel(t)).join(' · ')}</span>
+          {s.data.image && (
+            <img class="cs-thumb" src={thumb(s.data.image)} alt="" loading="lazy" decoding="async" width="480" height="320" />
+          )}
+          <span class="cs-body">
+            <span class="meta">{s.data.city}, {s.data.country}</span>
+            {s.data.statValue && (
+              <span class="cs-stat"><span class="figure-stat">{s.data.statValue}</span>{s.data.statLabel && <span class="entry-label">{s.data.statLabel}</span>}</span>
+            )}
+            <span class="entry-title">{s.data.title}</span>
+            <span class="part-tag"><span class="pin" set:html={PART_ICONS[studyPart(s).id]} /> {studyPart(s).short}</span>
+          </span>
         </a>
       ))}
     </div>
 
     <p id="cs-no-results" class="no-results" hidden>
       No case studies match those filters.
-      <button type="button" class="text-link" id="cs-reset">Clear filters</button>
+      <button type="button" class="text-link" id="cs-reset">Clear Filters</button>
     </p>
+
 
   </div>
 </BaseLayout>
 
 <style>
   .page { padding-bottom: 6rem; }
+  .map-hero { display: flex; flex-direction: column; gap: 0.875rem; margin-bottom: 2rem; }
+  @media (max-width: 640px) { .map-hero > :first-child { margin-inline: -1rem; } }
   .controls {
-    margin: 2.5rem 0 3rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 2.5rem;
+    padding: 0.75rem 0;
     border-top: 1px solid var(--rule);
     border-bottom: 1px solid var(--rule);
-    padding: 0.25rem 0 0.75rem;
   }
-  .fields { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 0.5rem; }
-  .fields .input { width: auto; flex: 0 1 14rem; min-height: 2.75rem; }
-  .fields .meta { margin-left: auto; }
+  .controls .input { width: auto; flex: 1 1 10rem; max-width: 16rem; min-height: 2.75rem; font-size: 1rem; }
+  .controls .meta { margin-left: auto; }
+  @media (max-width: 640px) {
+    .controls .input { max-width: none; flex-basis: 40%; }
+    .controls #cs-search { flex-basis: 100%; }
+  }
   .cs-item[hidden] { display: none; }
-  .themes { margin-top: 0.25rem; }
+  .cs-item { gap: 0; }
+  .cs-thumb { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; margin-bottom: 1rem; background: var(--rule); }
+  .cs-body { display: flex; flex-direction: column; gap: 0.5rem; }
+  .cs-stat { display: flex; flex-direction: column; gap: 0.375rem; }
+  .cs-stat .figure-stat { margin-top: 0.25rem; font-size: 2.5rem; }
+  .cs-item .entry-title { margin-top: 0.25rem; }
+  @media (max-width: 640px) {
+    #cs-grid { gap: 0; }
+    .cs-item { flex-direction: row; align-items: flex-start; gap: 0.875rem; padding: 1rem 0; }
+    .cs-thumb { flex: none; width: 6.5rem; height: 6.5rem; aspect-ratio: auto; margin: 0.125rem 0 0; border-radius: 4px; }
+    .cs-body { gap: 0.25rem; min-width: 0; }
+    .cs-stat { flex-direction: row; align-items: baseline; gap: 0.5rem; }
+    .cs-stat .figure-stat { font-size: 1.375rem; margin: 0; flex: none; }
+    .cs-stat .entry-label { font-size: 0.875rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .cs-item .entry-title { font-size: 0.9375rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .part-tag { margin-top: 0.25rem; font-size: 0.8125rem; }
+  }
+  .part-tag { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 0.75rem; font-size: 0.875rem; color: var(--ink-2); }
+  .part-tag :global(.pin) { width: 22px; height: 22px; border-width: 1.5px; box-shadow: none; }
+  .chip-num { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); }
   .no-results { padding: 4rem 0; color: var(--ink-2); }
 </style>
 
 <script>
   const themeEl = document.getElementById('filter-theme') as HTMLSelectElement;
+  const contEl = document.getElementById('filter-continent') as HTMLSelectElement;
   const searchEl = document.getElementById('cs-search') as HTMLInputElement;
   const countEl = document.getElementById('cs-count')!;
   const noResultsEl = document.getElementById('cs-no-results')!;
   const items = Array.from(document.querySelectorAll<HTMLElement>('.cs-item'));
-  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter-continent]'));
-  let activeContinent = 'all';
+  let activePart = 'all';
 
   function applyFilters() {
     const theme = themeEl.value;
+    const cont = contEl.value;
     const q = searchEl.value.trim().toLowerCase();
     let visible = 0;
     items.forEach((el) => {
       const show =
-        (activeContinent === 'all' || el.dataset.continent === activeContinent) &&
+        (activePart === 'all' || el.dataset.part === activePart) &&
+        (cont === 'all' || el.dataset.continent === cont) &&
         (theme === 'all' || el.dataset.themes!.split(' ').includes(theme)) &&
         (!q || el.dataset.text!.includes(q));
       el.hidden = !show;
@@ -111,18 +154,23 @@ const slug = (c: string) => c.toLowerCase().replace(/\s+/g, '-');
     noResultsEl.hidden = visible > 0;
   }
 
-  function setContinent(c: string) {
-    activeContinent = c;
-    tabs.forEach((t) => t.setAttribute('aria-pressed', String(t.dataset.filterContinent === c)));
-    applyFilters();
-  }
+  const pickPart = (id: string) =>
+    document.querySelector<HTMLButtonElement>(`.pchip[data-part="${id}"]`)?.click();
 
-  tabs.forEach((t) => t.addEventListener('click', () => setContinent(t.dataset.filterContinent!)));
+  document.addEventListener('partchange', (e) => {
+    activePart = (e as CustomEvent<string>).detail;
+    applyFilters();
+  });
   themeEl.addEventListener('change', applyFilters);
+  contEl.addEventListener('change', applyFilters);
   searchEl.addEventListener('input', applyFilters);
   document.getElementById('cs-reset')?.addEventListener('click', () => {
     themeEl.value = 'all';
+    contEl.value = 'all';
     searchEl.value = '';
-    setContinent('all');
+    pickPart('all');
   });
+
+  const part = new URLSearchParams(window.location.search).get('part');
+  if (part && document.querySelector(`.pchip[data-part="${part}"]`)) pickPart(part);
 </script>

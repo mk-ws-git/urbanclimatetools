@@ -1,7 +1,9 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CityFilter from '../../components/CityFilter.astro';
 import { categoryLabel, licenseSummary, difficultyLabel } from '../../lib/labels.mjs';
+import { toolPart } from '../../lib/parts.mjs';
 
 export async function getStaticPaths() {
   const tools = await getCollection('tools');
@@ -22,6 +24,8 @@ const related = allTools.filter((t) => t.data.category === category && t.id !== 
 // Case studies that list this tool
 const usedIn = (await getCollection('case-studies')).filter((s) => s.data.toolsUsed.includes(tool.id));
 
+const part = toolPart(tool);
+
 const resolvedOg = ogImage ?? `/og/tools-${tool.id}.png`;
 ---
 
@@ -37,7 +41,7 @@ const resolvedOg = ogImage ?? `/og/tools-${tool.id}.png`;
       <h1 class="wide">{title}</h1>
       <p class="lede">{tagline}</p>
       <div class="actions">
-        {homepage && <a href={homepage} target="_blank" rel="noreferrer" class="btn-primary">Open the tool</a>}
+        {homepage && <a href={homepage} target="_blank" rel="noreferrer" class="btn-primary">Open the Tool</a>}
         {github && <a href={github} target="_blank" rel="noreferrer" class="btn-secondary">Source on GitHub</a>}
       </div>
     </header>
@@ -51,18 +55,30 @@ const resolvedOg = ogImage ?? `/og/tools-${tool.id}.png`;
       <div><dt class="meta">Entry updated</dt><dd>{String(lastUpdated)}</dd></div>
     </dl>
 
-    <section class="io" aria-label="Inputs and outputs">
-      <div>
-        <h2 class="text-sm meta">You bring</h2>
-        <ul>
-          {dataInputs.map((inp) => <li>{inp}</li>)}
-        </ul>
+    <section class="flow" aria-label="How it works: what you bring, what the tool does, what you get" data-flow>
+      <div class="flow-track" data-flow-track>
+        <div class="step" id="step-bring" data-step="0">
+          <p class="step-num"><span>1</span> You bring</p>
+          <ul>{dataInputs.map((inp) => <li>{inp}</li>)}</ul>
+        </div>
+        <div class="step step-tool" id="step-tool" data-step="1">
+          <p class="step-num"><span>2</span> {title}</p>
+          <p class="step-what">{tagline}</p>
+          <p class="step-meta">{difficultyLabel(difficulty)} · {licenseSummary(license)}</p>
+        </div>
+        <div class="step step-out" id="step-get" data-step="2">
+          <p class="step-num"><span>3</span> You get</p>
+          <ul>{outputs.map((out) => <li>{out}</li>)}</ul>
+        </div>
       </div>
-      <div class="io-out">
-        <h2 class="text-sm meta">You get</h2>
-        <ul>
-          {outputs.map((out) => <li>{out}</li>)}
-        </ul>
+      <div class="flow-nav" role="group" aria-label="Steps">
+        <button type="button" class="flow-btn" data-go="-1" aria-label="Previous step">←</button>
+        <span class="dots">
+          {['You bring', title, 'You get'].map((l, i) => (
+            <button type="button" class="dot" data-dot={i} aria-label={`Step ${i + 1}: ${l}`} aria-current={i === 0 ? 'step' : undefined}></button>
+          ))}
+        </span>
+        <button type="button" class="flow-btn" data-go="1" aria-label="Next step">→</button>
       </div>
     </section>
 
@@ -76,8 +92,17 @@ const resolvedOg = ogImage ?? `/og/tools-${tool.id}.png`;
         )}
       </article>
 
-      {usedIn.length > 0 && (
-        <aside class="side" data-pagefind-ignore>
+      <aside class="side" data-pagefind-ignore>
+        <div>
+          <h2 class="text-sm meta where-h">Where it works</h2>
+          <CityFilter
+            mode="locator"
+            active={part.id}
+            moreHref={`/tools?part=${part.id}`}
+            moreLabel={`More Tools: ${part.short}`}
+          />
+        </div>
+        {usedIn.length > 0 && (
           <div>
             <h2 class="text-sm meta">Seen in</h2>
             {usedIn.slice(0, 6).map((s) => (
@@ -90,8 +115,8 @@ const resolvedOg = ogImage ?? `/og/tools-${tool.id}.png`;
               <a href="/case-studies" class="text-link">And {usedIn.length - 6} more case studies</a>
             )}
           </div>
-        </aside>
-      )}
+        )}
+      </aside>
     </div>
 
     {related.length > 0 && (
@@ -122,20 +147,95 @@ const resolvedOg = ogImage ?? `/og/tools-${tool.id}.png`;
   .sheet-link { text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 4px; }
   .sheet-link:hover { text-decoration-color: var(--accent); }
 
-  .io {
+  /* You bring → the tool → you get. Side by side on wide screens; a swipeable
+     row of three cards on a phone, with arrows and dots to step through. */
+  .flow { padding: 2.5rem 0; border-bottom: 1px solid var(--rule); }
+  .flow-track {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: 2rem 4rem;
-    padding: 2.5rem 0;
-    border-bottom: 1px solid var(--rule);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem;
   }
-  .io ul { margin-top: 0.75rem; }
-  .io li {
-    padding: 0.625rem 0;
-    border-top: 1px solid var(--rule);
-    font-size: 1.0625rem;
+  .step {
+    position: relative;
+    padding: 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    background: var(--surface);
   }
-  .io-out li { color: var(--green); }
+  .step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -1.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--accent);
+    font-size: 1.25rem;
+  }
+  .step-tool { border-color: var(--accent-solid); background: color-mix(in srgb, var(--accent-solid) 12%, var(--surface)); }
+  .step-num { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 1.0625rem; line-height: 1.25; }
+  .step-num span {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .step ul { margin-top: 0.75rem; }
+  .step li { padding: 0.5rem 0; border-top: 1px solid var(--rule); }
+  .step-out li { color: var(--green); }
+  .step-what { margin-top: 0.75rem; color: var(--ink-2); }
+  .step-meta { margin-top: 0.75rem; font-size: 0.875rem; color: var(--ink-3); }
+  .flow-nav { display: none; }
+
+  @media (max-width: 760px) {
+    .flow-track {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      margin-inline: -1rem;
+      padding-inline: 1rem;
+      scroll-padding-inline: 1rem;
+    }
+    .flow-track::-webkit-scrollbar { display: none; }
+    .step { flex: 0 0 85%; min-width: 0; scroll-snap-align: start; }
+    .step:not(:last-child)::after { display: none; }
+    .flow-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 0.75rem; }
+    .flow-btn {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--ink-3);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1.125rem;
+      cursor: pointer;
+    }
+    .flow-btn:disabled { opacity: 0.35; cursor: default; }
+    .dots { display: flex; }
+    .dot { width: 28px; height: 44px; border: 0; background: none; cursor: pointer; position: relative; }
+    .dot::before {
+      content: '';
+      position: absolute;
+      inset: 50% auto auto 50%;
+      width: 8px;
+      height: 8px;
+      margin: -4px 0 0 -4px;
+      border-radius: 50%;
+      background: var(--rule);
+    }
+    .dot[aria-current='step']::before { background: var(--accent-solid); width: 10px; height: 10px; margin: -5px 0 0 -5px; }
+  }
+
+  .where-h { margin-bottom: 0.75rem; }
 
   .body {
     display: flex;
@@ -161,3 +261,32 @@ const resolvedOg = ogImage ?? `/og/tools-${tool.id}.png`;
   .more { padding-bottom: 6rem; }
   .more .group-head { align-items: center; }
 </style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-flow]').forEach((flow) => {
+    const track = flow.querySelector<HTMLElement>('[data-flow-track]')!;
+    const steps = Array.from(flow.querySelectorAll<HTMLElement>('[data-step]'));
+    const dots = Array.from(flow.querySelectorAll<HTMLButtonElement>('[data-dot]'));
+    const [prev, next] = Array.from(flow.querySelectorAll<HTMLButtonElement>('[data-go]'));
+    let current = 0;
+    const show = (i: number) => {
+      current = i;
+      dots.forEach((d, j) => (j === i ? d.setAttribute('aria-current', 'step') : d.removeAttribute('aria-current')));
+      prev.disabled = i === 0;
+      next.disabled = i === steps.length - 1;
+    };
+    const go = (i: number) => {
+      const s = steps[Math.max(0, Math.min(steps.length - 1, i))];
+      track.scrollTo({ left: s.offsetLeft - track.offsetLeft - 16, behavior: 'smooth' });
+    };
+    prev.addEventListener('click', () => go(current - 1));
+    next.addEventListener('click', () => go(current + 1));
+    dots.forEach((d, j) => d.addEventListener('click', () => go(j)));
+    // Keep the dots in step with swiping.
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) show(steps.indexOf(e.target as HTMLElement)); });
+    }, { root: track, threshold: 0.6 });
+    steps.forEach((s) => seen.observe(s));
+    show(0);
+  });
+</script>

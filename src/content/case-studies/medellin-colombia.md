@@ -19,6 +19,57 @@ imageAlt: "El Poblado neighbourhood in Medellín"
 imageCredit: "Photo: Daniel-1-1, CC BY 3.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:El_Poblado_Medell%C3%ADn.jpg"
 published: "2026-07-22"
+diagram:
+  title: Green corridors through a hot valley
+  intro: 'From 2016 Medellín turned roads and waterways into green corridors: many small sites instead of one big park.'
+  states:
+  - id: before
+    label: Hot Corridor
+    kind: problem
+    status: Before 2016
+    caption: Heat and air pollution build up in the dense valley core.
+    show:
+    - sun
+    - heat-haze
+    - cars
+    - asphalt
+    labels:
+    - at: street
+      text: Heat builds up
+      tone: hot
+    spots:
+    - at: street
+      title: Hard streets
+      text: Roads and pavements soak up the sun.
+    - at: sky
+      title: A valley traps air
+      text: The valley shape holds heat and pollution over the centre.
+  - id: after
+    label: Green Corridor
+    kind: now
+    status: City reporting
+    figure: ~2 °C
+    caption: lower temperatures reported by local government three years in. This is city reporting, not a peer-reviewed study.
+    show:
+    - sun
+    - cool-air
+    - cars
+    - street-trees
+    - rain-garden
+    - park
+    labels:
+    - at: open
+      text: Native planting
+    spots:
+    - at: street
+      title: 30+ corridors
+      text: About 65 hectares along roads and waterways.
+    - at: verge
+      title: 12,500 trees and palms
+      text: The first planting, in layers of native species for shade and habitat.
+    - at: far
+      title: More is projected
+      text: C40 projects a further 4 to 5 °C as trees mature, but that is a projection.
 ---
 
 ## Background
@@ -33,7 +84,7 @@ Medellín sits in a valley, so heat and air pollution build up in its dense core
 
 ## Results
 
-Local government data report about 2°C lower temperatures three years after the programme began, and one official cited drops of more than 3°C in some zones. C40's Cities100 profile also projects a further 4 to 5°C decrease over 28 years as trees mature, but that is a projection. The cooling figure comes mainly from city and press reporting rather than a published peer-reviewed study, and a full air-quality evaluation was not yet available.
+Local government data report about 2°C lower temperatures three years after the programme began, and one official cited drops of more than 3°C in some zones. C40's Cities100 profile also projects a further 4 to 5°C decrease over 28 years as trees mature, but that is a projection. The cooling figure comes mainly from city and press reporting rather than a peer-reviewed study, and no full air-quality evaluation has been published.
 
 ## Lessons
 
