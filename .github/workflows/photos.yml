@@ -32,6 +32,10 @@ jobs:
           PHOTO_LIST: ${{ inputs.list }}
         run: node scripts/fetch-city-photos.mjs
 
+      - name: Make list thumbnails
+        if: inputs.list == ''
+        run: node scripts/make-thumbs.mjs
+
       - name: Commit any new photos
         if: inputs.list == ''
         run: |
