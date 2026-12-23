@@ -9,9 +9,9 @@
     { "id": "planning", "label": "Planning & Policy",   "description": "Municipal planning frameworks and investment tools",  "icon": "building" }
   ],
   "climateMetrics": [
-    { "label": "Global mean temperature anomaly (2023)", "value": "+1.45°C",   "source": "NOAA/NASA", "trend": "up" },
-    { "label": "Cities facing high heat risk by 2050",   "value": "970+",      "source": "C40 Cities", "trend": "up" },
-    { "label": "Urban population exposed to flooding",   "value": "1 billion", "source": "World Bank", "trend": "up" },
-    { "label": "Green infrastructure ROI (avg)",         "value": "3–6×",      "source": "OECD", "trend": "stable" }
+    { "label": "Global mean temperature above pre-industrial (2025)", "value": "+1.44°C", "source": "WMO, State of the Global Climate 2025", "url": "https://wmo.int/media/press-release/wmo-confirms-2025-was-one-of-warmest-years-record", "trend": "up" },
+    { "label": "Cities with average summer highs of 35°C by 2050", "value": "970", "source": "C40 Cities (2018)", "url": "https://www.c40.org/other/the-future-we-don-t-want-for-cities-the-heat-is-on", "trend": "up" },
+    { "label": "People exposed to a 1-in-100-year flood", "value": "1.81 billion", "source": "World Bank (Rentschler et al., 2022)", "url": "https://www.nature.com/articles/s41467-022-30725-6", "trend": "up" },
+    { "label": "Return on adaptation investment (benefit-cost ratio)", "value": "2–10×", "source": "Global Commission on Adaptation (2019)", "url": "https://www.wri.org/news/2019/09/global-leaders-call-urgent-action-climate-adaptation-commission-finds-adaptation-can", "trend": "stable" }
   ]
 }
