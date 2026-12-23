@@ -18,6 +18,45 @@ imageAlt: "Mexico City's Reforma skyline above the tree canopy of Chapultepec Pa
 imageCredit: "Photo: Jonathan Salvador, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Mexico_City_Reforma_skyline.jpg"
 published: "2026-07-22"
+diagram:
+  title: Catching rain on every roof
+  intro: Built on a drained lake bed, Mexico City both floods and runs dry, and over-pumping makes it sink.
+  states:
+  - id: before
+    label: Pumped Dry
+    kind: problem
+    status: The problem
+    caption: Groundwater over-extraction causes subsidence of up to 50 cm a year, cracking pipes and buildings, while aquifers run low.
+    show:
+    - rain
+    - well
+    - aquifer-low
+    - sinking
+    labels:
+    - at: ground
+      text: Aquifer running low
+      tone: water
+  - id: after
+    label: Rain Harvest
+    kind: now
+    status: Cosecha de Lluvia, since 2019
+    figure: 62,700+
+    caption: household rainwater systems installed by October 2023, prioritising water-stressed, lower-income boroughs.
+    show:
+    - rain
+    - rain-tank
+    - aquifer
+    labels:
+    - at: homes
+      text: Rain to tank
+      tone: water
+    spots:
+    - at: verge
+      title: Less pressure on the aquifer
+      text: Stored roof water is filtered for household use, so less is pumped from below.
+    - at: ground
+      title: Not a silver bullet
+      text: The deeper subsidence and infrastructure problems need longer-term fixes too.
 ---
 
 ## Background

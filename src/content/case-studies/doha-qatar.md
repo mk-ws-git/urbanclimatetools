@@ -19,6 +19,48 @@ imageAlt: "Skyline, Doha, Qatar"
 imageCredit: "Photo: Zairon, CC BY 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Doha_Skyline_03.jpg"
 published: "2026-10-29"
+diagram:
+  title: Cooling with machines or with nature
+  intro: Summer in Doha regularly passes 45 °C. The city relies on mechanical cooling and is testing nature-based options.
+  states:
+  - id: now
+    label: Air Conditioning
+    kind: now
+    status: Today
+    caption: Air conditioning uses about 80% of Qatar’s electricity. It cools indoors but adds energy demand and waste heat. Shaded, cooled park routes let people walk outdoors in summer.
+    show:
+    - sun
+    - heat-haze
+    - ac-units
+    - cooled-path
+    labels:
+    - at: street
+      text: Waste heat
+      tone: hot
+    spots:
+    - at: open
+      title: Cooled park routes
+      text: The public works authority Ashghal built shaded, actively cooled walking and jogging routes in parks.
+  - id: green
+    label: Nature-Based
+    kind: goal
+    status: Modelled, not yet measured
+    figure: '>4 °C'
+    caption: lower peak air temperature in HBKU modelling of green roofs and facades, street trees and a park, plus over 20% lower building cooling demand.
+    show:
+    - sun
+    - green-roof
+    - green-facade
+    - street-trees
+    - park
+    - cool-air
+    labels:
+    - at: roof
+      text: Green roof
+    spots:
+    - at: verge
+      title: A model, not a result
+      text: These gains are modelled rather than measured on the ground.
 ---
 
 ## Background

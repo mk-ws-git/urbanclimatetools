@@ -10,6 +10,7 @@
 - [ ] All links load
 - [ ] Photo is CC BY, CC BY-SA, CC0 or public domain, with credit in frontmatter and `docs/IMAGE-CREDITS.md`
 - [ ] No guessed data
+- [ ] Case study has a `diagram:` that follows `docs/DIAGRAMS.md` (kit features only, figures from the page)
 - [ ] `npm run build` is clean
 - [ ] Uncertainties are stated on the page, not hidden
 

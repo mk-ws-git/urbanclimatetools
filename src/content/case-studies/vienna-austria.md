@@ -18,6 +18,48 @@ imageAlt: "Ivy-covered facade and green roof of a courtyard building in Vienna"
 imageCredit: "Photo: WWWeb.pix, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Fassadenbegr%C3%BCnung_im_WUK_2025-09.jpg"
 published: "2026-07-22"
+diagram:
+  title: Cool streets across the whole city
+  intro: Vienna uses many small, repeatable measures in public space rather than one flagship project.
+  states:
+  - id: before
+    label: Hot Street
+    kind: problem
+    status: Summer heat
+    caption: Vienna is warming quickly, and summer heat is intensifying.
+    show:
+    - sun
+    - heat-haze
+    - cars
+    - asphalt
+    labels:
+    - at: street
+      text: Hot asphalt
+      tone: hot
+  - id: after
+    label: Cool Street
+    kind: now
+    status: Measured effect
+    figure: 1.2 °C
+    caption: daytime cooling from street trees, and over 2 °C in shaded spots. Trees were the single most effective measure.
+    show:
+    - sun
+    - cool-air
+    - people
+    - street-trees
+    - mist
+    - fountain
+    - park
+    spots:
+    - at: street
+      title: Mist on demand
+      text: Sensors release spray-cooling above a set temperature; there are about 100 mist installations.
+    - at: verge
+      title: Water and shade
+      text: About 1,600 drinking fountains and 22 cool zones open in summer.
+    - at: open
+      title: 4,500 trees a year
+      text: With a goal of green space within 250 metres of everyone.
 ---
 
 ## Background

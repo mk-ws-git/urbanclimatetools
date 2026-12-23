@@ -2,7 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CityFilter from '../../components/CityFilter.astro';
-import CopenhagenCloudburst from '../../components/diagrams/CopenhagenCloudburst.astro';
+import CaseDiagram from '../../components/CaseDiagram.astro';
 import { categoryLabel } from '../../lib/labels.mjs';
 import { studyPart } from '../../lib/parts.mjs';
 import { PART_ICONS } from '../../lib/part-icons.mjs';
@@ -13,6 +13,9 @@ export async function getStaticPaths() {
 }
 
 const { study } = Astro.props;
+if (!study.data.diagram) {
+  console.warn(`Case study "${study.id}" has no diagram; add one following docs/DIAGRAMS.md`);
+}
 const { Content } = await render(study);
 const {
   city, country, continent, title, tagline, themes, toolsUsed,
@@ -83,7 +86,7 @@ const resolvedOg = ogImage ?? `/og/case-studies-${study.id}.png`;
       <div><dt class="meta">Relevant tools</dt><dd>{toolsUsed.length}</dd></div>
     </dl>
 
-    {study.id === 'copenhagen-denmark' && <CopenhagenCloudburst />}
+    {study.data.diagram && <CaseDiagram diagram={study.data.diagram} />}
 
     <div class="body">
       <article>

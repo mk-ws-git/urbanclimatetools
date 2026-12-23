@@ -19,6 +19,45 @@ imageAlt: "Marina Bay and the Singapore skyline at dusk"
 imageCredit: "Photo: Benh LIEU SONG (Flickr), CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Singapore_Marina_Bay_Dusk_2018-02-27.jpg"
 published: "2026-07-22"
+diagram:
+  title: Greenery up the buildings
+  intro: In dense, tropical Singapore, rooftops and walls are space for plants.
+  states:
+  - id: before
+    label: Bare Buildings
+    kind: problem
+    status: Constant heat
+    caption: Heat is a constant stressor in the dense city-state.
+    show:
+    - sun
+    - heat-haze
+    - hot-roof
+    labels:
+    - at: street
+      text: Urban heat
+      tone: hot
+  - id: after
+    label: Skyrise Greenery
+    kind: goal
+    status: Target for 2030
+    figure: 200 ha
+    caption: of skyrise greenery targeted by NParks, with a scheme co-funding up to 50% of rooftop and vertical greenery on existing buildings.
+    show:
+    - sun
+    - cool-air
+    - green-roof
+    - green-facade
+    - park
+    labels:
+    - at: roof
+      text: Rooftop greenery
+    spots:
+    - at: verge
+      title: Vertical greenery
+      text: 'Walls count too: the 2009 incentive covers vertical greenery.'
+    - at: open
+      title: Up to 1.6 °C cooler
+      text: NParks found high tree cover (around 80%) can cool air by up to 1.6 °C at 6 pm.
 ---
 
 ## Background

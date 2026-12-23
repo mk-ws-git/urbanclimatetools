@@ -18,6 +18,49 @@ imageAlt: "Pedestrianised Superilla street in Sant Antoni, Barcelona, with trees
 imageCredit: "Photo: Cataleirxs, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Superilla_del_barri_de_Sant_Antoni%2C_Barcelona.jpg"
 published: "2026-07-22"
+diagram:
+  title: Giving streets back to people
+  intro: A superblock groups nine city blocks and keeps through-traffic on the outside streets.
+  states:
+  - id: before
+    label: Through Traffic
+    kind: problem
+    status: The Eixample grid
+    caption: Dense streets with little greenery and some of Europe’s worst traffic pollution and noise.
+    show:
+    - sun
+    - cars
+    - heat-haze
+    - asphalt
+    labels:
+    - at: street
+      text: Traffic, NO₂, noise
+      tone: hot
+  - id: after
+    label: Superblock
+    kind: now
+    status: Sant Antoni superblock
+    figure: ~25%
+    caption: drop in NO₂ measured within a year, with sharp falls in interior traffic and less noise, while local shops held up or improved.
+    show:
+    - sun
+    - people
+    - street-trees
+    - rain-garden
+    - park
+    labels:
+    - at: verge
+      text: Permeable ground
+    spots:
+    - at: street
+      title: Junctions become plazas
+      text: Motor traffic is limited to the perimeter streets.
+    - at: open
+      title: Green axes
+      text: The plan converts one in three Eixample streets into linear parks.
+    - at: homes
+      title: Who benefits
+      text: Cities need to watch for traffic displacement and green gentrification.
 ---
 
 ## Background

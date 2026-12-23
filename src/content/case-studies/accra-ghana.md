@@ -19,6 +19,50 @@ imageAlt: "Cityscape of Accra, Ghana"
 imageCredit: "Photo: Alexandre Ultré, CC BY-SA 3.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Accra_11_%28117437945%29.jpeg"
 published: "2026-10-29"
+diagram:
+  title: Unblocking the Odaw channel
+  intro: Much of Accra drains through the Odaw river to the sea. Silt, waste and building on the floodplain have choked it.
+  states:
+  - id: before
+    label: Choked Channel
+    kind: problem
+    status: Floods most rainy seasons
+    caption: The Odaw channel is heavily silted and full of solid waste, so heavy rain backs up into the streets. In June 2015 flooding and a fuel-station fire killed more than 150 people.
+    show:
+    - rain
+    - river-silted
+    - flood-street
+    - pipe
+    labels:
+    - at: street
+      text: Flooded street
+      tone: water
+    spots:
+    - at: water
+      title: Silt and waste
+      text: Debris and encroachment on the floodplain are what defeat the drains.
+  - id: after
+    label: Dredged Channel
+    kind: now
+    status: In progress, to end of 2027
+    figure: ~40%
+    caption: of the Odaw channel dredged so far under the World Bank-financed GARID programme, alongside new drains and waste equipment for 17 local assemblies.
+    show:
+    - rain
+    - river-wide
+    - pipe
+    - alert
+    labels:
+    - at: water
+      text: Wider, cleared channel
+      tone: water
+    spots:
+    - at: sky
+      title: Early warning
+      text: A citywide flood early-warning system is a 2027 target.
+    - at: open
+      title: Not yet measured
+      text: Independent evaluation of flood-damage reduction is not yet available.
 ---
 
 ## Background

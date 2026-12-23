@@ -18,6 +18,44 @@ imageAlt: "Aerial view of Freetown, Sierra Leone, between green hills and the es
 imageCredit: "Photo: David Hond, CC BY 2.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Freetown-aerialview.jpg"
 published: "2026-07-22"
+diagram:
+  title: Paying for trees that survive
+  intro: Freetown lost an estimated 70% of its tree cover, worsening heat, landslides and floods.
+  states:
+  - id: before
+    label: Trees Lost
+    kind: past
+    status: '2017'
+    caption: Floods and landslides killed around 1,000 people. Lost tree cover left hillsides bare.
+    show:
+    - rain
+    - stumps
+    - landslide
+    - flood-street
+    labels:
+    - at: open
+      text: Bare slopes
+  - id: after
+    label: Treetown
+    kind: now
+    status: Launched 2020
+    figure: 1M
+    caption: trees on course to be planted by 2024, with survival above 80%.
+    show:
+    - rain
+    - saplings
+    - tree-tags
+    - data
+    labels:
+    - at: open
+      text: Geotagged trees
+    spots:
+    - at: verge
+      title: Pay to grow
+      text: Community tree guardians are paid as trees survive and grow, not just when planted.
+    - at: far
+      title: Digital tracking
+      text: Each tree is geotagged, and impact tokens channel results-based finance to growers.
 ---
 
 ## Background

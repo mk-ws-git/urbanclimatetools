@@ -19,6 +19,46 @@ imageAlt: "Aerial view of downtown Phoenix looking northeast"
 imageCredit: "Photo: DPPed, CC BY-SA 3.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Downtown_Phoenix_Aerial_Looking_Northeast.jpg"
 published: "2026-07-22"
+diagram:
+  title: A city office for heat
+  intro: Phoenix regularly passes 43 °C (110 °F). After nearly 500 heat deaths in 2020, it created a heat office.
+  states:
+  - id: before
+    label: No Lead Office
+    kind: past
+    status: '2020'
+    figure: ~500
+    caption: heat deaths in 2020 that prompted the city to act.
+    show:
+    - sun
+    - heat-haze
+    - hot-inside
+    - people
+    labels:
+    - at: street
+      text: 43 °C and above
+      tone: hot
+  - id: after
+    label: Heat Office
+    kind: now
+    status: Since 2021
+    caption: A $2.8 million Office of Heat Response and Mitigation runs 112 cooling centres, 56 hydration stations and a cool pavement programme.
+    show:
+    - sun
+    - heat-haze
+    - officer
+    - cooling-centre
+    - cool-pavement
+    labels:
+    - at: street
+      text: Cool pavement
+    spots:
+    - at: homes
+      title: Cooling centres
+      text: A later study questioned whether they reduce deaths; the city lacks staff to evaluate use.
+    - at: open
+      title: Cool pavement test
+      text: It lowers surface heat but raised the radiant heat people feel by about 5.5 °F (ASU study).
 ---
 
 ## Background

@@ -19,6 +19,52 @@ imageAlt: "Philadelphia Skyline from ​Schuylkill River"
 imageCredit: "Photo: 颐园居, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Philadelphia_skyline_20240528_%28cropped%29.jpg"
 published: "2026-10-29"
+diagram:
+  title: Keeping rain out of the sewers
+  intro: Philadelphia’s combined sewers carry rain and sewage together, so heavy rain overflows into the rivers.
+  states:
+  - id: before
+    label: Sewer Overflow
+    kind: problem
+    status: Combined sewers
+    caption: Heavy rain triggers overflows that send untreated flows into the Schuylkill and Delaware rivers.
+    show:
+    - rain
+    - pipe
+    - sewer-overflow
+    - river
+    - asphalt
+    labels:
+    - at: water
+      text: Untreated overflow
+    spots:
+    - at: pipe
+      title: The grey option
+      text: Much larger storage tunnels would have cost far more and done nothing else for the city.
+  - id: after
+    label: Green City
+    kind: chosen
+    status: Green City, Clean Waters, 2011
+    figure: 85%
+    caption: targeted cut in sewer-overflow volume by 2036, using rain gardens, tree trenches, porous paving and green roofs.
+    show:
+    - rain
+    - pipe
+    - green-roof
+    - rain-garden
+    - street-trees
+    - river
+    labels:
+    - at: water
+      text: Cleaner river
+      tone: water
+    spots:
+    - at: verge
+      title: Greened acres
+      text: Progress is counted in acres whose first inch of runoff is managed. The 2016 targets were surpassed.
+    - at: street
+      title: Thousands of small assets
+      text: Each one has to be inspected and maintained for decades.
 ---
 
 ## Background

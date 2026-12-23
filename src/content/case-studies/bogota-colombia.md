@@ -19,6 +19,43 @@ imageAlt: "View of Bogotá, Colombia"
 imageCredit: "Photo: Pedro Szekely from Los Angeles, USA, CC BY-SA 2.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Bogota%2C_Colombia_%2836668708290%29.jpg"
 published: "2026-07-22"
+diagram:
+  title: Planting trees where people live
+  intro: Bogotá’s climate plan aims to plant 670,000 trees, but trees are spread very unevenly across the city.
+  states:
+  - id: before
+    label: Few Trees
+    kind: problem
+    status: Bosa, southwest Bogotá
+    caption: In Bosa about seven residents share a tree, while Santa Fe has roughly two trees per resident.
+    show:
+    - cars
+    - stumps
+    - asphalt
+    labels:
+    - at: open
+      text: 7 residents per tree
+    spots:
+    - at: street
+      title: Motorways next to homes
+      text: Recent projects plant trees as a buffer between motorways and homes.
+  - id: after
+    label: Planting Plan
+    kind: now
+    status: By July 2023
+    figure: 401,000
+    caption: trees planted toward the 670,000 target, plus a strategy for 21 urban forests of native species on about 452 hectares.
+    show:
+    - cars
+    - street-trees
+    - forest
+    labels:
+    - at: open
+      text: Native urban forest
+    spots:
+    - at: verge
+      title: Who gets the trees
+      text: Tracking survival and cooling by locality shows whether planting reduces inequality; those results were not found.
 ---
 
 ## Background

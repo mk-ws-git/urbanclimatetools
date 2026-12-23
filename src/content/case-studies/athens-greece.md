@@ -18,6 +18,50 @@ imageAlt: "View across the dense rooftops of Athens towards Mount Lycabettus"
 imageCredit: "Photo: Tomisti, CC BY-SA 3.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Athens_panorama_from_Acropolis_2.jpg"
 published: "2026-07-22"
+diagram:
+  title: Treating heat like a storm
+  intro: Athens appointed Europe’s first Chief Heat Officer in 2021 to coordinate the city’s response to extreme heat.
+  states:
+  - id: before
+    label: Silent Killer
+    kind: problem
+    status: Before 2021
+    caption: Heat kills quietly and rarely makes headlines the way storms do, so people did not prepare for it.
+    show:
+    - sun
+    - heat-haze
+    - hot-inside
+    - people
+    labels:
+    - at: street
+      text: Unnamed heatwave
+      tone: hot
+  - id: after
+    label: Named & Ranked
+    kind: now
+    status: Since 2021
+    figure: 1st
+    caption: Chief Heat Officer in Europe, Eleni Myrivili, who led a heat categorisation system and a pilot to name heatwaves.
+    show:
+    - sun
+    - heat-haze
+    - officer
+    - alert
+    - street-trees
+    - park
+    labels:
+    - at: open
+      text: Pocket parks, trees
+    spots:
+    - at: sky
+      title: Heatwave categories
+      text: Heatwaves are ranked by threat level, like hurricane categories, using heat, humidity and health data.
+    - at: verge
+      title: A lead officer
+      text: A dedicated officer coordinates the citywide response; the role is now copied worldwide.
+    - at: ground
+      title: Hadrian Aqueduct
+      text: The ancient aqueduct is being restored to supply non-potable water for irrigation and cooling.
 ---
 
 ## Background

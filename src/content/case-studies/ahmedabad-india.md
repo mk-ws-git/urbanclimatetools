@@ -18,6 +18,54 @@ imageAlt: "Busy market street in Ahmedabad's old city with the Bhadra Fort tower
 imageCredit: "Photo: Ninara, CC BY 2.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Historic_City_of_Ahmedabad_%2852688850567%29.jpg"
 published: "2026-07-22"
+diagram:
+  title: Warning people before the heat
+  intro: After a deadly 2010 heatwave, Ahmedabad built South Asia’s first city Heat Action Plan.
+  states:
+  - id: before
+    label: No Plan
+    kind: past
+    status: May 2010
+    caption: A heatwave pushed Ahmedabad above 46 °C and caused a sharp spike in deaths.
+    show:
+    - sun
+    - heat-haze
+    - hot-roof
+    - hot-inside
+    - people
+    labels:
+    - at: street
+      text: Above 46 °C
+      tone: hot
+    spots:
+    - at: homes
+      title: Hot homes
+      text: Without warning or support, people faced the heat on their own.
+  - id: after
+    label: Heat Action Plan
+    kind: now
+    status: Since 2013
+    figure: 1,190
+    caption: fewer deaths per year after the plan began, a peer-reviewed evaluation estimated. India now has heat action plans in dozens of cities and states.
+    show:
+    - sun
+    - heat-haze
+    - cool-roof
+    - cooling-centre
+    - alert
+    labels:
+    - at: roof
+      text: Cool roof
+    spots:
+    - at: sky
+      title: Colour-coded alerts
+      text: Heat alerts go to hospitals, media and the public days in advance.
+    - at: homes
+      title: Cooling spaces
+      text: Temples, malls and public buildings open as cooling spaces, and water distribution is scaled up.
+    - at: street
+      title: Trained health workers
+      text: Front-line staff learn to recognise and treat heat illness.
 ---
 
 ## Background

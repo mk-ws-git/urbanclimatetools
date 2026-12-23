@@ -19,6 +19,47 @@ imageAlt: "Aerial view of Amsterdam's concentric canals"
 imageCredit: "Photo: Andrés Barrios, CC BY-SA 4.0, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:Imagen_de_los_canales_conc%C3%A9ntricos_en_%C3%81msterdam.png"
 published: "2026-07-22"
+diagram:
+  title: Roofs that hold the rain
+  intro: Rooftops are a large, mostly unused surface, so Amsterdam uses them against flooding, drought and heat.
+  states:
+  - id: before
+    label: Bare Roof
+    kind: problem
+    status: Most roofs today
+    caption: About 60% of Amsterdam’s roof area is suitable for greening, yet only about 4% is used. Rain runs straight off into the drains.
+    show:
+    - rain
+    - pipe
+    - flood-street
+    labels:
+    - at: roof
+      text: Bare roof
+    spots:
+    - at: street
+      title: Runoff
+      text: Rain from bare roofs goes straight into the street and sewers.
+  - id: after
+    label: Blue-Green Roof
+    kind: now
+    status: RESILIO, 2018 to 2022
+    figure: 10,000 m²
+    caption: of smart blue-green roofs installed on housing association and private homes by the city, the water authority Waternet and housing corporations.
+    show:
+    - rain
+    - blue-roof
+    - pipe
+    labels:
+    - at: roof
+      text: Water held on roof
+      tone: water
+    spots:
+    - at: homes
+      title: Subsidies
+      text: Summaries report support of up to 50% of cost, with a minimum area of 30 m²; check current municipal rules.
+    - at: street
+      title: What limits uptake
+      text: Inconsistent subsidy availability makes housing associations reluctant to commit.
 ---
 
 ## Background

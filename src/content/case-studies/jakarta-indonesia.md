@@ -19,6 +19,46 @@ imageAlt: "People wade through flooded streets in Jakarta, with a monument and o
 imageCredit: "Photo: VOA Indonesian Service, Public domain, via Wikimedia Commons"
 imageCreditUrl: "https://commons.wikimedia.org/wiki/File:VOA_People_walk_through_Jakarta%27s_flooded_streets.jpg"
 published: "2026-10-29"
+diagram:
+  title: A sinking city behind a sea wall
+  intro: Jakarta’s land is sinking, mainly because so much groundwater is pumped out.
+  states:
+  - id: cause
+    label: Pumping Water
+    kind: problem
+    status: The cause
+    figure: 3.5 cm
+    caption: average sinking a year (BRIN estimate), with parts of the city down up to 4 metres over four decades. Piped water reaches only a little over a quarter of households.
+    show:
+    - sea
+    - well
+    - aquifer-low
+    - sinking
+    labels:
+    - at: open
+      text: Ground sinking
+      tone: hot
+    spots:
+    - at: ground
+      title: Groundwater pumping
+      text: Households, offices and industry pump groundwater; limits cover small areas and enforcement is lax.
+  - id: response
+    label: Sea Wall
+    kind: now
+    status: Planned, status unconfirmed
+    caption: A giant sea wall is planned along the north coast, with costs estimated as high as $60 billion. Critics say it does not stop the sinking.
+    show:
+    - sea-high
+    - sea-wall
+    - well
+    - sinking
+    labels:
+    - at: far
+      text: Sea wall
+    spots:
+    - at: homes
+      title: Piped water by 2030
+      text: The city says piped water will reach everyone by 2030, cutting the need for groundwater.
 ---
 
 ## Background
