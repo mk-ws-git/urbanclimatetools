@@ -58,7 +58,7 @@ export const CITY_PARTS = [
     lede: 'Plans, maps, data and the people in charge: the work that decides where everything else goes.',
     helps: ['Heat', 'Flooding', 'Water supply', 'Planning'],
     pos: [27.4, 16.93],
-    studies: ['ahmedabad-india', 'athens-greece', 'phoenix-usa', 'cape-town-south-africa', 'copenhagen-denmark'],
+    studies: ['ahmedabad-india', 'athens-greece', 'phoenix-usa', 'cape-town-south-africa', 'copenhagen-denmark', 'stuttgart-germany'],
     tools: [
       'climate-adapt', 'thinkhazard', 'copernicus-c3s', 'qgis', 'climate-just', 'climate-central',
       'climate-resilience-toolkit', 'curb-tool', 'fema-national-risk-index', 'heat-gov',
